@@ -1262,21 +1262,24 @@
   .closing-foot {
     margin-top: clamp(4rem, 8vw, 7rem);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
-    flex-wrap: wrap;
-    text-align: left;
+    gap: var(--s-2);
+    text-align: center;
     font-size: var(--t-small);
     color: var(--muted);
   }
   .closing-foot .foot-logo { line-height: 0; }
   .closing-foot .foot-logo img { height: clamp(31px, 2.9vw, 40px); width: auto; display: block; }
-  .closing-foot .foot-right { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
-  /* the copyright sits at the same weight as the rest of the footer —
+  /* the logo in the middle, the page links under it, then a quiet line for
+     the place and the copyright */
+  .closing-foot .foot-right { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .closing-foot .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-4); }
+  .closing-foot .foot-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-2); margin: 0; line-height: 1.6; }
+  .closing-foot .foot-meta span + span::before { content: "\00b7"; margin-right: var(--s-2); }
+  /* the copyright sits at the same weight as the rest of the footer,
      --rule-2 is a hairline value and fails contrast as text */
   .closing-foot .foot-copy { color: var(--muted); }
-  .closing-foot .foot-small { color: var(--muted); font-size: var(--t-small); }   /* the pointer to arloradford.nz: quieter than the page links */
   .closing-foot a {
     color: inherit; text-decoration: none; transition: color 200ms ease;
     /* inline-flex + min-height so the footer links are a thumb-sized
@@ -1700,9 +1703,6 @@
     /* ...except in the offer cards, where the button sits under left-aligned text */
     .way-card .btn-row { justify-content: flex-start; }
     .logo-item { height: 34px; max-width: 140px; }
-    .closing-foot { flex-direction: column; text-align: center; gap: var(--s-3); }
-    .closing-foot .foot-right { flex-direction: column; gap: 0;   /* the links are already 44px tall; a gap on top made the footer a screen and a half */ justify-content: center; }
-    .closing-foot .foot-right > span { display: block; line-height: 44px; }   /* same rhythm as the links (not flex: that would eat the spaces in "© 2026 Tui Media") */
     .faq-a { padding-right: 0; }
     .split { grid-template-columns: 1fr; }
     .closing { padding-inline: var(--s-3); }
@@ -2175,13 +2175,12 @@
   <div class="closing-foot">
     <span class="foot-logo"><img src="/img/tui-wordmark.webp" alt="Tui Media" width="639" height="130" loading="lazy" decoding="async"></span>
     <div class="foot-right">
-      <a href="/monthly-content">Monthly content</a>
-      <a href="/work">Case studies</a>
-      <a href="/about">About</a>
-      <span>Nelson, New Zealand</span>
-      <a href="mailto:hello@tuimedia.nz">hello@tuimedia.nz</a>
-      <a class="foot-small" href="https://www.arloradford.nz/">Weddings, events and films: arloradford.nz</a>
-      <span class="foot-copy">&copy; <span data-year>2026</span> Tui Media</span>
+      <div class="foot-links">
+        <a href="/monthly-content">Monthly content</a>
+        <a href="/work">Case studies</a>
+        <a href="/about">About</a>
+      </div>
+      <p class="foot-meta"><span>Nelson, New Zealand</span><span class="foot-copy">&copy; <span data-year>2026</span> Tui Media</span></p>
     </div>
   </div>
 </div>
