@@ -87,6 +87,11 @@
       "source": "/summer",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/testimonial-films",
+      "destination": "/monthly-content",
+      "permanent": false
     }
   ]
 }

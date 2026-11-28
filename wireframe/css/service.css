@@ -31,6 +31,7 @@
   --nav-bg: rgba(15, 25, 48, 0.40);
   --nav-h: 60px;
   --logo-bird: url("/img/tui-bird.webp");
+  --logo-full: url("/img/tui-wordmark.webp");
 
   --t-h2:    clamp(2rem, 5.2vw, 3.75rem);
   --hairline: rgba(239, 242, 248, 0.22);
@@ -113,9 +114,9 @@ body {
 }
 .wordmark i {
   display: block;
-  height: 40px;
-  width: 24px;                        /* artwork is 0.598:1 */
-  background: var(--logo-bird) no-repeat center / contain;
+  height: 28px;
+  width: 138px;                       /* full lockup, artwork is 4.9:1 */
+  background: var(--logo-full) no-repeat left center / contain;
 }
 
 .nav-links {
@@ -498,7 +499,7 @@ p { margin: 0; }
 @media (max-width: 620px) {
   :root { --nav-h: 56px; }
   .nav { height: 56px; padding-left: var(--s-3); }
-  .wordmark i { height: 32px; width: 19px; }
+  .wordmark i { height: 22px; width: 108px; }
   .nav-links { display: none; }
 }
 

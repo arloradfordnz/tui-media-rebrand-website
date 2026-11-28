@@ -68,6 +68,7 @@
     --nav-bg: rgba(15, 25, 48, 0.40);
     --nav-h: 60px;
     --logo-bird: url("/img/tui-bird.webp");
+  --logo-full: url("/img/tui-wordmark.webp");
 
     --t-h2:    clamp(2rem, 5.2vw, 3.75rem);
     --t-body:  clamp(1rem, 1.15vw, 1.125rem);
@@ -149,9 +150,9 @@
   }
   .wordmark i {
     display: block;
-    height: 40px;
-    width: 24px;                        /* artwork is 0.598:1 */
-    background: var(--logo-bird) no-repeat center / contain;
+    height: 28px;
+    width: 138px;                       /* full lockup, artwork is 4.9:1 */
+    background: var(--logo-full) no-repeat left center / contain;
   }
 
   .nav-links {
@@ -417,7 +418,7 @@
   @media (max-width: 620px) {
     :root { --nav-h: 56px; }
     .nav { height: 56px; padding-left: var(--s-3); }
-    .wordmark i { height: 32px; width: 19px; }
+    .wordmark i { height: 22px; width: 108px; }
     .nav-links { display: none; }
   }
 
@@ -479,7 +480,6 @@
     <a class="wordmark" href="/" aria-label="Tui Media, home"><i></i></a>
     <nav class="nav-links">
       <a href="/monthly-content"><span class="nav-label"><span>Monthly content</span><span aria-hidden="true">Monthly content</span></span></a>
-      <a href="/testimonial-films"><span class="nav-label"><span>Testimonial films</span><span aria-hidden="true">Testimonial films</span></span></a>
       <a href="/work" aria-current="page"><span class="nav-label"><span>Case studies</span><span aria-hidden="true">Case studies</span></span></a>
       <a href="/about"><span class="nav-label"><span>About</span><span aria-hidden="true">About</span></span></a>
     </nav>
@@ -518,7 +518,6 @@
     <div class="foot-right">
       <a href="/">Back to site</a>
       <a href="/monthly-content">Monthly content</a>
-      <a href="/testimonial-films">Testimonial films</a>
       <a href="/work">Case studies</a>
       <a href="/about">About</a>
       <span>Nelson, New Zealand</span>

@@ -50,11 +50,11 @@ deployed on Vercel.
     to site" on the form). On a wide screen it goes back to the end of the bar. The
     script adds the button and its styles, so a page with script off keeps the
     plain bar with the booking button in it.
-  - `monthly-content/index.html` and `testimonial-films/index.html` — the two
-    service pages, linked from the cards in "Two ways in" and from the menu.
-    Monthly content's book buttons go to `/?interest=monthly#book`, which opens
-    the form with that option picked; testimonial films go to plain `/#book`.
-    `/video-ads` redirects to `/` (vercel.json).
+  - `monthly-content/index.html`: the one service page (Start, Grow and Scale
+    packages), linked from the home page card and the menu. A package button
+    goes to `/?package=grow#book` (and so on), which picks that package in the
+    form's "Which package?" question. `/video-ads` redirects to `/` and
+    `/testimonial-films` (retired Nov 2026) to `/monthly-content` (vercel.json).
   - `events/index.html` — a short noindex note saying event films have moved to
     arloradford.nz (Nov 2026), along with weddings. Every footer also links there.
   - `/monthly-content` runs: the packages, real client clips, who's filming,

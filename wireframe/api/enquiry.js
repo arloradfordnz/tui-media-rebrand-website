@@ -9,28 +9,39 @@ const FIELD_LABELS = {
   name: 'Your name',
   business: 'Business',
   email: 'Email',
-  interest: 'What are you after?',
-  sell: 'What do you sell?',
+  phone: 'Phone',
+  interest: 'Which package?',
+  sell: 'What kind of work do you do?',
+  when: 'When do you want to start?',
+  notes: 'Anything else?',
+  // no longer asked; kept so a tab still holding the old form sends a readable email
   value: "What's a customer worth to you?",
   spend: 'Monthly ad spend',
-  when: 'When do you want to start?',
   decision: 'Who signs this off?',
-  capacity: 'Could you handle more work right now?',
-  notes: 'Anything else?'
+  capacity: 'Could you handle more work right now?'
 };
-const FIELD_ORDER = ['name', 'business', 'email', 'interest', 'sell', 'value', 'spend', 'when', 'decision', 'capacity', 'notes'];
-const REQUIRED = ['name', 'business', 'email', 'sell', 'when', 'decision', 'capacity'];
-// `interest` is required in the form but not here, so a tab still holding
-// the page from before it existed can still send its enquiry.
+const FIELD_ORDER = ['name', 'business', 'email', 'phone', 'interest', 'sell', 'value', 'spend', 'when', 'decision', 'capacity', 'notes'];
+// `interest` is required in the form but not here, so a tab still
+// holding an older version of the page can still send its enquiry.
+const REQUIRED = ['name', 'business', 'email', 'sell', 'when'];
 
-// Customer value and ad spend are only asked when ads are part of it. The form
-// hides them for monthly content and "not sure yet"; an enquiry with no
-// interest at all comes from an older tab that always asked them.
-const AD_FIELDS = ['value', 'spend'];
-const AD_INTERESTS = ['A video ad project']; // no longer offered; kept for tabs opened before the change
-function requiredFor(data) {
+// The CRM files an enquiry as monthly (a retainer) only when `interest` is
+// exactly "Monthly content", and it has no phone field. Every answer to
+// "Which package?" is a monthly package, so the CRM copy says "Monthly
+// content", and the package and phone go at the top of its notes. The email
+// keeps the answers exactly as given.
+function forCrm(data) {
+  const out = { ...data };
   const interest = String(data.interest || '').trim();
-  return !interest || AD_INTERESTS.includes(interest) ? REQUIRED.concat(AD_FIELDS) : REQUIRED;
+  const extra = [];
+  if (/package|not sure/i.test(interest)) {
+    out.interest = 'Monthly content';
+    extra.push(`Package: ${interest}`);
+  }
+  if (String(data.phone || '').trim()) extra.push(`Phone: ${String(data.phone).trim()}`);
+  if (extra.length) out.notes = [extra.join('\n'), String(data.notes || '').trim()].filter(Boolean).join('\n');
+  delete out.phone;
+  return out;
 }
 
 // Spam. `website` is a field people never see (it is moved off screen), so
@@ -102,7 +113,7 @@ module.exports = async function handler(req, res) {
   delete data.website;
   delete data._t;
 
-  for (const field of requiredFor(data)) {
+  for (const field of REQUIRED) {
     if (!String(data[field] || '').trim()) {
       return res.status(400).json({ ok: false, error: `Missing field: ${field}` });
     }
@@ -159,7 +170,7 @@ module.exports = async function handler(req, res) {
     // workable. If the CRM is down, mid-deploy, or the secret is wrong, the
     // visitor must still get a success — they did their part, and the enquiry
     // is not lost. The failure is logged for whoever reads the function logs.
-    await postToCrm(data);
+    await postToCrm(forCrm(data));
 
     return res.status(200).json({ ok: true });
   } catch (err) {
