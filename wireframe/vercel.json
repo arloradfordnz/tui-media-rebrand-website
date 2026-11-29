@@ -81,7 +81,7 @@
     {
       "source": "/video-ads",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/summer",
@@ -91,7 +91,12 @@
     {
       "source": "/testimonial-films",
       "destination": "/monthly-content",
-      "permanent": false
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "https://www.arloradford.nz/",
+      "permanent": true
     }
   ]
 }

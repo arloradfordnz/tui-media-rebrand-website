@@ -4,19 +4,19 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.tuimedia.nz/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://www.tuimedia.nz/media/hero-trades-poster.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.tuimedia.nz/monthly-content</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://www.tuimedia.nz/media/work/johnson-residential-4-cover.webp?v=3</image:loc></image:image>
     <image:image><image:loc>https://www.tuimedia.nz/media/work/atk-detailing-3-cover.webp?v=3</image:loc></image:image>
     <image:image><image:loc>https://www.tuimedia.nz/media/work/landscape-transformers-1-cover.webp?v=3</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.tuimedia.nz/about</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://www.tuimedia.nz/img/arlo-radford.webp</image:loc></image:image>
   </url>
 </urlset>
