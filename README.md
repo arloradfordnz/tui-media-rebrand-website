@@ -10,59 +10,22 @@ deployed on Vercel.
   The folder name is historical; renaming it means changing the Root Directory
   setting in the Vercel project at the same time.
   - `index.html` — the whole site: markup, styles and script in one file.
-  - `work/index.html` — every case study at `/work`, linked from the menu, the
-    footer and the home page's case studies: Johnson Residential, ATK Detailing
-    Sky Automotive, Landscape Transformers and Brook Waimārama Sanctuary, from
-    `js/cases.js`. (A client can be marked `hidden: true` until it has footage.)
-    Laid out as a grid, two to a row (one on a phone), three across when there are
-    exactly three, and an odd last card centred, so nothing sits on its own: each client's picture
-    with their name and trade under it on the left, linking to their case
-    study. `/work#client-name` lands on that client's card. The home page has
-    the same grid.
-  - `work/case/index.html` — one case study at a time, at
-    `/work/case/?client=atk-detailing`. Clicking a card on the home page or `/work`
-    opens it. The client's name and summary, then their videos as vertical cards
-    (four across on a desktop, two on a phone): tap one and it plays with sound,
-    tap again to pause, one at a time, and nothing downloads until a card is
-    tapped. Then a row of facts (client, industry, what we made), and a link back
-    to the list and on to the next client. An unknown or hidden client goes back
-    to `/work`.
-  - `js/cases.js` — the case studies themselves, read by `/work` and
-    `/work/case/`, including each client's `clips` (names in `media/work/`). The
-    home page's cards are written into `index.html` by hand, so a new client goes
-    in both. A client who isn't ready yet gets `hidden: true`; to bring them back,
-    take it off and add their card to `index.html`.
-    A client with stills rather than vertical clips (Brook Waimārama Sanctuary) lists
-    `stills` instead: landscape 16:9 pictures, `media/<name>.webp` at 2400 wide plus a
-    `-thumb.webp` at 1600 for the card. The first fills the page width, the rest sit
-    two across (one on a phone).
-  - The home page shows at most four case studies (Johnson Residential, ATK
-    Detailing, Landscape Transformers, Brook Waimārama Sanctuary); `/work` shows
-    every one in `js/cases.js`. Every case study has stills: landscape `stills`
-    (16:9, the first as the hero) or, where the footage is vertical, `stillsTall`
-    (720x1280 grabs from the 4K masters, caption-free frames, four across like the
-    video cards), then the client's videos if they have any.
-  - `js/nav.js` — the menu on phones and tablets, loaded by every page. Above
-    960px the page links sit in the nav pill; below it they used to be hidden
-    with nothing in their place. Now a round menu button opens the same links as a
-    panel, and "Book a free call" moves out of the bar into the bottom of that
-    panel (the same element, moved, so the home page can still turn it into "Back
-    to site" on the form). On a wide screen it goes back to the end of the bar. The
-    script adds the button and its styles, so a page with script off keeps the
-    plain bar with the booking button in it.
-  - `monthly-content/index.html`: the one service page (Start, Grow and Scale
-    packages), linked from the home page card and the menu. A package button
-    goes to `/?package=grow#book` (and so on), which picks that package in the
-    form's "Which package?" question. `/video-ads` redirects to `/` and
-    `/testimonial-films` (retired Nov 2026) to `/monthly-content` (vercel.json).
-  - `events/index.html` — a short noindex note saying event films have moved to
-    arloradford.nz (Nov 2026), along with weddings. Every footer also links there.
-  - `/monthly-content` runs: the packages, real client clips, who's filming,
-    then the questions. Keep the page's wording and order our own: it was
-    reworked in Nov 2026 because it had drifted too close to another
-    studio's retainer page.
-  - Every page but the home page opens on the hero's pill naming the page
-    (About, Monthly content, Video ads, Case studies) above its own headline.
+  - **One page (Dec 2026).** The home page is the whole site, in this order:
+    hero, logo strip, proof (`#proof`: two clients' view counts against their
+    usual posts, with dashed slots waiting for screenshots), what you get
+    (`#services`), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
+    $2,800), how it works (`#process`), about (`#about`), FAQ, then the closing
+    call to action. The nav and footer link to those sections.
+  - The old About, Case studies (`/work`, `/work/case/`) and packages
+    (`/monthly-content`) pages are gone. `vercel.json` redirects them, and
+    `/video-ads` and `/testimonial-films`, to `/`. The case-study clips are
+    still in `media/work/` (the offer card plays one) if they're wanted back.
+  - The package cards' styles were copied from `css/service.css` into
+    `index.html` ("pricing" in the stylesheet). A card's button opens the form
+    with that package picked (`data-interest`). Old `?package=grow` links still
+    pick it too.
+  - The proof numbers are views from the clients' own accounts. Don't add
+    enquiry or booking numbers there that didn't come from a client.
   - Buttons, on every page: the label and nothing else, no arrow or icon. A
     solid button inverts to its outline on hover; an outline button fills.
     Only the colours change, nothing moves.
@@ -71,14 +34,11 @@ deployed on Vercel.
     inertial scrolling. Touch and reduced-motion visitors keep native scrolling.
     Remove the two `<script>` tags to switch it off. Pages jump through
     `window.__lenis.scrollTo` rather than `window.scrollTo`, so the two don't fight.
-  - `about/index.html` — the About page at `/about`, generated from the same
-    template as the two service pages.
-  - `css/loader.css` and `js/page-transition.js` — the page curtain on every page
-    but the home page (which has its own inline). Clicking through to another
+  - `css/loader.css` and `js/page-transition.js` — the page curtain on
+    `404.html` (the home page has its own inline). Clicking through to another
     page on the site drops the curtain, then navigates; the next page lifts it.
-  - `css/service.css` — shared by the two service pages: the site's tokens, nav,
-    buttons and closing panel, plus the offer card, timeline and FAQ from
-    `index.html`, copied rather than shared, so a change there needs making here too.
+  - `css/service.css` — now only used by `404.html`: the site's tokens, nav,
+    buttons and closing panel, copied from `index.html`.
   - `img/` — logos, marks and the founder portrait, all WebP.
   - `media/` — case-study clips and their poster frames.
   - `fonts/` — the self-hosted Bricolage Grotesque subsets.
@@ -273,22 +233,17 @@ One easing token, `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. No libraries.
 
 ## SEO
 
-- `/work` is in the menu and footer but absent from the sitemap, and carries both a
-  `noindex` meta and an `X-Robots-Tag` from `vercel.json`. None of that is a lock —
-  anyone with the URL can open it. It is unlisted, not private.
+- The sitemap lists only the home page, since it is the only page.
 - Canonical, `og:url`, the sitemap and every `@id` in the JSON-LD point at
   `https://www.tuimedia.nz/`, which is what the apex redirects to. If the primary
   domain in Vercel is ever switched to the apex, all four have to move with it.
 - The JSON-LD graph is ProfessionalService, Person, WebSite, WebPage and FAQPage.
   The FAQ answers there are duplicated in the markup and have to stay in step.
-- Inner pages carry their own full graph (Google reads each page alone, so an
-  `@id` pointing at the home page is not enough): WebPage or AboutPage,
-  BreadcrumbList, then Service (with the business inlined as provider) or Person.
 - Titles lead with the search phrase, then `| Tui Media`. Keep them under 60
   characters and descriptions under 160. Title, `og:title`, `twitter:title` and
   the JSON-LD page name match.
 - `llms.txt` is a plain summary for AI search tools. Its prices must match the
-  service pages. `404.html` is served by Vercel for any missing path and is
+  pricing section. `404.html` is served by Vercel for any missing path and is
   `noindex`. `robots.txt` keeps crawlers out of `/api/`.
 - There is deliberately no `aggregateRating`. Google does not allow a business to
   mark up reviews of itself on its own site, and the "5.0 from 14 Google reviews"

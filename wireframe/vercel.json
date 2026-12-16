@@ -38,15 +38,6 @@
       ]
     },
     {
-      "source": "/work(/.*)?",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
       "source": "/(favicon.ico|favicon-32.png|favicon-512.png|apple-touch-icon.png|og.jpg)",
       "headers": [
         {
@@ -89,13 +80,33 @@
       "permanent": false
     },
     {
-      "source": "/testimonial-films",
-      "destination": "/monthly-content",
+      "source": "/events",
+      "destination": "https://www.arloradford.nz/",
       "permanent": true
     },
     {
-      "source": "/events",
-      "destination": "https://www.arloradford.nz/",
+      "source": "/testimonial-films",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/monthly-content",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/",
       "permanent": true
     }
   ]

@@ -11,22 +11,24 @@ const FIELD_LABELS = {
   phone: 'Phone',
   email: 'Email',
   sell: 'What does your business do?',
-  value: "What's a new customer worth to you?",
+  budget: "What's your monthly budget? (for content, not counting ad spend)",
   spend: 'How much could you put into ads each month?',
   capacity: 'Could you take on more work right now?',
   decision: 'Who signs off on marketing?',
   interest: 'Which package?',
   when: 'When do you want to start?',
-  notes: 'Anything else?'
+  notes: 'Anything else?',
+  // no longer asked; kept so a tab still holding the old form sends a readable email
+  value: "What's a new customer worth to you?"
 };
-const FIELD_ORDER = ['name', 'business', 'phone', 'email', 'sell', 'value', 'spend', 'capacity', 'decision', 'interest', 'when', 'notes'];
+const FIELD_ORDER = ['name', 'business', 'phone', 'email', 'sell', 'budget', 'value', 'spend', 'capacity', 'decision', 'interest', 'when', 'notes'];
 
-// The form is a lead qualifier. A lead whose customers are worth under
-// $3,000, or who has nothing for ads, is flagged in the email subject so
-// it can be answered by email rather than a call. The page shows them a
-// matching thank-you. Keep the two answers in step with index.html.
+// The form is a lead qualifier. A lead whose monthly budget is under the
+// cheapest package ($1,200) is flagged in the email subject so it can be
+// answered by email rather than a call. The page shows them a matching
+// thank-you. Keep the answer in step with looksUnfit in index.html.
 function looksUnfit(data) {
-  return data.value === 'Under $3,000' || data.spend === 'Nothing yet';
+  return data.budget === 'Under $1,200';
 }
 // `interest`, `phone` and the qualifying questions are required in the
 // form but not here, so a tab still holding an older version of the page
@@ -46,7 +48,8 @@ function forCrm(data) {
     out.interest = 'Monthly content';
     extra.push(`Package: ${interest}`);
   }
-  extra.push(`Fit: ${looksUnfit(data) ? 'check (small jobs or no ad budget)' : 'good on paper'}`);
+  if (String(data.budget || '').trim()) extra.push(`Budget: ${String(data.budget).trim()}`);
+  extra.push(`Fit: ${looksUnfit(data) ? 'check (budget under $1,200)' : 'good on paper'}`);
   if (String(data.phone || '').trim()) extra.push(`Phone: ${String(data.phone).trim()}`);
   if (extra.length) out.notes = [extra.join('\n'), String(data.notes || '').trim()].filter(Boolean).join('\n');
   delete out.phone;
