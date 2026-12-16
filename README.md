@@ -11,8 +11,8 @@ deployed on Vercel.
   setting in the Vercel project at the same time.
   - `index.html` — the whole site: markup, styles and script in one file.
   - **One page (Dec 2026).** The home page is the whole site, in this order:
-    hero, overview (`#overview`, plain text), featured work (`#work`: four
-    client stills, not links), what you get (`#services`: heading left, the
+    hero, overview (`#overview`, plain text), featured work (`#work`: three
+    vertical client videos from `media/work/`, tap to play with sound), what you get (`#services`: heading left, the
     five steps right), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
     $2,800; click a card to move the blue outline to it), how it works
     (`#process`), about (`#about`), FAQ, then the closing call to action
