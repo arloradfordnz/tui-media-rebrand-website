@@ -43,7 +43,7 @@ deployed on Vercel.
   - `img/` — logos, marks and the founder portrait, all WebP.
   - `media/` — case-study clips and their poster frames.
   - `fonts/` — the self-hosted Bricolage Grotesque subsets.
-  - `api/enquiry.js` — serverless function behind the booking form.
+  - `api/enquiry.js` — serverless function behind the enquiry popup.
   - `vercel.json` — cache and security headers.
 - `assets/`, `logo/` — brand source artwork the web assets are derived from.
 - `videos/`, `videos-compressed/` — the video masters (git-ignored, kept locally).
@@ -59,37 +59,42 @@ python3 -m http.server 8777 --directory wireframe
 Absolute paths (`/img/…`, `/fonts/…`) mean it has to be served, not opened as a
 `file://` URL.
 
-## The two views
+## The enquiry popup
 
-`index.html` holds both `#home` and `#book` and swaps between them with a
-click-driven router. Moving between the page and the form adds a history entry
-(`pushState`), so the browser's Back button closes the form and lands the visitor
-where they were on the page, as does "Back to site"; the logo goes to the top.
-Don't switch it back to `replaceState`: that made Back skip the home page and take
-the visitor off the site, back to the ad or search result they came from. The
-curtain that plays on first paint is the same element that plays between routes,
-driven by one state machine with a timer backing up every `animationend`, so a
-swallowed event can't leave the site looking dead.
+There is no form page. `index.html` is one page, and every booking button
+(`data-route="book"`), and any link to `#book`, opens a `<dialog>` over it.
+`showModal()` centres it, dims the page, keeps Tab inside and closes on Escape;
+a click on the dimmed page or the close button shuts it too. Opening it adds
+`#book` to the history (`pushState`), so a phone's Back button closes the popup
+instead of taking the visitor off the site. A page loaded at `/#book` (old links,
+the 404 page, `llms.txt`) opens with the popup up. The logo goes to the top.
 
-The book view is a two-step lead qualifier. Step 1 asks the qualifying
-questions (what the business does, what a new customer is worth, monthly ad
-budget, room for more work, who signs off, package, timing); "Next" checks them
-before step 2 asks for name, business, phone, email and notes. It validates client
-side, posts JSON to `/api/enquiry`, and that function emails the details through
-Resend. A lead with customers worth under $3,000 or no ad budget still sends, but
-sees a "probably not a fit yet, I'll email you" thank-you, and the email subject
-reads "Check fit" instead of "Call back now". That rule lives in both
-`index.html` (`looksUnfit`) and `api/enquiry.js`, so a change goes in both. Spam is
-caught by an off-screen honeypot field and a minimum time on the page; both are
-answered with a quiet 200 and nothing is sent. It needs `RESEND_API_KEY` in the Vercel project's environment variables.
+It asks one question per screen: what the business does, monthly budget,
+package, when they want to start, then name and business, then phone, email and
+optional notes. A tap on a choice moves on by itself; typed answers use Next or
+Enter. Arrow keys change a choice without moving on, so keyboard users aren't
+thrown forward. The package buttons in `#pricing` (`data-interest`) and old
+`?package=grow` links answer the package question, and it's skipped. Answers are
+kept if the popup is closed, so opening it again carries on.
+
+It validates each screen, checks them all again, posts JSON to `/api/enquiry`,
+and that function emails the details through Resend. A lead whose monthly budget
+is "Under $1,200" still sends, but sees a "might not be the right fit just yet,
+I'll email you" thank-you, and the email subject reads "Check fit" instead of
+"Call back now". That rule lives in both `index.html` (`looksUnfit`) and
+`api/enquiry.js`, so a change goes in both. Spam is caught by an off-screen
+honeypot field and a minimum time on the page; both are answered with a quiet
+200 and nothing is sent. It needs `RESEND_API_KEY` in the Vercel project's
+environment variables.
 
 While it sends, the button reads "Sending…" (the function waits on the email and the
 CRM, which can take a few seconds). If the send fails, the error offers a `mailto:`
 link with every answer already in the email body, so the lead isn't lost.
 
 Three custom events go to Vercel Web Analytics: `Form opened` (once per visit),
-`Form step 2` and `Enquiry sent` (with the package and the fit), for a click → form → sent funnel. Custom
-events only appear on a Vercel Pro plan; on Hobby they're quietly dropped.
+`Form contact details` (reached the name question) and `Enquiry sent` (with the
+package and the fit), for a click → form → sent funnel. Custom events only appear
+on a Vercel Pro plan; on Hobby they're quietly dropped.
 
 ## Performance
 

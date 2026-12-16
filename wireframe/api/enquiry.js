@@ -12,14 +12,14 @@ const FIELD_LABELS = {
   email: 'Email',
   sell: 'What does your business do?',
   budget: "What's your monthly budget? (for content, not counting ad spend)",
-  spend: 'How much could you put into ads each month?',
-  capacity: 'Could you take on more work right now?',
-  decision: 'Who signs off on marketing?',
   interest: 'Which package?',
   when: 'When do you want to start?',
   notes: 'Anything else?',
-  // no longer asked; kept so a tab still holding the old form sends a readable email
-  value: "What's a new customer worth to you?"
+  // no longer asked; kept so a tab still holding an older form sends a readable email
+  value: "What's a new customer worth to you?",
+  spend: 'How much could you put into ads each month?',
+  capacity: 'Could you take on more work right now?',
+  decision: 'Who signs off on marketing?'
 };
 const FIELD_ORDER = ['name', 'business', 'phone', 'email', 'sell', 'budget', 'value', 'spend', 'capacity', 'decision', 'interest', 'when', 'notes'];
 
@@ -31,7 +31,7 @@ function looksUnfit(data) {
   return data.budget === 'Under $1,200';
 }
 // `interest`, `phone` and the qualifying questions are required in the
-// form but not here, so a tab still holding an older version of the page
+// popup but not here, so a tab still holding an older version of the page
 // can still send its enquiry.
 const REQUIRED = ['name', 'business', 'email', 'sell', 'when'];
 
