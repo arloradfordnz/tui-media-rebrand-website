@@ -8,21 +8,29 @@ const FROM = 'Tui Media <noreply@tuimedia.nz>';
 const FIELD_LABELS = {
   name: 'Your name',
   business: 'Business',
-  email: 'Email',
   phone: 'Phone',
+  email: 'Email',
+  sell: 'What does your business do?',
+  value: "What's a new customer worth to you?",
+  spend: 'How much could you put into ads each month?',
+  capacity: 'Could you take on more work right now?',
+  decision: 'Who signs off on marketing?',
   interest: 'Which package?',
-  sell: 'What kind of work do you do?',
   when: 'When do you want to start?',
-  notes: 'Anything else?',
-  // no longer asked; kept so a tab still holding the old form sends a readable email
-  value: "What's a customer worth to you?",
-  spend: 'Monthly ad spend',
-  decision: 'Who signs this off?',
-  capacity: 'Could you handle more work right now?'
+  notes: 'Anything else?'
 };
-const FIELD_ORDER = ['name', 'business', 'email', 'phone', 'interest', 'sell', 'value', 'spend', 'when', 'decision', 'capacity', 'notes'];
-// `interest` is required in the form but not here, so a tab still
-// holding an older version of the page can still send its enquiry.
+const FIELD_ORDER = ['name', 'business', 'phone', 'email', 'sell', 'value', 'spend', 'capacity', 'decision', 'interest', 'when', 'notes'];
+
+// The form is a lead qualifier. A lead whose customers are worth under
+// $3,000, or who has nothing for ads, is flagged in the email subject so
+// it can be answered by email rather than a call. The page shows them a
+// matching thank-you. Keep the two answers in step with index.html.
+function looksUnfit(data) {
+  return data.value === 'Under $3,000' || data.spend === 'Nothing yet';
+}
+// `interest`, `phone` and the qualifying questions are required in the
+// form but not here, so a tab still holding an older version of the page
+// can still send its enquiry.
 const REQUIRED = ['name', 'business', 'email', 'sell', 'when'];
 
 // The CRM files an enquiry as monthly (a retainer) only when `interest` is
@@ -38,6 +46,7 @@ function forCrm(data) {
     out.interest = 'Monthly content';
     extra.push(`Package: ${interest}`);
   }
+  extra.push(`Fit: ${looksUnfit(data) ? 'check (small jobs or no ad budget)' : 'good on paper'}`);
   if (String(data.phone || '').trim()) extra.push(`Phone: ${String(data.phone).trim()}`);
   if (extra.length) out.notes = [extra.join('\n'), String(data.notes || '').trim()].filter(Boolean).join('\n');
   delete out.phone;
@@ -148,9 +157,8 @@ module.exports = async function handler(req, res) {
         from: FROM,
         to: [TO],
         reply_to: data.email,
-        subject: data.interest
-          ? `New enquiry (${data.interest}): ${data.business}`
-          : `New enquiry: ${data.business}`,
+        subject: `${looksUnfit(data) ? 'Check fit' : 'Call back now'}: ${data.business}`
+          + (data.interest ? ` (${data.interest})` : ''),
         html: `<table cellpadding="0" cellspacing="0">${rows}</table>`,
         text: textBody
       })

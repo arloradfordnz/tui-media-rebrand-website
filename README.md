@@ -110,11 +110,15 @@ curtain that plays on first paint is the same element that plays between routes,
 driven by one state machine with a timer backing up every `animationend`, so a
 swallowed event can't leave the site looking dead.
 
-The book view is a filter form — name, business, email, what you sell, customer
-value, ad spend, timing, decision maker, capacity, notes. It validates client
+The book view is a two-step lead qualifier. Step 1 asks the qualifying
+questions (what the business does, what a new customer is worth, monthly ad
+budget, room for more work, who signs off, package, timing); "Next" checks them
+before step 2 asks for name, business, phone, email and notes. It validates client
 side, posts JSON to `/api/enquiry`, and that function emails the details through
-Resend. Customer value and ad spend only appear (and are only required, in the
-form and the function) when the enquiry is for an ad project or both. Spam is
+Resend. A lead with customers worth under $3,000 or no ad budget still sends, but
+sees a "probably not a fit yet, I'll email you" thank-you, and the email subject
+reads "Check fit" instead of "Call back now". That rule lives in both
+`index.html` (`looksUnfit`) and `api/enquiry.js`, so a change goes in both. Spam is
 caught by an off-screen honeypot field and a minimum time on the page; both are
 answered with a quiet 200 and nothing is sent. It needs `RESEND_API_KEY` in the Vercel project's environment variables.
 
@@ -122,8 +126,8 @@ While it sends, the button reads "Sending…" (the function waits on the email a
 CRM, which can take a few seconds). If the send fails, the error offers a `mailto:`
 link with every answer already in the email body, so the lead isn't lost.
 
-Two custom events go to Vercel Web Analytics: `Form opened` (once per visit) and
-`Enquiry sent` (with the interest picked), for a click → form → sent funnel. Custom
+Three custom events go to Vercel Web Analytics: `Form opened` (once per visit),
+`Form step 2` and `Enquiry sent` (with the package and the fit), for a click → form → sent funnel. Custom
 events only appear on a Vercel Pro plan; on Hobby they're quietly dropped.
 
 ## Performance
