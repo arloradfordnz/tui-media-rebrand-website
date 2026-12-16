@@ -222,7 +222,7 @@
     --slot-1: #111B33;
 
     --t-display: clamp(2.75rem, 6.4vw, 6rem);
-    --t-h2:      clamp(2rem, 5.2vw, 4.5rem);
+    --t-h2:      clamp(1.75rem, 3.8vw, 3.25rem);
     --t-h3:      clamp(1.125rem, 1.45vw, 1.375rem);
     --t-body:    clamp(1rem, 1.15vw, 1.125rem);
     --t-small:   0.8125rem;
@@ -951,28 +951,12 @@
   .offer-foot { display: grid; gap: var(--s-3); margin-top: auto; padding-top: var(--s-1); }
   .offer-tiers { font-size: 0.9375rem; line-height: 1.6; font-weight: 600; color: var(--ink); }
 
-  /* ---- the tile and the phone, centred ---- */
-  .offer-visual {
-    display: grid; place-items: center;
-    margin: var(--offer-gap) var(--offer-gap) var(--offer-gap) 0;
-    border-radius: var(--offer-inner);
-    overflow: hidden;
-    background:
-      radial-gradient(55% 50% at 50% 50%, rgba(110, 155, 247, 0.16), rgba(110, 155, 247, 0) 70%),
-      var(--paper);   /* a step darker than the card, so the tile reads as set in */
-    padding: var(--s-5) var(--s-3);
-  }
-  .offer-phone {
-    width: min(250px, 62%); aspect-ratio: 9 / 16;
-    border-radius: var(--offer-inner); overflow: hidden; background: var(--paper);
-    box-shadow: 0 0 0 6px rgba(239, 242, 248, 0.06), 0 34px 70px rgba(0, 0, 0, 0.5);
-  }
-  .offer-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
+  /* heading on the left, the steps on the right; one column on a phone */
+  .offer--split { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  .offer--split .offer-list { justify-content: center; padding-left: 0; }
   @media (max-width: 900px) {
-    .offer { grid-template-columns: minmax(0, 1fr); }
-    .offer-visual { margin: 0 var(--offer-gap) var(--offer-gap); padding: var(--s-4) var(--s-3); }
-    .offer-phone { width: min(220px, 64%); }
+    .offer--split { grid-template-columns: minmax(0, 1fr); }
+    .offer--split .offer-list { padding-left: clamp(1.75rem, 3.6vw, 3.5rem); padding-top: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .offer-steps li:hover .offer-ico,
@@ -1665,6 +1649,66 @@
     .proof-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); }
   }
 
+  /* ---------- overview ---------- */
+  .overview-body { max-width: 62ch; margin: var(--s-4) auto 0; text-align: center; }
+  .overview-body p { color: var(--muted); line-height: 1.7; font-size: var(--t-body); }
+  .overview-body p + p { margin-top: var(--s-3); }
+  .overview-body p:last-child { color: var(--ink); font-weight: 500; }
+
+  /* featured work: a line on what was made, under the name */
+  .wk-what { margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--muted); text-align: left; max-width: 48ch; }
+
+  /* pricing: the cards are picked by clicking them */
+  .way-card.pack { cursor: pointer; transition: box-shadow 260ms var(--ease-out); }
+  .way-card.pack:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .way-card.pack:not(.is-pick):hover { box-shadow: 0 0 0 1px var(--hairline); }
+  }
+
+  /* ---------- footer ----------
+     Inside the closing panel, under the call to action: the logo and a line
+     on the left, then the page links and the contact details, then a thin
+     row for the copyright. One column on a phone. */
+  .site-foot {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--rule);
+    text-align: left;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    max-width: var(--content);
+    margin-inline: auto;
+  }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); }
+  .foot-brand .foot-logo { display: inline-block; line-height: 0; }
+  .foot-brand .foot-logo img { height: clamp(31px, 2.9vw, 40px); width: auto; display: block; }
+  .foot-brand p { margin-top: var(--s-3); max-width: 34ch; line-height: 1.6; }
+  .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .foot-h {
+    margin-bottom: var(--s-1);
+    font-size: var(--t-micro); font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .site-foot a { color: inherit; text-decoration: none; transition: color 200ms ease; }
+  .foot-col a, .foot-col span { display: inline-flex; align-items: center; min-height: 36px; }
+  .foot-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4);
+    margin-top: var(--s-5); padding: var(--s-3) 0 var(--s-2);
+    border-top: 1px solid var(--rule);
+    font-size: var(--t-small);
+  }
+  .foot-bottom a { text-decoration: underline; text-underline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .site-foot a:hover { color: var(--ink); }
+  }
+  @media (max-width: 700px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 420px) {
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+
   /* ---------- reviews ---------- */
 
   .says { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--frame); }
@@ -1911,88 +1955,68 @@
 </section>
 
 
-<!-- ============ LOGOS ============ -->
-<section class="logos">
-  <div class="logo-row">
-  <p class="logo-title">Who I've <br>filmed for</p>
-  <div class="logo-marquee">
-    <div class="logo-track" data-marquee-logos>
-      <div class="logo-run">
-        <span class="logo-item"><img src="/img/logo-johnson-residential.webp" alt="Johnson Residential" width="350" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-landscape-transformers.webp" alt="Landscape Transformers" width="340" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-city-council.webp" alt="Nelson City Council" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-heli-rescue.webp" alt="Nelson Marlborough Rescue Helicopter Trust" width="319" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-sky-automotive.webp" alt="Sky Automotive" width="202" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-you-build.webp" alt="You Build" width="340" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-team-bainbridge.webp" alt="Team Bainbridge" width="317" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-zebratech.webp" alt="ZebraTech" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-mac-hops.webp" alt="Mac Hops" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-english-centre.webp" alt="Nelson English Centre" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-auto-glass.webp" alt="Nelson Auto Glass" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-brook-sanctuary.webp" alt="Brook Waimārama Sanctuary" width="564" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-moana.webp" alt="Moana" width="311" height="140" decoding="async"></span>
-      </div>
+<!-- ============ OVERVIEW ============
+     A short plain-words overview of the offer, in place of the old view
+     numbers. -->
+<section id="overview">
+  <div class="shell">
+    <div class="section-head center" data-anim>
+      <h2>Video that keeps you in front of locals</h2>
     </div>
-  </div>
+    <div class="overview-body" data-anim>
+      <p>Most business owners know they should be posting video. Very few have the time to plan it, film it, edit it and post it every month. That's the part I take off your plate.</p>
+      <p>Each month I plan the videos around what's happening in your business, come out and film, cut them into short videos for Instagram, Facebook and TikTok, and post them for you. On Grow and Scale I also run them as Meta ads to people nearby, so they're seen by more than just your followers.</p>
+      <p>It starts with a free month of content planned for your business, yours to keep whether we work together or not.</p>
+    </div>
   </div>
 </section>
 
-<!-- ============ PROOF ============
-     Real view counts, our videos against the client's usual posts. Views,
-     not enquiries: don't add numbers here that didn't come from the
-     client's own account. The shot slots are placeholders for screenshots;
-     swap each <div class="shot-slot"> for an <img> (WebP, 9:16) when they're in. -->
-<section id="proof">
+<!-- ============ FEATURED WORK ============
+     Stills from four clients' shoots. Not links: the case study pages were
+     taken down in Dec 2026. -->
+<section id="work">
   <div class="shell">
     <div class="section-head center" data-anim>
-      <h2>The numbers so far</h2>
-      <p class="lede">Views on the videos I made, next to what the same accounts usually get.</p>
+      <h2>Featured work</h2>
+      <p class="lede">A few of the Nelson businesses I've filmed for.</p>
     </div>
 
-    <div class="two-up">
-      <div class="fit-card proof-card" data-anim>
-        <h3>Johnson Residential</h3>
-        <p class="proof-usual">Their usual posts: about 400 to 2,000 views</p>
-        <p class="proof-label">My videos</p>
-        <div class="stat-row proof-row">
-            <div class="stat-cell"><b>3,300</b><span>views</span></div>
-            <div class="stat-cell"><b>3,300</b><span>views</span></div>
-            <div class="stat-cell"><b>7,000</b><span>views</span></div>
-            <div class="stat-cell"><b>8,000</b><span>views</span></div>
+    <ul class="wk-grid" aria-label="Featured work">
+      <li data-anim>
+        <div class="wk">
+          <span class="wk-img"><img src="/media/johnson-residential-still-1-thumb.webp?v=3" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="wk-text"><span class="wk-name">Johnson Residential</span><span class="wk-trade">Residential building</span></span>
+          <p class="wk-what">Monthly videos of their builds, from the concrete pour to the finished home.</p>
         </div>
-        <div class="proof-shots">
-          <!-- TODO: screenshot from Johnson Residential's account -->
-          <div class="shot-slot" aria-hidden="true"><span>Screenshot</span></div>
-          <!-- TODO: screenshot from Johnson Residential's account -->
-          <div class="shot-slot" aria-hidden="true"><span>Screenshot</span></div>
+      </li>
+      <li data-anim>
+        <div class="wk">
+          <span class="wk-img"><img src="/media/landscape-transformers-6-thumb.webp?v=3" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="wk-text"><span class="wk-name">Landscape Transformers</span><span class="wk-trade">Landscaping</span></span>
+          <p class="wk-what">The crew at work on site, the details up close and the job from the air.</p>
         </div>
-      </div>
-
-      <div class="fit-card proof-card" data-anim>
-        <h3>ATK Detailing</h3>
-        <p class="proof-usual">Their usual posts: about 1,000 views</p>
-        <p class="proof-label">My videos</p>
-        <div class="stat-row proof-row">
-            <div class="stat-cell"><b>7,000</b><span>views</span></div>
-            <div class="stat-cell"><b>3,500</b><span>views</span></div>
-            <div class="stat-cell"><b>3,400</b><span>views</span></div>
-            <div class="stat-cell"><b>2,000</b><span>views</span></div>
+      </li>
+      <li data-anim>
+        <div class="wk">
+          <span class="wk-img"><img src="/media/atk-detailing-2-thumb.webp?v=3" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="wk-text"><span class="wk-name">ATK Detailing</span><span class="wk-trade">Car detailing</span></span>
+          <p class="wk-what">The owner talking through his work, cut with close-ups of the detailing.</p>
         </div>
-        <div class="proof-shots">
-          <!-- TODO: screenshot from ATK Detailing's account -->
-          <div class="shot-slot" aria-hidden="true"><span>Screenshot</span></div>
-          <!-- TODO: screenshot from ATK Detailing's account -->
-          <div class="shot-slot" aria-hidden="true"><span>Screenshot</span></div>
+      </li>
+      <li data-anim>
+        <div class="wk">
+          <span class="wk-img"><img src="/media/brook-sanctuary-1-thumb.webp?v=3" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+          <span class="wk-text"><span class="wk-name">Brook Waimārama Sanctuary</span><span class="wk-trade">Wildlife sanctuary</span></span>
+          <p class="wk-what">Interviews with the people who look after the reserve, filmed on site.</p>
         </div>
-      </div>
-    </div>
-    <p class="proof-note" data-anim>These are views, not bookings. From here on I track every enquiry too, so you'll see both.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ============ TWO WAYS TO WORK TOGETHER ============
-     One offer now, the monthly package, as a single card centred on its own.
-     The prices are in #pricing, just below. -->
+     One wide card: the heading, lede and price on the left, the five
+     steps on the right. The prices are in #pricing, just below. -->
 <section id="services">
   <div class="shell">
     <div class="section-head center" data-anim>
@@ -2002,18 +2026,11 @@
     <!-- one wide card: the offer on the left, and on the right a phone
          playing a real client video, centred in its own tile. The video is
          decoration, so it is hidden from screen readers. -->
-    <article class="offer" data-anim>
-      <div class="offer-copy">
+    <article class="offer offer--split" data-anim>
+      <div class="offer-copy offer-head">
         <span class="way-tag">Monthly content</span>
         <h3>I plan it, film it, edit it and post it</h3>
         <p class="offer-lede">Every month you get new videos without having to think about them. You just carry on with your work while I film it.</p>
-        <ol class="offer-steps">
-          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><div><b>Scripted</b><span>I plan each video and write the script, so every shoot has a point.</span></div></li>
-          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg></span><div><b>Filmed on site</b><span>Two to four shoots a month, depending on your package.</span></div></li>
-          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><b>Edited</b><span>First edits within 3 working days, with two rounds of changes.</span></div></li>
-          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="m20 15-4.5-4.5L6 20"/></svg></span><div><b>Posted for you</b><span>Straight onto your social accounts, so your pages stay active.</span></div></li>
-          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><div><b>Run as Meta ads</b><span>On Grow and Scale, the videos go out as ads to people nearby.</span></div></li>
-        </ol>
         <div class="offer-foot">
           <p class="offer-tiers">From $1,200 a month. Videos on time or that month is free.</p>
           <div class="btn-row">
@@ -2023,9 +2040,14 @@
           </div>
         </div>
       </div>
-
-      <div class="offer-visual" aria-hidden="true">
-        <div class="offer-phone"><video muted loop playsinline preload="none" poster="/media/work/johnson-residential-4-cover.webp?v=3" data-src="/media/work/johnson-residential-4.mp4?v=3"></video></div>
+      <div class="offer-copy offer-list">
+        <ol class="offer-steps">
+          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><div><b>Scripted</b><span>I plan each video and write the script, so every shoot has a point.</span></div></li>
+          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg></span><div><b>Filmed on site</b><span>Two to four shoots a month, depending on your package.</span></div></li>
+          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><b>Edited</b><span>First edits within 3 working days, with two rounds of changes.</span></div></li>
+          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="m20 15-4.5-4.5L6 20"/></svg></span><div><b>Posted for you</b><span>Straight onto your social accounts, so your pages stay active.</span></div></li>
+          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><div><b>Run as Meta ads</b><span>On Grow and Scale, the videos go out as ads to people nearby.</span></div></li>
+        </ol>
       </div>
     </article>
   </div>
@@ -2040,8 +2062,8 @@
       <h2>Pricing</h2>
       <p class="lede">Every package has the videos and photos, a plan and shot list before each shoot, and me posting them for you. Grow and Scale add Meta ads. Ad spend is paid straight to Meta, at least $300 a month.</p>
     </div>
-    <div class="three-up">
-      <article class="way-card pack" data-anim>
+    <div class="three-up" role="radiogroup" aria-label="Packages" data-packs>
+      <article class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Start" data-anim>
         <div class="pack-head">
           <h3>Start</h3>
         </div>
@@ -2068,7 +2090,7 @@
           </div>
         </div>
       </article>
-      <article class="way-card pack is-pick" data-anim>
+      <article class="way-card pack is-pick" role="radio" aria-checked="true" tabindex="0" aria-label="Grow" data-anim>
         <div class="pack-head">
           <h3>Grow</h3>
           <span class="way-tag">Most popular</span>
@@ -2097,7 +2119,7 @@
           </div>
         </div>
       </article>
-      <article class="way-card pack" data-anim>
+      <article class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Scale" data-anim>
         <div class="pack-head">
           <h3>Scale</h3>
         </div>
@@ -2126,7 +2148,6 @@
         </div>
       </article>
     </div>
-    <p class="pick-note" data-anim>Not sure which? Most businesses start with Grow.</p>
     <p class="small-print" data-anim>No GST. The first 3 months are a set block, then it's month to month with 14 days' notice. If your videos aren't delivered when I said they would be, you don't pay for that month.</p>
   </div>
 </section>
@@ -2143,7 +2164,7 @@
       <span class="spine" aria-hidden="true"><i data-spine></i></span>
         <div class="step" data-anim>
           <div>
-            <span class="step-when">Within a minute</span>
+            <span class="step-when">Within an hour</span>
             <h3>Quick call back</h3>
             <p>Answer a few questions and I'll call you straight back to book a time and learn a bit about your business.</p>
           </div>
@@ -2268,28 +2289,44 @@
 
 <!-- ============ CLOSING PANEL (CTA + FOOTER) ============ -->
 <div class="closing center" id="contact">
-  <h2 data-anim>Book a free call.</h2>
-  <p class="lede" data-anim>Answer a few quick questions and I'll call you back within a minute. You'll get a month of content planned for free, either way.</p>
+  <h2 data-anim>Get a month of content planned, free.</h2>
+  <p class="lede" data-anim>Answer a few quick questions and I'll call you back within an hour. Then I'll plan a month of videos for your business: what to film, the hooks and the order to post them. It's yours to keep, whether we work together or not.</p>
 
   <div class="btn-row">
     <a class="btn" href="#book" data-route="book">
-      <span class="btn-label"><span>Book my free call</span><span aria-hidden="true">Book my free call</span></span>
+      <span class="btn-label"><span>Get my free content plan</span><span aria-hidden="true">Get my free content plan</span></span>
     </a>
   </div>
-  <p class="cta-note"><span class="cta-part"><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a class="rating-link" href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">5.0 from 14 Google reviews</a></span><span class="cta-part">Call back within a minute</span></p>
+  <p class="cta-note"><span class="cta-part"><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a class="rating-link" href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">5.0 from 14 Google reviews</a></span><span class="cta-part">Call back within an hour</span></p>
 
-  <div class="closing-foot">
-    <span class="foot-logo"><img src="/img/tui-wordmark.webp" alt="Tui Media" width="639" height="130" loading="lazy" decoding="async"></span>
-    <div class="foot-right">
-      <div class="foot-links">
+  <footer class="site-foot">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="#home" data-route="home" aria-label="Tui Media, back to the top"><img src="/img/tui-wordmark.webp" alt="Tui Media" width="639" height="130" loading="lazy" decoding="async"></a>
+        <p>Monthly video content for Nelson businesses. Planned, filmed, edited and posted for you.</p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <p class="foot-h">On this page</p>
+        <a href="#work">Featured work</a>
         <a href="#services">What you get</a>
         <a href="#pricing">Pricing</a>
         <a href="#process">How it works</a>
         <a href="#about">About</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">Get in touch</p>
+        <a href="#book" data-route="book">Get your free content plan</a>
+        <a href="mailto:hello@tuimedia.nz">hello@tuimedia.nz</a>
+        <a href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">Google reviews</a>
+        <span>Nelson, New Zealand</span>
       </div>
-      <p class="foot-meta"><span>Nelson, New Zealand</span><span class="foot-copy">&copy; <span data-year>2026</span> Tui Media</span></p>
     </div>
-  </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Tui Media</span>
+      <span>Monthly content only. Weddings and events are at <a href="https://www.arloradford.nz/" target="_blank" rel="noopener">arloradford.nz</a></span>
+    </div>
+  </footer>
 </div>
 
 </main>
@@ -2303,7 +2340,7 @@
 <main class="page" data-view="book" hidden>
   <div class="page-head" data-page-head>
     <h2 tabindex="-1">Let's see if we're a fit</h2>
-    <p class="lede">A few quick questions, then where to reach you. I'll call you back within a minute to book your call and start on your free content plan.</p>
+    <p class="lede">A few quick questions, then where to reach you. I'll call you back within an hour to book your call and start on your free month of content.</p>
   </div>
 
   <form data-form novalidate>
@@ -2456,7 +2493,7 @@
 
   <div class="done" data-done hidden tabindex="-1" aria-live="polite">
     <h2>Got it.</h2>
-    <p class="lede" data-done-fit>Keep your phone handy. I'll call you back within a minute during business hours (or first thing the next morning) to book your call and ask a few questions for your content plan.</p>
+    <p class="lede" data-done-fit>Keep your phone handy. I'll call you back within an hour during business hours (or first thing the next morning) to book your call and ask a few questions for your content plan.</p>
     <p class="lede" data-done-unfit hidden>Thanks for the honest answers. My packages start at $1,200 a month, so I might not be the right fit just yet. I'll email you instead with a few ideas and, if I can, someone who'd suit you better.</p>
   </div>
 </main>
@@ -3470,6 +3507,35 @@
 })();
 </script>
 
+
+<script>
+/* ---------- pricing: picking a package ----------
+   Clicking a card (anywhere but its button), or Enter or Space on it, moves
+   the blue outline to it and makes its button the solid one. */
+(function () {
+  'use strict';
+  var packs = [].slice.call(document.querySelectorAll('[data-packs] .pack'));
+  function pick(card) {
+    packs.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle('is-pick', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+      var btn = c.querySelector('.btn');
+      if (btn) btn.classList.toggle('outline', !on);
+    });
+  }
+  packs.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.btn')) return;
+      pick(c);
+    });
+    c.addEventListener('keydown', function (e) {
+      if (e.target !== c) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); }
+    });
+  });
+})();
+</script>
 <script defer src="/js/lenis.min.js"></script>
 <script defer src="/js/smooth-scroll.js"></script>
 <script defer src="/js/page-transition.js"></script>
@@ -3477,26 +3543,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 
 <script>
-/* ---------- what I offer: the phone ----------
-   The clip loads the first time the card comes into view (preload none, no
-   src until then), plays muted on a loop, and pauses when the card leaves.
-   With reduced motion or data saver on, the poster stays. */
-(function () {
-  'use strict';
-  var video = document.querySelector('.offer-phone video');
-  if (!video || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (navigator.connection && navigator.connection.saveData) return;
-  new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) {
-      if (!video.getAttribute('src')) video.src = video.getAttribute('data-src');
-      var p = video.play();
-      if (p && p.catch) p.catch(function () {});
-    } else {
-      video.pause();
-    }
-  }, { threshold: 0.25 }).observe(video);
-})();
+
 </script>
 </body>
 </html>

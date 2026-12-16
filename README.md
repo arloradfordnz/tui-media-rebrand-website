@@ -11,11 +11,14 @@ deployed on Vercel.
   setting in the Vercel project at the same time.
   - `index.html` — the whole site: markup, styles and script in one file.
   - **One page (Dec 2026).** The home page is the whole site, in this order:
-    hero, logo strip, proof (`#proof`: two clients' view counts against their
-    usual posts, with dashed slots waiting for screenshots), what you get
-    (`#services`), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
-    $2,800), how it works (`#process`), about (`#about`), FAQ, then the closing
-    call to action. The nav and footer link to those sections.
+    hero, overview (`#overview`, plain text), featured work (`#work`: four
+    client stills, not links), what you get (`#services`: heading left, the
+    five steps right), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
+    $2,800; click a card to move the blue outline to it), how it works
+    (`#process`), about (`#about`), FAQ, then the closing call to action
+    (the free month content plan) and the footer (`.site-foot`: logo and line,
+    page links, contact, then the copyright row). The nav and footer link to
+    those sections. The logo strip and the view-count proof were taken out.
   - The old About, Case studies (`/work`, `/work/case/`) and packages
     (`/monthly-content`) pages are gone. `vercel.json` redirects them, and
     `/video-ads` and `/testimonial-films`, to `/`. The case-study clips are
@@ -24,8 +27,6 @@ deployed on Vercel.
     `index.html` ("pricing" in the stylesheet). A card's button opens the form
     with that package picked (`data-interest`). Old `?package=grow` links still
     pick it too.
-  - The proof numbers are views from the clients' own accounts. Don't add
-    enquiry or booking numbers there that didn't come from a client.
   - Buttons, on every page: the label and nothing else, no arrow or icon. A
     solid button inverts to its outline on hover; an outline button fills.
     Only the colours change, nothing moves.
