@@ -1438,7 +1438,6 @@
     letter-spacing: -0.01em; text-transform: none; color: var(--ink);
   }
   .ask-q:focus { outline: none; }
-  .ask-hint { margin: calc(-1 * var(--s-1)) 0 var(--s-1); font-size: var(--t-small); color: var(--muted); line-height: 1.5; }
 
   .ask-opts { display: grid; gap: var(--s-1); }
   .ask-opt {
@@ -2333,7 +2332,6 @@
   <form data-form novalidate>
     <div class="ask-step" data-step="sell">
       <h2 class="ask-q" id="q-sell" tabindex="-1">What does your business do?</h2>
-      <p class="ask-hint">A sentence is plenty.</p>
       <div class="field">
         <input id="f-sell" name="sell" type="text" aria-labelledby="q-sell" placeholder="Type your answer" required>
       </div>
@@ -2374,7 +2372,6 @@
 
     <div class="ask-step" data-step="reach" hidden>
       <h2 class="ask-q" tabindex="-1">Contact details</h2>
-      <p class="ask-hint">I'll be in touch within an hour on business days, unless I'm out on a shoot 😉</p>
       <div class="field field--float">
         <input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required>
         <label for="f-phone">Phone</label>
