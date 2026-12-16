@@ -548,8 +548,8 @@
      44px tap target. */
   .wordmark i {
     display: block;
-    height: 28px;
-    width: 138px;                       /* full lockup, artwork is 4.9:1 */
+    height: 34px;
+    width: 167px;                       /* full lockup, artwork is 4.9:1 */
     background: var(--logo-full) no-repeat left center / contain;
   }
   /* centred on the bar itself, not just the space between logo and CTA —
@@ -1499,6 +1499,8 @@
   .form-step .field--boxed label {
     position: static; width: auto; height: auto; margin: 0;
     clip-path: none; overflow: visible; padding-left: var(--s-1);
+    text-transform: none; letter-spacing: 0;
+    font-size: 0.875rem; font-weight: 500; color: var(--ink);
   }
   .form-step .split { align-items: end; }
   .field-note { font-size: var(--t-small); color: var(--muted); line-height: 1.45; padding-left: var(--s-1); }
@@ -1661,9 +1663,6 @@
   /* pricing: the cards are picked by clicking them */
   .way-card.pack { cursor: pointer; transition: box-shadow 260ms var(--ease-out); }
   .way-card.pack:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (hover: hover) and (pointer: fine) {
-    .way-card.pack:not(.is-pick):hover { box-shadow: 0 0 0 1px var(--hairline); }
-  }
 
   /* ---------- footer ----------
      Inside the closing panel, under the call to action: the logo and a line
@@ -1698,6 +1697,7 @@
     font-size: var(--t-small);
   }
   .foot-bottom a { text-decoration: underline; text-underline-offset: 2px; }
+  .foot-rating .rating-stars { margin-right: 8px; color: var(--accent); }
   @media (hover: hover) and (pointer: fine) {
     .site-foot a:hover { color: var(--ink); }
   }
@@ -1814,7 +1814,7 @@
     .avail { letter-spacing: 0.04em; }
     .nav { height: 56px; padding-left: var(--s-3); }
     :root { --nav-h: 56px; }
-    .wordmark i { height: 22px; width: 108px; }
+    .wordmark i { height: 26px; width: 128px; }
     /* links out, so the mark and the CTA get the whole pill */
     .nav-links { display: none; }
     .closing-foot .foot-logo img { height: 27px; }
@@ -1954,6 +1954,32 @@
   </div>
 </section>
 
+
+<!-- ============ LOGOS ============ -->
+<section class="logos">
+  <div class="logo-row">
+  <p class="logo-title">Who I've <br>filmed for</p>
+  <div class="logo-marquee">
+    <div class="logo-track" data-marquee-logos>
+      <div class="logo-run">
+        <span class="logo-item"><img src="/img/logo-johnson-residential.webp" alt="Johnson Residential" width="350" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-landscape-transformers.webp" alt="Landscape Transformers" width="340" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-nelson-city-council.webp" alt="Nelson City Council" width="311" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-nelson-heli-rescue.webp" alt="Nelson Marlborough Rescue Helicopter Trust" width="319" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-sky-automotive.webp" alt="Sky Automotive" width="202" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-you-build.webp" alt="You Build" width="340" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-team-bainbridge.webp" alt="Team Bainbridge" width="317" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-zebratech.webp" alt="ZebraTech" width="311" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-mac-hops.webp" alt="Mac Hops" width="311" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-nelson-english-centre.webp" alt="Nelson English Centre" width="311" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-nelson-auto-glass.webp" alt="Nelson Auto Glass" width="311" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-brook-sanctuary.webp" alt="Brook Waimārama Sanctuary" width="564" height="140" decoding="async"></span>
+        <span class="logo-item"><img src="/img/logo-moana.webp" alt="Moana" width="311" height="140" decoding="async"></span>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
 
 <!-- ============ OVERVIEW ============
      A short plain-words overview of the offer, in place of the old view
@@ -2297,7 +2323,7 @@
       <span class="btn-label"><span>Get my free content plan</span><span aria-hidden="true">Get my free content plan</span></span>
     </a>
   </div>
-  <p class="cta-note"><span class="cta-part"><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a class="rating-link" href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">5.0 from 14 Google reviews</a></span><span class="cta-part">Call back within an hour</span></p>
+  <p class="cta-note"><span class="cta-part">Call back within an hour</span></p>
 
   <footer class="site-foot">
     <div class="foot-grid">
@@ -2318,13 +2344,12 @@
         <p class="foot-h">Get in touch</p>
         <a href="#book" data-route="book">Get your free content plan</a>
         <a href="mailto:hello@tuimedia.nz">hello@tuimedia.nz</a>
-        <a href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">Google reviews</a>
         <span>Nelson, New Zealand</span>
       </div>
     </div>
     <div class="foot-bottom">
       <span>&copy; <span data-year>2026</span> Tui Media</span>
-      <span>Monthly content only. Weddings and events are at <a href="https://www.arloradford.nz/" target="_blank" rel="noopener">arloradford.nz</a></span>
+      <span class="foot-rating"><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a class="rating-link" href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">5.0 from 14 Google reviews</a></span>
     </div>
   </footer>
 </div>
