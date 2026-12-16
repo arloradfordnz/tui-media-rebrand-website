@@ -69,23 +69,28 @@ a click on the dimmed page or the close button shuts it too. Opening it adds
 instead of taking the visitor off the site. A page loaded at `/#book` (old links,
 the 404 page, `llms.txt`) opens with the popup up. The logo goes to the top.
 
-It asks one question per screen: what the business does, monthly budget,
-package, when they want to start, then name and business, then phone, email and
-optional notes. A tap on a choice moves on by itself; typed answers use Next or
-Enter. Arrow keys change a choice without moving on, so keyboard users aren't
-thrown forward. The package buttons in `#pricing` (`data-interest`) and old
-`?package=grow` links answer the package question, and it's skipped. Answers are
-kept if the popup is closed, so opening it again carries on.
+It asks one question per screen: what the business does, package, when they
+want to start, then name and business ("Your details"), then phone, email and
+optional notes ("Contact details"). A tap on a choice moves on by itself; typed
+answers use Next or Enter. Arrow keys change a choice without moving on, so
+keyboard users aren't thrown forward. The package buttons in `#pricing`
+(`data-interest`) and old `?package=grow` links answer the package question, and
+it's skipped. Answers are kept if the popup is closed, so opening it again
+carries on.
 
 It validates each screen, checks them all again, posts JSON to `/api/enquiry`,
-and that function emails the details through Resend. A lead whose monthly budget
-is "Under $1,200" still sends, but sees a "might not be the right fit just yet,
-I'll email you" thank-you, and the email subject reads "Check fit" instead of
-"Call back now". That rule lives in both `index.html` (`looksUnfit`) and
+and that function emails the details through Resend. The email has to have a dot
+and an ending after the @, and the phone has to be a New Zealand number (021 123
+4567, 03 548 1234, +64 21 123 4567) or a full international one starting with +.
+Those checks (`emailOk`, `phoneOk`) live in both `index.html` and
 `api/enquiry.js`, so a change goes in both. Spam is caught by an off-screen
 honeypot field and a minimum time on the page; both are answered with a quiet
-200 and nothing is sent. It needs `RESEND_API_KEY` in the Vercel project's
-environment variables.
+200 and nothing is sent.
+
+It needs `RESEND_API_KEY` in the Vercel project's environment variables, set for
+**Preview as well as Production** if you want to test the form on a preview
+link. Without it the function answers 500 and the popup shows the "Something
+went wrong" message with the email fallback.
 
 While it sends, the button reads "Sending…" (the function waits on the email and the
 CRM, which can take a few seconds). If the send fails, the error offers a `mailto:`
@@ -93,7 +98,7 @@ link with every answer already in the email body, so the lead isn't lost.
 
 Three custom events go to Vercel Web Analytics: `Form opened` (once per visit),
 `Form contact details` (reached the name question) and `Enquiry sent` (with the
-package and the fit), for a click → form → sent funnel. Custom events only appear
+package and when they want to start), for a click → form → sent funnel. Custom events only appear
 on a Vercel Pro plan; on Hobby they're quietly dropped.
 
 ## Performance

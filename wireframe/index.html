@@ -1461,7 +1461,6 @@
   .ask-actions { display: flex; justify-content: space-between; gap: var(--s-2); }
   .ask-actions .btn, .ask .done .btn { margin-top: var(--s-1); }
   .ask-actions [data-next] { margin-left: auto; }
-  .ask .form-note { margin-top: 0; }
   .ask .done { background: none; padding: var(--s-3) 0 var(--s-1); }
   .ask .done .btn { margin-top: var(--s-4); }
 
@@ -1483,7 +1482,6 @@
     line-height: 1.45;
     color: var(--error);
   }
-  .field-error::before { content: "!"; font-weight: 700; flex: none; }
   .field-error a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   /* the button while the enquiry is on its way */
   form .btn:disabled { cursor: progress; opacity: 0.75; }
@@ -2324,8 +2322,7 @@
      button (data-route="book"), and any link to #book, opens it. One
      question per screen: the qualifying ones first, then where to reach
      them. A tap on a choice moves on by itself; typed answers use Next
-     or Enter. A monthly budget under $1,200 still sends, but sees a
-     different thank-you, and the email subject says to check the fit. -->
+     or Enter. -->
 <dialog class="ask" data-ask aria-label="Book a free call" data-lenis-prevent>
   <div class="ask-top">
     <p class="ask-count" data-ask-count aria-live="polite"></p>
@@ -2341,17 +2338,6 @@
         <input id="f-sell" name="sell" type="text" aria-labelledby="q-sell" placeholder="Type your answer" required>
       </div>
     </div>
-
-    <fieldset class="ask-step" data-step="budget" hidden>
-      <legend class="ask-q" id="q-budget" tabindex="-1">What's your monthly budget?</legend>
-      <p class="ask-hint">For content, not counting ad spend.</p>
-      <div class="field ask-opts">
-        <label class="ask-opt"><input type="radio" name="budget" value="Under $1,200" required><span>Under $1,200</span></label>
-        <label class="ask-opt"><input type="radio" name="budget" value="$1,200 to $1,800"><span>$1,200 to $1,800</span></label>
-        <label class="ask-opt"><input type="radio" name="budget" value="$1,800 to $2,800"><span>$1,800 to $2,800</span></label>
-        <label class="ask-opt"><input type="radio" name="budget" value="$2,800 plus"><span>$2,800 plus</span></label>
-      </div>
-    </fieldset>
 
     <!-- the package buttons in #pricing (data-interest) and old links with
          ?package=grow answer this one on the way in, and then it's skipped -->
@@ -2375,7 +2361,7 @@
     </fieldset>
 
     <div class="ask-step" data-step="who" hidden>
-      <h2 class="ask-q" tabindex="-1">Who am I talking to?</h2>
+      <h2 class="ask-q" tabindex="-1">Your details</h2>
       <div class="field field--float">
         <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required>
         <label for="f-name">Your name</label>
@@ -2387,8 +2373,8 @@
     </div>
 
     <div class="ask-step" data-step="reach" hidden>
-      <h2 class="ask-q" tabindex="-1">Where can I call you back?</h2>
-      <p class="ask-hint">Within an hour during business hours, to book your call and start on your free month of content.</p>
+      <h2 class="ask-q" tabindex="-1">Contact details</h2>
+      <p class="ask-hint">I'll be in touch within an hour on business days, unless I'm out on a shoot 😉</p>
       <div class="field field--float">
         <input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required>
         <label for="f-phone">Phone</label>
@@ -2421,13 +2407,11 @@
         <span class="btn-label"><span data-next-text>Next</span><span aria-hidden="true" data-next-text>Next</span></span>
       </button>
     </div>
-    <p class="form-note" data-form-note hidden>I only use this to call you back. It isn't shared, and there's no mailing list.</p>
   </form>
 
   <div class="done" data-done hidden tabindex="-1" aria-live="polite">
     <h2>Got it.</h2>
-    <p class="lede" data-done-fit>Keep your phone handy. I'll call you back within an hour during business hours (or first thing the next morning) to book your call and ask a few questions for your content plan.</p>
-    <p class="lede" data-done-unfit hidden>Thanks for the honest answers. My packages start at $1,200 a month, so I might not be the right fit just yet. I'll email you instead with a few ideas and, if I can, someone who'd suit you better.</p>
+    <p class="lede">Keep your phone handy. I'll call you back within an hour during business hours (or first thing the next morning) to book your call and ask a few questions for your content plan.</p>
     <button class="btn outline" type="button" data-ask-close>
       <span class="btn-label"><span>Back to the site</span><span aria-hidden="true">Back to the site</span></span>
     </button>
@@ -2849,7 +2833,6 @@
   var backBtn      = bookForm.querySelector('[data-back]');
   var nextBtn      = bookForm.querySelector('[data-next]');
   var nextTexts    = [].slice.call(bookForm.querySelectorAll('[data-next-text]'));
-  var formNote     = bookForm.querySelector('[data-form-note]');
   var allSteps     = [].slice.call(bookForm.querySelectorAll('[data-step]'));
 
   /* the package question is skipped once a package button has answered it */
@@ -2869,8 +2852,27 @@
 
   function messageFor(el) {
     if (el.type === 'radio') return 'Pick one to keep going.';
-    if (el.validity.typeMismatch && el.type === 'email') return 'That email address does not look right.';
+    if (el.validity.valueMissing) return MISSING[el.name] || 'This one is needed.';
+    if (el.type === 'email') return 'That email address does not look right.';
+    if (el.type === 'tel') return 'That does not look like a phone number. Try something like 021 123 4567.';
     return MISSING[el.name] || 'This one is needed.';
+  }
+
+  /* The browser's own email check lets "sam@gmail" through, and a tel field
+     takes any text at all. These catch typos before they cost a lead: an
+     email needs a dot and an ending after the @, and a phone number has to
+     be a New Zealand one (021 123 4567, 03 548 1234, +64 21 123 4567) or a
+     full international number starting with +. Spaces, dashes, dots and
+     brackets are fine. Keep in step with api/enquiry.js. */
+  function emailOk(v) { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v.trim()); }
+  function phoneOk(v) {
+    var d = v.replace(/[\s\-().]/g, '');
+    return /^0[2-9]\d{6,9}$/.test(d) || /^\+?64[2-9]\d{6,9}$/.test(d) || /^\+[1-9]\d{7,14}$/.test(d);
+  }
+  function setFormatError(el) {
+    if (!el.value.trim()) { el.setCustomValidity(''); return; }
+    var ok = el.type === 'email' ? emailOk(el.value) : el.type === 'tel' ? phoneOk(el.value) : true;
+    el.setCustomValidity(ok ? '' : 'bad format');
   }
 
   /* a set of choices carries its error on the group, not on one option */
@@ -2922,6 +2924,7 @@
     controls(scope).forEach(function (el) {
       if (el.name === 'website') return;
       if (el.type === 'radio') { if (seen[el.name]) return; seen[el.name] = true; }
+      setFormatError(el);
       clearError(el);
       if (!el.checkValidity()) {
         showError(el, messageFor(el));
@@ -2953,8 +2956,7 @@
     countEl.textContent = 'Question ' + (i + 1) + ' of ' + list.length;
     barEl.style.width = ((i + 1) / list.length * 100) + '%';
     backBtn.hidden = i === 0;
-    nextTexts.forEach(function (t) { t.textContent = last ? 'Call me back' : 'Next'; });
-    formNote.hidden = !last;
+    nextTexts.forEach(function (t) { t.textContent = last ? 'Send' : 'Next'; });
     ask.scrollTop = 0;
     if (moveFocus !== false) focusStep(step);
     if (step.getAttribute('data-step') === 'who' && !contactSeen) { contactSeen = true; track('Form contact details'); }
@@ -3058,13 +3060,6 @@
     }, 220);
   });
 
-  /* a poor fit on paper: a monthly budget under the cheapest package.
-     They still get sent, with a different thank-you. Keep in step with
-     looksUnfit in api/enquiry.js */
-  function looksUnfit(d) {
-    return d.budget === 'Under $1,200';
-  }
-
   function send(list) {
     for (var n = 0; n < list.length; n++) {
       var bad = firstInvalid(list[n]);
@@ -3091,10 +3086,7 @@
     }).then(function (res) {
       if (!res.ok) throw new Error('send failed');
 
-      var unfit = looksUnfit(data);
-      track('Enquiry sent', { interest: data.interest || 'Not given', fit: unfit ? 'check' : 'good' });
-      done.querySelector('[data-done-fit]').hidden = unfit;
-      done.querySelector('[data-done-unfit]').hidden = !unfit;
+      track('Enquiry sent', { interest: data.interest || 'Not given', when: data.when || 'Not given' });
       bookForm.hidden = true;
       countEl.textContent = '';
       barEl.style.width = '100%';
@@ -3118,12 +3110,12 @@
     nextBtn.disabled = on;
     backBtn.disabled = on;
     bookForm.setAttribute('aria-busy', on ? 'true' : 'false');
-    nextTexts.forEach(function (s) { s.textContent = on ? 'Sending…' : 'Call me back'; });
+    nextTexts.forEach(function (s) { s.textContent = on ? 'Sending…' : 'Send'; });
   }
 
   var MAIL_LABELS = {
     name: 'Name:', business: 'Business:', email: 'Email:', phone: 'Phone:',
-    sell: 'What does your business do?', budget: 'Monthly budget:',
+    sell: 'What does your business do?',
     interest: 'Which package?', when: 'When do you want to start?',
     notes: 'Anything else?'
   };
@@ -3140,6 +3132,7 @@
     if (!el || !el.closest) return;
     var t = targetsOf(el)[0];
     if (!t || t.getAttribute('aria-invalid') !== 'true') return;
+    setFormatError(el);
     if (el.checkValidity()) clearError(el);
   }
   bookForm.addEventListener('input', recheck);
