@@ -13,7 +13,7 @@ deployed on Vercel.
   - **One page (Dec 2026).** The home page is the whole site, in this order:
     hero, overview (`#overview`, plain text), featured work (`#work`: a
     full-width row of 13 vertical client videos from `media/work/`, styled
-    like social posts, autoplaying muted, tap for sound), what you get (`#services`: heading left, the
+    like social posts, autoplaying muted, drifting slowly, draggable, tap for sound), what you get (`#services`: heading left, the
     five steps right), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
     $2,800; click a card to move the blue outline to it), how it works
     (`#process`), about (`#about`), FAQ, then the closing call to action
