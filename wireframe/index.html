@@ -47,7 +47,7 @@
       "name": "Tui Media",
       "alternateName": "Tui Media Nelson",
       "description": "We plan, film, edit and post short-form videos for Nelson and Tasman businesses every month, with Meta ads on Grow and Scale. From $1,200 a month.",
-      "slogan": "Video marketing that actually gets you booked",
+      "slogan": "Video marketing that gets locals talking",
       "url": "https://www.tuimedia.nz/",
       "image": [
         "https://www.tuimedia.nz/og.jpg",
@@ -1334,8 +1334,8 @@
      so the curtain and the page read as one continuous movement */
   .hero { --follow-ease: cubic-bezier(0.16, 1, 0.3, 1); }
   .hero .shell > * {
-    transition: opacity 700ms ease, transform 1300ms var(--follow-ease);
-    transition-delay: calc(var(--hero-i, 0) * 70ms + 180ms);
+    transition: opacity 600ms ease, transform 1000ms var(--follow-ease);
+    transition-delay: calc(var(--hero-i, 0) * 60ms + 120ms);
   }
   .hero .shell > :nth-child(2) { --hero-i: 1; }
   .hero .shell > :nth-child(3) { --hero-i: 2; }
@@ -2360,6 +2360,8 @@
   }
   .site-foot a { color: inherit; text-decoration: none; transition: color 200ms ease; }
   .foot-col a, .foot-col span { display: inline-flex; align-items: center; min-height: 36px; }
+  /* fingers need a bigger target than a pointer: 44px on touch screens */
+  @media (pointer: coarse) { .foot-col a, .foot-col span { min-height: 44px; } .foot-logo { display: inline-flex; min-height: 44px; align-items: center; } }
   .foot-bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4);
     margin-top: var(--s-5); padding: var(--s-3) 0 var(--s-2);
@@ -2612,7 +2614,7 @@
   <div class="hero-left">
   <div class="shell">
     <p class="avail"><i></i><span>Now taking on new clients</span></p>
-    <h1 tabindex="-1">Video marketing that actually gets you booked.</h1>
+    <h1 tabindex="-1">Video marketing that gets locals talking.</h1>
     <p class="lede">Short-form videos for Nelson and Tasman businesses, every month. We plan them, film them, edit them and post them, so you can get on with your work.</p>
     <div class="btn-row">
       <a class="btn" href="#book" data-route="book">
@@ -2713,22 +2715,22 @@
   <div class="logo-marquee">
     <div class="logo-track" data-marquee-logos>
       <div class="logo-run">
-        <span class="logo-item"><img style="--lh:18.0px" src="/img/logo-johnson-residential.webp" alt="Johnson Residential" width="342" height="36" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:37.7px" class="logo-knockout" src="/img/logo-landscape-transformers-white.webp" alt="Landscape Transformers" width="702" height="199" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:45.9px" src="/img/logo-nelson-city-council.webp" alt="Nelson City Council" width="222" height="98" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:43.4px" src="/img/logo-nelson-heli-rescue.webp" alt="Nelson Marlborough Rescue Helicopter Trust" width="307" height="128" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:52.9px" src="/img/logo-sky-automotive.webp" alt="Sky Automotive" width="198" height="136" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:19.7px" src="/img/logo-you-build.webp" alt="You Build" width="320" height="47" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:41.8px" src="/img/logo-team-bainbridge.webp" alt="Team Bainbridge" width="314" height="137" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:33.3px" src="/img/logo-zebratech.webp" alt="ZebraTech" width="295" height="73" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:39.3px" class="logo-knockout" src="/img/logo-mac-hops-white.webp" alt="Mac Hops" width="626" height="199" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:42.2px" src="/img/logo-nelson-english-centre.webp" alt="Nelson English Centre" width="232" height="97" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:33.6px" src="/img/logo-nelson-auto-glass.webp" alt="Nelson Auto Glass" width="245" height="82" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:37.0px" class="logo-knockout" src="/img/logo-brook-sanctuary-white.webp" alt="Brook Waimārama Sanctuary" width="829" height="193" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:46.6px" src="/img/logo-moana.webp" alt="Moana" width="166" height="122" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:53.0px" class="logo-knockout" src="/img/logo-petes-natural-white.webp?v=2" alt="Pete's Natural" width="223" height="200" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:34.8px" class="logo-knockout" src="/img/logo-pihopa-retreat-white.webp" alt="Pīhopa Retreat" width="1081" height="200" decoding="async"></span>
-        <span class="logo-item"><img style="--lh:41.6px" class="logo-knockout" src="/img/logo-bays-joinery-white.webp" alt="Bays Joinery" width="699" height="200" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:18.0px" src="/img/logo-johnson-residential.webp?v=2" alt="Johnson Residential" width="342" height="36" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:37.7px" class="logo-knockout" src="/img/logo-landscape-transformers-white.webp?v=2" alt="Landscape Transformers" width="423" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:45.9px" src="/img/logo-nelson-city-council.webp?v=2" alt="Nelson City Council" width="222" height="98" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:43.4px" src="/img/logo-nelson-heli-rescue.webp" alt="Nelson Marlborough Rescue Helicopter Trust" width="307" height="128" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:52.9px" src="/img/logo-sky-automotive.webp?v=2" alt="Sky Automotive" width="175" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:19.7px" src="/img/logo-you-build.webp?v=2" alt="You Build" width="320" height="47" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:41.8px" src="/img/logo-team-bainbridge.webp?v=2" alt="Team Bainbridge" width="275" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:33.3px" src="/img/logo-zebratech.webp?v=2" alt="ZebraTech" width="295" height="73" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:39.3px" class="logo-knockout" src="/img/logo-mac-hops-white.webp?v=2" alt="Mac Hops" width="377" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:42.2px" src="/img/logo-nelson-english-centre.webp?v=2" alt="Nelson English Centre" width="232" height="97" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:33.6px" src="/img/logo-nelson-auto-glass.webp?v=2" alt="Nelson Auto Glass" width="245" height="82" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:37.0px" class="logo-knockout" src="/img/logo-brook-sanctuary-white.webp?v=2" alt="Brook Waimārama Sanctuary" width="515" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:46.6px" src="/img/logo-moana.webp?v=2" alt="Moana" width="163" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:53.0px" class="logo-knockout" src="/img/logo-petes-natural-white.webp?v=3" alt="Pete's Natural" width="134" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:34.8px" class="logo-knockout" src="/img/logo-pihopa-retreat-white.webp?v=2" alt="Pīhopa Retreat" width="649" height="120" decoding="async"></span>
+        <span class="logo-item"><img fetchpriority="low" style="--lh:41.6px" class="logo-knockout" src="/img/logo-bays-joinery-white.webp?v=2" alt="Bays Joinery" width="419" height="120" decoding="async"></span>
       </div>
     </div>
   </div>
@@ -2801,10 +2803,10 @@
   <div class="shell">
     <div class="section-head center" data-anim>
       <h2>Pricing</h2>
-      <p class="lede">Every package has the videos and photos, a plan and shot list before each shoot, and us posting them for you. Grow and Scale add Meta ads. Ad spend is paid straight to Meta, at least $300 a month.</p>
+      <p class="lede">Every package includes the videos and photos, a plan and shot list before each shoot, and posting to your socials. Grow and Scale add Meta ads. Ad spend is paid straight to Meta, at least $300 a month.</p>
     </div>
     <div class="three-up" role="radiogroup" aria-label="Packages" data-packs>
-      <article class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Start" data-anim>
+      <div class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Start" data-anim>
         <div class="pack-head">
           <h3>Start</h3>
         </div>
@@ -2830,8 +2832,8 @@
             </a>
           </div>
         </div>
-      </article>
-      <article class="way-card pack is-pick" role="radio" aria-checked="true" tabindex="0" aria-label="Grow" data-anim>
+      </div>
+      <div class="way-card pack is-pick" role="radio" aria-checked="true" tabindex="0" aria-label="Grow" data-anim>
         <div class="pack-head">
           <h3>Grow</h3>
           <span class="way-tag">Most popular</span>
@@ -2859,8 +2861,8 @@
             </a>
           </div>
         </div>
-      </article>
-      <article class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Scale" data-anim>
+      </div>
+      <div class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Scale" data-anim>
         <div class="pack-head">
           <h3>Scale</h3>
         </div>
@@ -2887,7 +2889,7 @@
             </a>
           </div>
         </div>
-      </article>
+      </div>
     </div>
     <p class="small-print" data-anim>No GST. The first 3 months are a set block, then it's month to month with 14 days' notice. If your videos aren't delivered when we said they would be, you don't pay for that month.</p>
   </div>
@@ -3201,13 +3203,13 @@
       var navOver = function () {
         navWrap.classList.toggle('over-hero', hero.getBoundingClientRect().bottom > navWrap.offsetHeight);
       };
-      navOver();
+      requestAnimationFrame(navOver);
       window.addEventListener('scroll', navOver, { passive: true });
       window.addEventListener('resize', navOver);
     }
 
     var MIN_MS = 420;
-    var MAX_MS = 4000;
+    var MAX_MS = 2500;
     var SNAP_MS = 180; // time the bar takes to finish its dash to the edge
                         // once the real load signal has actually arrived
     var done = false;
@@ -3252,16 +3254,19 @@
       setTimeout(revealFirstPaint, Math.max(0, MIN_MS - waited));
     }
 
+    /* Lift on the document plus the brand font, not window load. Load also
+       waits on the card posters and logos, none of which sit under the
+       hero copy, and holding the curtain for them pushed the headline's
+       first paint (LCP) out past 3s on a phone. The font still gates it so
+       the headline never swaps typeface as it rises. */
     var fallback = setTimeout(revealFirstPaint, MAX_MS);
-    if (document.readyState === 'complete') {
-      clearTimeout(fallback);
-      settle();
-    } else {
-      window.addEventListener('load', function () {
-        clearTimeout(fallback);
-        settle();
-      }, { once: true });
+    function ready() { clearTimeout(fallback); settle(); }
+    function whenFonts() {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready, ready);
+      else ready();
     }
+    if (document.readyState !== 'loading') whenFonts();
+    else document.addEventListener('DOMContentLoaded', whenFonts, { once: true });
     // exit -> idle is handled by the single listener beside the router,
     // below, so both entry points into the curtain share one state machine.
   })();
