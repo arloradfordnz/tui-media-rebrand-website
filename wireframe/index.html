@@ -154,7 +154,7 @@
   ]
 }
 </script>
-<link rel="preload" href="/media/hero-trades-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/media/reel/hero-johnson-residential-cove.webp?v=1" as="image" fetchpriority="high">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Bricolage Grotesque, self-hosted. Served from Google Fonts until now,
@@ -749,6 +749,45 @@
   .hero.hero-pre .shell > * { opacity: 0; transform: translateY(22px); transition: none; }
   .hero-media { transition: opacity 1000ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: 120ms; }
   .hero.hero-pre .hero-media { opacity: 0; transform: scale(0.97); transition: none; }
+
+
+  /* ---------- hero: copy left, one vertical video right (Dec 2026) ----------
+     Replaces the full-bleed background clip. The copy sits in the left
+     column, left aligned; the right column holds a single 9:16 card in the
+     same style as the Featured work cards (name and tick on top, trade and
+     line at the bottom), looping a light 12s preview muted. Tap it for the
+     full video with sound. Below 961px they stack: copy, then the card,
+     centred and about phone-sized. These rules come last so they win over
+     the older full-frame hero rules above. */
+  .hero-reel-wrap { display: flex; align-items: center; justify-content: center; background: none; border-radius: 0; overflow: visible; }
+  .hero-reel-wrap::after { content: none; }
+  .hero-reel { flex: none; height: auto; }
+  .hero-reel video { opacity: 1; }
+  @media (min-width: 961px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-rows: auto;
+      align-items: center;
+      /* the same edges as the nav pill, so the copy lines up under the
+         logo and the card under the button */
+      padding: calc(var(--nav-space) + var(--s-4)) max(var(--frame), calc((100% - var(--content)) / 2 + var(--frame))) var(--s-5);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .hero-left, .hero-media { grid-area: auto; }
+    .hero-left > .shell {
+      align-items: flex-start; text-align: left;
+      padding: 0 0 0 var(--s-4);
+    }
+    .hero h1 { margin-inline: 0; max-width: 15ch; }
+    .hero .lede { margin-inline: 0; }
+    .hero .btn-row, .hero .avail { justify-content: flex-start; }
+    .hero-media.hero-reel-wrap { justify-content: flex-end; }
+    .hero-reel { width: min(100%, calc(min(74svh, 700px) * 9 / 16)); }
+  }
+  @media (max-width: 960px) {
+    .hero-reel-wrap { aspect-ratio: auto; max-height: none; }
+    .hero-reel { width: min(78vw, 360px, calc(72svh * 9 / 16)); }
+  }
 
   /* ---------- logo strip ---------- */
 
@@ -1986,8 +2025,13 @@
   </div>
   </div>
 
-  <div class="hero-media" aria-hidden="true">
-    <video poster="/media/hero-trades-poster.jpg" autoplay muted loop playsinline preload="auto"><source src="/media/hero-trades-720.mp4?v=2" type="video/mp4" media="(max-width: 768px)"><source src="/media/hero-trades.mp4?v=2" type="video/mp4"></video>
+  <div class="hero-media hero-reel-wrap">
+    <div class="reel hero-reel">
+      <video autoplay muted loop playsinline preload="auto" poster="/media/reel/hero-johnson-residential-cove.webp?v=1" src="/media/reel/hero-johnson-residential-cove.mp4?v=1" data-full="/media/work/johnson-residential-cove.mp4?v=3"></video>
+      <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
+      <div class="reel-bottom"><span class="reel-trade">Residential building</span><p class="reel-what">A montage from the cove build: the crew, the blockwork and the site from the air.</p></div>
+      <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
+    </div>
   </div>
 </section>
 
@@ -3339,6 +3383,37 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); }
     });
   });
+})();
+</script>
+<script>
+/* ---------- hero video ----------
+   Loops the light preview muted. Tapping it swaps in the full video with
+   sound from the start; tapping again mutes. It pauses when the hero
+   scrolls away. Reduced motion holds it on its poster until tapped. */
+(function () {
+  var card = document.querySelector('.hero-reel');
+  if (!card) return;
+  var v = card.querySelector('video'), b = card.querySelector('.reel-btn');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { v.removeAttribute('autoplay'); v.pause(); }
+  function setLoud(on) {
+    v.muted = !on;
+    card.classList.toggle('is-loud', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', 'Turn ' + (on ? 'off' : 'on') + ' sound for the Johnson Residential video');
+  }
+  b.addEventListener('click', function () {
+    if (card.classList.contains('is-loud')) { setLoud(false); if (still) v.pause(); return; }
+    if (v.getAttribute('src') !== v.getAttribute('data-full')) { v.src = v.getAttribute('data-full'); }
+    setLoud(true);
+    var p = v.play(); if (p) p.catch(function () {});
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!still || card.classList.contains('is-loud')) { var p = v.play(); if (p) p.catch(function () {}); } }
+      else { v.pause(); if (card.classList.contains('is-loud')) setLoud(false); }
+    }, { threshold: 0.25 }).observe(card);
+  }
 })();
 </script>
 <script>
