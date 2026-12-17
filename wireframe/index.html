@@ -1300,14 +1300,19 @@
      JS adds .hero-pre before first paint (the curtain is still down) and
      takes it off when the curtain starts to lift, so without JS or with
      reduced motion nothing is ever hidden. */
+  /* the hero is carried up behind the curtain: each piece starts well down
+     the screen and rises on a long expo-out that picks up the curtain's
+     own speed as it leaves (same family of curve, started a beat later),
+     so the curtain and the page read as one continuous movement */
+  .hero { --follow-ease: cubic-bezier(0.16, 1, 0.3, 1); }
   .hero .shell > * {
-    transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
-    transition-delay: calc(var(--hero-i, 0) * 110ms + 200ms);
+    transition: opacity 700ms ease, transform 1300ms var(--follow-ease);
+    transition-delay: calc(var(--hero-i, 0) * 70ms + 180ms);
   }
   .hero .shell > :nth-child(2) { --hero-i: 1; }
   .hero .shell > :nth-child(3) { --hero-i: 2; }
   .hero .shell > :nth-child(4) { --hero-i: 3; }
-  .hero.hero-pre .shell > * { opacity: 0; transform: translateY(22px); transition: none; }
+  .hero.hero-pre .shell > * { opacity: 0; transform: translate3d(0, 18vh, 0); transition: none; }
   .hero-media { transition: opacity 1000ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: 120ms; }
   .hero.hero-pre .hero-media { opacity: 0; transform: scale(0.97); transition: none; }
 
@@ -1344,8 +1349,15 @@
   @media (max-width: 640px) {
     .hero { --reel-w: 74vw; }
   }
-  .hero-reels { transition: opacity 1000ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: 450ms; }
-  .hero.hero-pre .hero-reels { opacity: 0; transform: translateY(30px); transition: none; }
+  /* the video cards follow the copy up, one after another left to right */
+  .hero .reel {
+    transition: opacity 700ms ease, transform 1400ms var(--follow-ease);
+    transition-delay: calc(var(--ri, 6) * 60ms + 320ms);
+  }
+  .hero .reel:nth-child(1) { --ri: 0; } .hero .reel:nth-child(2) { --ri: 1; }
+  .hero .reel:nth-child(3) { --ri: 2; } .hero .reel:nth-child(4) { --ri: 3; }
+  .hero .reel:nth-child(5) { --ri: 4; } .hero .reel:nth-child(6) { --ri: 5; }
+  .hero.hero-pre .reel { opacity: 0; transform: translate3d(0, 34vh, 0); transition: none; }
 
   /* ---------- logo strip ---------- */
 
