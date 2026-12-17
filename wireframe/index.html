@@ -1428,11 +1428,14 @@
   }
   /* no card, no fixed frame: height drives the box and width follows each
      logo's own aspect ratio, so nothing is stretched, squashed or clipped */
-  .logo-item { flex: none; display: flex; align-items: center; justify-content: center; height: 46px; }
+  /* every logo gets about the same visual area: wide wordmarks sit lower,
+     square marks taller (each img carries its own --lh, worked out from its
+     trimmed aspect ratio), so none of them shouts over the others */
+  .logo-item { flex: none; display: flex; align-items: center; justify-content: center; height: 64px; }
   .logo-item img {
-    height: 100%;
+    height: var(--lh, 40px);
     width: auto;
-    max-width: 190px;
+    max-width: none;
     filter: brightness(0) invert(1);
   }
   /* multi-colour logos get a proper one-colour knockout file (white, with
@@ -2464,7 +2467,8 @@
     .btn-row { width: 100%; justify-content: center; }
     /* ...except in the offer cards, where the button sits under left-aligned text */
     .way-card .btn-row { justify-content: flex-start; }
-    .logo-item { height: 34px; max-width: 140px; }
+    .logo-item { height: 46px; }
+    .logo-item img { height: calc(var(--lh, 40px) * 0.72); }
     .faq-a { padding-right: 0; }
     .closing { padding-inline: var(--s-3); }
   }
@@ -2677,19 +2681,19 @@
   <div class="logo-marquee">
     <div class="logo-track" data-marquee-logos>
       <div class="logo-run">
-        <span class="logo-item"><img src="/img/logo-johnson-residential.webp" alt="Johnson Residential" width="350" height="140" decoding="async"></span>
-        <span class="logo-item"><img class="logo-knockout" src="/img/logo-landscape-transformers-white.webp" alt="Landscape Transformers" width="491" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-city-council.webp" alt="Nelson City Council" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-heli-rescue.webp" alt="Nelson Marlborough Rescue Helicopter Trust" width="319" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-sky-automotive.webp" alt="Sky Automotive" width="202" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-you-build.webp" alt="You Build" width="340" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-team-bainbridge.webp" alt="Team Bainbridge" width="317" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-zebratech.webp" alt="ZebraTech" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img class="logo-knockout" src="/img/logo-mac-hops-white.webp" alt="Mac Hops" width="438" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-english-centre.webp" alt="Nelson English Centre" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-nelson-auto-glass.webp" alt="Nelson Auto Glass" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img class="logo-knockout" src="/img/logo-brook-sanctuary-white.webp" alt="Brook Waimārama Sanctuary" width="564" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-moana.webp" alt="Moana" width="311" height="140" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:17.3px" src="/img/logo-johnson-residential.webp" alt="Johnson Residential" width="342" height="36" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:36.1px" class="logo-knockout" src="/img/logo-landscape-transformers-white.webp" alt="Landscape Transformers" width="702" height="199" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:45.1px" src="/img/logo-nelson-city-council.webp" alt="Nelson City Council" width="222" height="98" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:43.8px" src="/img/logo-nelson-heli-rescue.webp" alt="Nelson Marlborough Rescue Helicopter Trust" width="307" height="128" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:51.7px" src="/img/logo-sky-automotive.webp" alt="Sky Automotive" width="198" height="136" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:21.3px" src="/img/logo-you-build.webp" alt="You Build" width="320" height="47" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:44.8px" src="/img/logo-team-bainbridge.webp" alt="Team Bainbridge" width="314" height="137" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:33.7px" src="/img/logo-zebratech.webp" alt="ZebraTech" width="295" height="73" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:40.1px" class="logo-knockout" src="/img/logo-mac-hops-white.webp" alt="Mac Hops" width="626" height="199" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:43.9px" src="/img/logo-nelson-english-centre.webp" alt="Nelson English Centre" width="232" height="97" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:35.3px" src="/img/logo-nelson-auto-glass.webp" alt="Nelson Auto Glass" width="245" height="82" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:37.6px" class="logo-knockout" src="/img/logo-brook-sanctuary-white.webp" alt="Brook Waimārama Sanctuary" width="829" height="193" decoding="async"></span>
+        <span class="logo-item"><img style="--lh:49.4px" src="/img/logo-moana.webp" alt="Moana" width="166" height="122" decoding="async"></span>
       </div>
     </div>
   </div>
