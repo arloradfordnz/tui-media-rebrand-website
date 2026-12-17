@@ -8,21 +8,24 @@ const FROM = 'Tui Media <noreply@tuimedia.nz>';
 const FIELD_LABELS = {
   name: 'Your name',
   business: 'Business',
-  email: 'Email',
   phone: 'Phone',
+  email: 'Email',
+  sell: 'What does your business do?',
   interest: 'Which package?',
-  sell: 'What kind of work do you do?',
   when: 'When do you want to start?',
   notes: 'Anything else?',
-  // no longer asked; kept so a tab still holding the old form sends a readable email
-  value: "What's a customer worth to you?",
-  spend: 'Monthly ad spend',
-  decision: 'Who signs this off?',
-  capacity: 'Could you handle more work right now?'
+  // no longer asked; kept so a tab still holding an older form sends a readable email
+  budget: "What's your monthly budget? (for content, not counting ad spend)",
+  value: "What's a new customer worth to you?",
+  spend: 'How much could you put into ads each month?',
+  capacity: 'Could you take on more work right now?',
+  decision: 'Who signs off on marketing?'
 };
-const FIELD_ORDER = ['name', 'business', 'email', 'phone', 'interest', 'sell', 'value', 'spend', 'when', 'decision', 'capacity', 'notes'];
-// `interest` is required in the form but not here, so a tab still
-// holding an older version of the page can still send its enquiry.
+const FIELD_ORDER = ['name', 'business', 'phone', 'email', 'sell', 'budget', 'value', 'spend', 'capacity', 'decision', 'interest', 'when', 'notes'];
+
+// `interest`, `phone` and the qualifying questions are required in the
+// popup but not here, so a tab still holding an older version of the page
+// can still send its enquiry.
 const REQUIRED = ['name', 'business', 'email', 'sell', 'when'];
 
 // The CRM files an enquiry as monthly (a retainer) only when `interest` is
@@ -38,10 +41,22 @@ function forCrm(data) {
     out.interest = 'Monthly content';
     extra.push(`Package: ${interest}`);
   }
+  if (String(data.when || '').trim()) extra.push(`Start: ${String(data.when).trim()}`);
   if (String(data.phone || '').trim()) extra.push(`Phone: ${String(data.phone).trim()}`);
   if (extra.length) out.notes = [extra.join('\n'), String(data.notes || '').trim()].filter(Boolean).join('\n');
   delete out.phone;
   return out;
+}
+
+// Same checks as the popup in index.html: an email needs a dot and an ending
+// after the @, and a phone has to be a New Zealand number or a full
+// international one starting with +. Keep the two in step.
+function emailOk(v) {
+  return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(String(v).trim());
+}
+function phoneOk(v) {
+  const d = String(v).replace(/[\s\-().]/g, '');
+  return /^0[2-9]\d{6,9}$/.test(d) || /^\+?64[2-9]\d{6,9}$/.test(d) || /^\+[1-9]\d{7,14}$/.test(d);
 }
 
 // Spam. `website` is a field people never see (it is moved off screen), so
@@ -118,8 +133,11 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, error: `Missing field: ${field}` });
     }
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+  if (!emailOk(data.email)) {
     return res.status(400).json({ ok: false, error: 'Invalid email' });
+  }
+  if (String(data.phone || '').trim() && !phoneOk(data.phone)) {
+    return res.status(400).json({ ok: false, error: 'Invalid phone' });
   }
 
   if (!process.env.RESEND_API_KEY) {
@@ -148,9 +166,8 @@ module.exports = async function handler(req, res) {
         from: FROM,
         to: [TO],
         reply_to: data.email,
-        subject: data.interest
-          ? `New enquiry (${data.interest}): ${data.business}`
-          : `New enquiry: ${data.business}`,
+        subject: `Call back now: ${data.business}`
+          + (data.interest ? ` (${data.interest})` : ''),
         html: `<table cellpadding="0" cellspacing="0">${rows}</table>`,
         text: textBody
       })
