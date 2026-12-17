@@ -1020,13 +1020,41 @@
      Entrance reveals are one-shot transitions (not keyframes) fired by an
      IntersectionObserver. Stagger is set per arrival in JS via --anim-delay. */
 
+  /* Same movement as the hero intro: a longer rise on a long expo-out, so
+     every section settles the way the hero did. Only transform, opacity and
+     clip-path move. */
+  :root { --follow-ease: cubic-bezier(0.16, 1, 0.3, 1); }
   [data-anim] {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+    transform: translate3d(0, 44px, 0);
+    transition: opacity 700ms ease, transform 1100ms var(--follow-ease), clip-path 1200ms var(--follow-ease);
     transition-delay: var(--anim-delay, 0ms);
   }
   [data-anim].in { opacity: 1; transform: none; }
+  /* headings come up out of a mask, line by line in feel */
+  .h-mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .h-mask > span { display: inline-block; transform: translate3d(0, 105%, 0); transition: transform 1100ms var(--follow-ease); transition-delay: calc(var(--anim-delay, 0ms) + 60ms); }
+  .in .h-mask > span, .in > .h-mask > span { transform: none; }
+  /* a heading block doesn't move as a whole: its heading rises out of the
+     mask and anything under it (a lede) follows a beat later */
+  [data-anim]:has(> h2 > .h-mask), h2[data-anim]:has(> .h-mask) { opacity: 1; transform: none; }
+  [data-anim]:has(> h2 > .h-mask) > :not(h2) {
+    opacity: 0; transform: translate3d(0, 24px, 0);
+    transition: opacity 700ms ease, transform 1100ms var(--follow-ease);
+    transition-delay: calc(var(--anim-delay, 0ms) + 220ms);
+  }
+  [data-anim].in:has(> h2 > .h-mask) > :not(h2) { opacity: 1; transform: none; }
+  /* pricing cards rise a little further and settle up from slightly small */
+  .pack[data-anim] { transform: translate3d(0, 70px, 0) scale(0.96); }
+  .pack[data-anim].in { transform: none; }
+  /* the About photo opens out from a smaller frame, the picture easing back */
+  .intro-team .block[data-anim] { opacity: 1; transform: none; clip-path: inset(10% 10% 10% 10% round var(--radius)); }
+  .intro-team .block[data-anim] img { transform: scale(1.18); transition: transform 1600ms var(--follow-ease); }
+  .intro-team .block[data-anim].in { clip-path: inset(0 0 0 0 round var(--radius)); }
+  .intro-team .block[data-anim].in img { transform: none; }
+  /* the offer card and the closing heading travel a touch more */
+  .offer[data-anim] { transform: translate3d(0, 64px, 0); }
+  .offer[data-anim].in { transform: none; }
 
   /* ---------- buttons ----------
      Plain pills with the label and nothing else. A solid button is filled
@@ -2528,8 +2556,12 @@
   @media (prefers-reduced-motion: reduce) {
     /* parked on its first logos, the faded edges still framing it */
     .logo-track { animation: none; }
-    /* a 6px settle instead of a 16px rise */
-    [data-anim] { transform: translateY(6px); }
+    /* a 6px settle instead of the long rise, and no masks or frames */
+    [data-anim], .pack[data-anim], .offer[data-anim] { transform: translateY(6px); }
+    .intro-team .block[data-anim], .intro-team .block[data-anim].in { clip-path: none; }
+    .intro-team .block[data-anim] img { transform: none; }
+    .h-mask > span { transform: none; transition: none; }
+    [data-anim]:has(> h2 > .h-mask) > :not(h2) { transform: none; }
     .nav-links .nav-label > span:nth-child(2) { display: none; }
     /* purely decorative pulses, nothing to read in them */
     .avail i::after { animation: none; opacity: 0; }
@@ -2540,7 +2572,7 @@
      pages guard against this with their .js class; this does it here. -->
 <noscript><style>
   .page-loader { display: none !important; }
-  [data-anim] { opacity: 1 !important; transform: none !important; }
+  [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 </style></noscript>
 </head>
 <body>
@@ -3309,6 +3341,16 @@
      phone: each step arrived alone and still waited out the delay of
      every step above it, so the seventh took 0.8s to show up. */
 
+  /* headings in a revealing block get wrapped in a mask so the words rise
+     up into place instead of fading */
+  [].forEach.call(document.querySelectorAll('[data-anim] > h2, h2[data-anim]'), function (h) {
+    if (h.closest('.hero') || h.querySelector('.h-mask')) return;
+    var inner = document.createElement('span'); var mask = document.createElement('span');
+    mask.className = 'h-mask';
+    while (h.firstChild) inner.appendChild(h.firstChild);
+    mask.appendChild(inner); h.appendChild(mask);
+  });
+
   var animEls = [].slice.call(document.querySelectorAll('[data-anim]'));
 
   function staggerBatch(els) {
@@ -3319,7 +3361,7 @@
         if (counts[i].parent === el.parentElement) { g = counts[i]; break; }
       }
       if (!g) { g = { parent: el.parentElement, n: 0 }; counts.push(g); }
-      el.style.setProperty('--anim-delay', (g.n++ * 60) + 'ms');
+      el.style.setProperty('--anim-delay', (g.n++ * 90) + 'ms');
     });
   }
 
