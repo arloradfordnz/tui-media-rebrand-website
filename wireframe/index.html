@@ -1415,6 +1415,9 @@
     max-width: 190px;
     filter: brightness(0) invert(1);
   }
+  /* multi-colour logos get a proper one-colour knockout file (white, with
+     the detail between colours cut out), so they skip the flat-white filter */
+  .logo-item img.logo-knockout { filter: none; }
 
   /* ---------- intro ----------
      Headline on the left in display type, the reading copy on the right at
@@ -2665,7 +2668,7 @@
         <span class="logo-item"><img src="/img/logo-mac-hops.webp" alt="Mac Hops" width="311" height="140" decoding="async"></span>
         <span class="logo-item"><img src="/img/logo-nelson-english-centre.webp" alt="Nelson English Centre" width="311" height="140" decoding="async"></span>
         <span class="logo-item"><img src="/img/logo-nelson-auto-glass.webp" alt="Nelson Auto Glass" width="311" height="140" decoding="async"></span>
-        <span class="logo-item"><img src="/img/logo-brook-sanctuary.webp" alt="Brook Waimārama Sanctuary" width="564" height="140" decoding="async"></span>
+        <span class="logo-item"><img class="logo-knockout" src="/img/logo-brook-sanctuary-white.webp" alt="Brook Waimārama Sanctuary" width="564" height="140" decoding="async"></span>
         <span class="logo-item"><img src="/img/logo-moana.webp" alt="Moana" width="311" height="140" decoding="async"></span>
       </div>
     </div>
