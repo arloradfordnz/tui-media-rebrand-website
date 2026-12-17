@@ -6,7 +6,7 @@ const TO = 'hello@tuimedia.nz';
 const FROM = 'Tui Media <noreply@tuimedia.nz>';
 
 const FIELD_LABELS = {
-  name: 'Your name',
+  name: 'Name',
   business: 'Business',
   phone: 'Phone',
   email: 'Email',
@@ -79,6 +79,86 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// The notification email, styled to match the Tui Media CRM's own emails:
+// navy ground, white wordmark, Bricolage Grotesque, muted labels with bright
+// values, and pill buttons in the site's blue. Table layout and inline styles
+// so it holds up in Gmail and Outlook.
+const C = { bg: '#060D1A', card: '#0E1830', line: 'rgba(239, 242, 248, 0.13)', text: '#EFF2F8', muted: '#8996B2', faint: '#7A88A6', foot: '#5F6E8C', accent: '#6E9BF7', onAccent: '#0A1428' };
+
+function enquiryEmail(data) {
+  const v = (f) => escapeHtml(String(data[f] || '').trim());
+  const name = v('name');
+  const first = escapeHtml(String(data.name || '').trim().split(/\s+/)[0] || 'Someone');
+  const business = v('business');
+  const phoneRaw = String(data.phone || '').trim();
+  const telHref = phoneRaw.replace(/[^\d+]/g, '');
+
+  const summary = [v('interest'), data.when ? `starting ${escapeHtml(String(data.when).trim().toLowerCase())}` : '']
+    .filter(Boolean).join(', ');
+
+  const rows = FIELD_ORDER
+    .filter((f) => String(data[f] || '').trim())
+    .map((f, i) => {
+      let value = escapeHtml(String(data[f]).trim()).replace(/\n/g, '<br>');
+      if (f === 'email') value = `<a href="mailto:${v('email')}" style="color:${C.text};text-decoration:none;">${value}</a>`;
+      if (f === 'phone') value = `<a href="tel:${telHref}" style="color:${C.text};text-decoration:none;">${value}</a>`;
+      const top = i === 0 ? '' : `border-top:1px solid ${C.line};`;
+      return `<tr><td style="${top}padding:14px 0;">`
+        + `<p style="margin:0 0 4px;color:${C.faint};font-size:12px;line-height:1.4;letter-spacing:0.02em;">${escapeHtml(FIELD_LABELS[f])}</p>`
+        + `<p style="margin:0;color:${C.text};font-size:15px;line-height:1.5;">${value}</p>`
+        + `</td></tr>`;
+    }).join('');
+
+  const pill = (href, label, solid) => solid
+    ? `<a href="${href}" style="display:inline-block;background:${C.accent};color:${C.onAccent};padding:13px 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-0.01em;margin:0 10px 10px 0;">${label}</a>`
+    : `<a href="${href}" style="display:inline-block;border:1px solid ${C.line};color:${C.text};padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-0.01em;margin:0 10px 10px 0;">${label}</a>`;
+  const buttons = (telHref ? pill(`tel:${telHref}`, `Call ${first}`, true) : '')
+    + (data.email ? pill(`mailto:${v('email')}`, 'Reply by email', !telHref) : '');
+
+  return `<!DOCTYPE html>
+<html lang="en" style="background:${C.bg};margin:0;padding:0;">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark only"><meta name="supported-color-schemes" content="dark only">
+<style>
+  @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(https://dashboard.tuimedia.nz/fonts/bricolage-grotesque-latin.woff2) format('woff2'); }
+  :root { color-scheme: dark only; supported-color-schemes: dark only; }
+  html, body { background:${C.bg} !important; margin:0 !important; padding:0 !important; }
+  @media (prefers-color-scheme: light) { html, body, .email-bg { background:${C.bg} !important; } }
+  @media (max-width: 600px) { .gutter { padding-left:22px !important; padding-right:22px !important; } .card-pad { padding:4px 20px !important; } }
+</style>
+</head>
+<body bgcolor="${C.bg}" style="background:${C.bg};margin:0;padding:0;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;color:${C.text};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" class="email-bg" style="background:${C.bg};width:100%;">
+<tr><td align="center" style="padding:48px 0;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0 auto;">
+  <tr><td class="gutter" style="padding:0 40px 36px;">
+    <img src="https://dashboard.tuimedia.nz/Primary_White.png" alt="Tui Media" width="140" height="29" style="display:block;border:0;outline:none;">
+  </td></tr>
+  <tr><td class="gutter" style="padding:0 40px;">
+    <p style="margin:0 0 12px;color:${C.accent};font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">New enquiry from the website</p>
+    <h2 style="margin:0 0 16px;font-size:26px;line-height:1.1;letter-spacing:-0.035em;color:${C.text};font-weight:500;">${business || name}</h2>
+    <p style="margin:0;color:${C.muted};font-size:15px;line-height:1.7;"><span style="color:${C.text};font-weight:600;">${name}</span> wants a call back${summary ? ` about the <span style="color:${C.text};">${summary}</span>` : ''}.</p>
+    <div style="margin:28px 0 0;">${buttons}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;background:${C.card};border:1px solid ${C.line};border-radius:20px;">
+      <tr><td class="card-pad" style="padding:6px 28px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>
+      </td></tr>
+    </table>
+    <div style="border-top:1px solid ${C.line};margin-top:36px;padding-top:20px;">
+      <p style="color:${C.faint};font-size:13px;line-height:1.55;margin:0;">Hit reply to answer ${first} by email. It goes straight to them.</p>
+    </div>
+  </td></tr>
+  <tr><td class="gutter" style="padding:28px 40px 0;color:${C.foot};font-size:12px;">
+    &copy; ${new Date().getFullYear()} Tui Media &middot; <a href="https://tuimedia.nz" style="color:${C.faint};text-decoration:none;">www.tuimedia.nz</a>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`;
+}
+
 // Needs CRM_ENQUIRY_URL (https://<crm>/api/enquiry) and CRM_ENQUIRY_SECRET set
 // in the Vercel project. With either missing this is a no-op, which is the
 // right behaviour for a preview deployment that has no business writing to the
@@ -145,10 +225,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'Email is not configured' });
   }
 
-  const rows = FIELD_ORDER
-    .filter((f) => String(data[f] || '').trim())
-    .map((f) => `<tr><td style="padding:4px 12px 4px 0;color:#666;white-space:nowrap;vertical-align:top">${escapeHtml(FIELD_LABELS[f])}</td><td style="padding:4px 0">${escapeHtml(data[f]).replace(/\n/g, '<br>')}</td></tr>`)
-    .join('');
+  const html = enquiryEmail(data);
 
   const textBody = FIELD_ORDER
     .filter((f) => String(data[f] || '').trim())
@@ -168,7 +245,7 @@ module.exports = async function handler(req, res) {
         reply_to: data.email,
         subject: `Call back now: ${data.business}`
           + (data.interest ? ` (${data.interest})` : ''),
-        html: `<table cellpadding="0" cellspacing="0">${rows}</table>`,
+        html,
         text: textBody
       })
     });
