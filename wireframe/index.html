@@ -179,7 +179,7 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Monthly package, Scale",
-              "description": "8 videos, 30 photos and up to 4 shoots a month, posted to your social accounts, Meta ads managed with new ads tested every month, instant lead alerts, every enquiry tracked, and a monthly results call plus a plan for the next month. 3 month start, then month to month.",
+              "description": "8 videos, 30 photos and 2 longer shoots a month, posted to your social accounts, Meta ads managed with new ads tested every month, instant lead alerts, every enquiry tracked, and a monthly results call plus a plan for the next month. 3 month start, then month to month.",
               "areaServed": {
                 "@type": "City",
                 "name": "Nelson"
@@ -1723,7 +1723,7 @@
      purpose: the image fills it absolutely, so the picture can never make
      the row taller than the words. */
   .team .block { position: relative; min-height: 360px; }
-  .team .block img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .team .block img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
   .team-body { align-self: center; }
   .team-body p + p { margin-top: var(--s-3); }
   .team-body .btn-row { margin-top: var(--s-4); justify-content: flex-start; }
@@ -2235,6 +2235,8 @@
   .reels.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   .reels.is-dragging .reel-btn { cursor: grabbing; }
   .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0; }
+  .reel .reel-full { opacity: 0; }
+  .reel.is-full .reel-full { opacity: 1; }
   .reel::before { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
   .reel::before { top: 0; height: 26%; background: linear-gradient(rgba(0, 0, 0, 0.55), transparent); }
   .reel-top {
@@ -2697,7 +2699,7 @@
       <div class="offer-copy offer-list">
         <ol class="offer-steps">
           <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><div><b>Scripted</b><span>We plan each video around your business and audience, so every shoot has a point.</span></div></li>
-          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg></span><div><b>Filmed on site</b><span>Two to four shoots a month, depending on your package.</span></div></li>
+          <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></svg></span><div><b>Filmed on site</b><span>Two shoots a month, longer ones on Scale.</span></div></li>
           <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><b>Edited</b><span>First edits within 3 working days, with two rounds of changes.</span></div></li>
           <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="m20 15-4.5-4.5L6 20"/></svg></span><div><b>Posted for you</b><span>Straight onto your social accounts, so locals keep seeing you.</span></div></li>
           <li><span class="offer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></span><div><b>Run as Meta ads</b><span>On Grow and Scale, the videos go out as ads to people nearby.</span></div></li>
@@ -2785,7 +2787,7 @@
           <ul class="ticks">
             <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>8 videos</li>
             <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>30 photos</li>
-            <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Up to 4 shoots</li>
+            <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>2 longer shoots</li>
             <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Posted to your social accounts</li>
             <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Meta ads managed, with new ads tested every month</li>
             <li><span class="fit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Instant lead alerts by text</li>
@@ -2834,7 +2836,7 @@
           <div>
             <span class="step-when">On site</span>
             <h3>Filming</h3>
-            <p>We come out two to four times a month with a shot list and film the work as it happens, without getting in your way.</p>
+            <p>We come out twice a month with a shot list and film the work as it happens, without getting in your way. On Scale the shoots run longer.</p>
           </div>
         </div>
         <div class="step" data-anim>
@@ -2869,7 +2871,7 @@
 <section class="intro" id="about">
   <div class="shell">
     <div class="team intro-team">
-      <div class="block" data-anim><img src="/img/arlo-radford.webp?v=5" alt="Arlo Radford, founder of Tui Media" width="1800" height="1200" loading="lazy" decoding="async"></div>
+      <div class="block" data-anim><img src="/img/arlo-radford.webp?v=6" alt="Arlo Radford, founder of Tui Media" width="1800" height="1200" loading="lazy" decoding="async"></div>
       <div class="team-body intro-body">
         <h2 data-anim>Kia ora, I'm Arlo</h2>
         <p data-anim>I started Tui Media here in Nelson to help local businesses get seen without it eating into their week. I plan, film and edit every video myself.</p>
@@ -3868,7 +3870,8 @@
    the videos never hold up the first paint. Posters past the first few
    are set just before their card comes in.
    Clicking or tapping a card
-   swaps in the full video with sound (media/work/) from the start;
+   brings in the full video with sound (media/work/) over the preview,
+   from the same moment, once it is playing;
    clicking it again mutes it. Only one card has sound at a time. With
    reduced motion nothing drifts or plays until tapped. */
 (function () {
@@ -3894,13 +3897,53 @@
     v.preload = 'auto'; v.src = v.getAttribute('data-src'); v.dataset.mode = 'preview';
   }
   function drop(v) { if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.dataset.mode = ''; try { v.load(); } catch (e) {} } }
-  function full(v) {
-    if (v.dataset.mode === 'full') return;
-    v.preload = 'auto'; v.src = v.getAttribute('data-full'); v.dataset.mode = 'full';
+  /* the full cut with sound goes in a second video on top of the preview,
+     hidden until it is actually playing, so the preview never blinks out
+     while the full file loads. It picks up where the preview is (the
+     preview is the full video's first 8 seconds). */
+  function fullOf(reel) {
+    var f = reel.querySelector('.reel-full');
+    if (f) return f;
+    var v = reel.querySelector('video');
+    var t = v.currentTime && v.currentTime < 7.6 ? v.currentTime : 0;
+    f = document.createElement('video');
+    f.className = 'reel-full';
+    f.setAttribute('playsinline', ''); f.loop = true; f.preload = 'auto';
+    /* on a slow connection the preview keeps playing while the full cut
+       loads, so once it's ready jump it to wherever the preview has got to */
+    var catchUps = 0;
+    function reveal() {
+      if (reel.classList.contains('is-full') || f.paused) return;
+      if (t && f.currentTime < t - 0.25) return; /* still seeking to the preview's spot */
+      var lead = v.currentTime - f.currentTime;
+      if (!v.paused && lead > 0.5 && v.currentTime < 7.6 && catchUps < 2) {
+        catchUps++; t = v.currentTime + 0.4; try { f.currentTime = t; } catch (e) {}
+        return;
+      }
+      reel.classList.add('is-full'); v.pause();
+    }
+    f.addEventListener('loadedmetadata', function () {
+      if (v.currentTime && v.currentTime < 7.6) t = v.currentTime + 0.15;
+      if (t && Math.abs(f.currentTime - t) > 0.25) { try { f.currentTime = t; } catch (e) {} }
+    });
+    f.addEventListener('playing', reveal);
+    f.addEventListener('timeupdate', reveal);
+    f.src = v.getAttribute('data-full') + (t ? '#t=' + t.toFixed(2) : '');
+    v.insertAdjacentElement('afterend', f);
+    return f;
   }
-  function play(v) { load(v); if (!v.getAttribute('src')) return; var p = v.play(); if (p) p.catch(function () {}); }
+  function active(reel) { return reel.classList.contains('is-full') ? reel.querySelector('.reel-full') : reel.querySelector('video'); }
+  function unfull(reel) {
+    var f = reel.querySelector('.reel-full');
+    if (f) { f.pause(); f.removeAttribute('src'); try { f.load(); } catch (e) {} f.remove(); }
+    reel.classList.remove('is-full');
+  }
+  function play(v) {
+    if (v.classList.contains('reel-full')) { var q = v.play(); if (q) q.catch(function () {}); return; }
+    load(v); if (!v.getAttribute('src')) return; var p = v.play(); if (p) p.catch(function () {});
+  }
   function setLoud(reel, on) {
-    var v = reel.querySelector('video'), b = reel.querySelector('.reel-btn');
+    var v = reel.querySelector('.reel-full') || reel.querySelector('video'), b = reel.querySelector('.reel-btn');
     var name = reel.querySelector('.reel-name').textContent;
     v.muted = !on;
     reel.classList.toggle('is-loud', on);
@@ -3968,17 +4011,16 @@
       if (dragged) return;
       if (reel.classList.contains('is-loud')) {
         setLoud(reel, false);
-        if (still) v.pause();
+        if (still) active(reel).pause();
         return;
       }
       if (loud) {
         var prev = loud; setLoud(prev, false);
-        if (still || visible.indexOf(prev) < 0) prev.querySelector('video').pause();
+        if (still || visible.indexOf(prev) < 0) active(prev).pause();
       }
-      full(v);
+      var f = fullOf(reel);
       setLoud(reel, true);
-      v.currentTime = 0;
-      play(v);
+      play(f);
     });
   });
 
@@ -3989,9 +4031,9 @@
     var rowNear = false, rowOn = false, nearSet = [];
     function sync() {
       reels.forEach(function (r) {
-        var v = r.querySelector('video');
+        var v = active(r);
         if (rowOn && visible.indexOf(r) >= 0) { if (!still || r === loud) play(v); }
-        else { v.pause(); if (r === loud) setLoud(r, false); }
+        else { [].forEach.call(r.querySelectorAll('video'), function (x) { x.pause(); }); if (r === loud) setLoud(r, false); }
       });
     }
     var seen = new IntersectionObserver(function (entries) {
@@ -4010,7 +4052,7 @@
       });
     }, { root: wrapEl, rootMargin: '0px 40% 0px 40%' });
     var far = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (!e.isIntersecting && e.target !== loud) drop(e.target.querySelector('video')); });
+      entries.forEach(function (e) { if (!e.isIntersecting && e.target !== loud) { unfull(e.target); drop(e.target.querySelector('video')); } });
     }, { root: wrapEl, rootMargin: '0px 100% 0px 100%' });
     reels.forEach(function (r) { seen.observe(r); ahead.observe(r); far.observe(r); });
     /* the row itself: near the screen loads previews, on screen plays them */
@@ -4026,7 +4068,7 @@
     }
     if (!ready) window.addEventListener('load', start, { once: true });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) reels.forEach(function (r) { r.querySelector('video').pause(); });
+      if (document.hidden) [].forEach.call(row.querySelectorAll('video'), function (x) { x.pause(); });
       else sync();
     });
   } else {
