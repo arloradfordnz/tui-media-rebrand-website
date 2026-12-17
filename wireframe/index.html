@@ -1386,6 +1386,7 @@
   .hero .reel:nth-child(3) { --ri: 2; } .hero .reel:nth-child(4) { --ri: 3; }
   .hero .reel:nth-child(5) { --ri: 4; } .hero .reel:nth-child(6) { --ri: 5; }
   .hero.hero-pre .reel { opacity: 0; transform: translate3d(0, 34vh, 0); transition: none; }
+  .hero .reel { will-change: transform, opacity; backface-visibility: hidden; }
 
   /* ---------- logo strip ---------- */
 
@@ -1431,7 +1432,7 @@
   .logo-track {
     display: flex;
     width: max-content;
-    animation: logo-loop 30s linear infinite;
+    animation: logo-loop 24s linear infinite;
     will-change: transform;
     backface-visibility: hidden;
   }
@@ -1452,7 +1453,7 @@
     .logo-title { padding-right: 0; border-right: 0; text-align: center; }
     .logo-title br { display: none; }
     .logo-marquee { width: 86vw; --logo-gap: var(--s-4); }
-    .logo-track { animation-duration: 22s; }
+    .logo-track { animation-duration: 17s; }
   }
   /* no card, no fixed frame: height drives the box and width follows each
      logo's own aspect ratio, so nothing is stretched, squashed or clipped */
@@ -2639,79 +2640,79 @@
   <div class="reels-wrap hero-reels" id="work">
     <ul class="reels" aria-label="Featured work">
       <li class="reel">
-        <video muted loop playsinline preload="none" poster="/media/reel/johnson-residential-4.webp?v=1" data-src="/media/reel/johnson-residential-4.mp4?v=1" data-full="/media/work/johnson-residential-4.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" poster="/media/reel/johnson-residential-4.webp?v=1" data-src="/media/reel/johnson-residential-4.mp4?v=2" data-full="/media/work/johnson-residential-4.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Under-slab update on site</span><span class="reel-meta">Residential building · Build update</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" poster="/media/reel/atk-detailing.webp?v=1" data-src="/media/reel/atk-detailing.mp4?v=1" data-full="/media/work/atk-detailing.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" poster="/media/reel/atk-detailing.webp?v=1" data-src="/media/reel/atk-detailing.mp4?v=2" data-full="/media/work/atk-detailing.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">ATK Detailing</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">A full wash and detail at home</span><span class="reel-meta">Car detailing · Mobile detailing</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the ATK Detailing video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" poster="/media/reel/landscape-transformers-4.webp?v=1" data-src="/media/reel/landscape-transformers-4.mp4?v=1" data-full="/media/work/landscape-transformers-4.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" poster="/media/reel/landscape-transformers-4.webp?v=1" data-src="/media/reel/landscape-transformers-4.mp4?v=2" data-full="/media/work/landscape-transformers-4.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Landscape Transformers</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">A day on site from above</span><span class="reel-meta">Landscaping · Behind the scenes</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Landscape Transformers video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" poster="/media/reel/johnson-residential-sierra.webp?v=1" data-src="/media/reel/johnson-residential-sierra.mp4?v=1" data-full="/media/work/johnson-residential-sierra.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" poster="/media/reel/johnson-residential-sierra.webp?v=1" data-src="/media/reel/johnson-residential-sierra.mp4?v=2" data-full="/media/work/johnson-residential-sierra.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Sierra build, framing update</span><span class="reel-meta">Residential building · Build update</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" poster="/media/reel/sky-automotive-4.webp?v=1" data-src="/media/reel/sky-automotive-4.mp4?v=1" data-full="/media/work/sky-automotive-4.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" poster="/media/reel/sky-automotive-4.webp?v=1" data-src="/media/reel/sky-automotive-4.mp4?v=2" data-full="/media/work/sky-automotive-4.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Sky Automotive</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Paint correction on a classic 911</span><span class="reel-meta">Paint protection and tinting · Showcase</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Sky Automotive video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-cove.webp?v=1" data-src="/media/reel/johnson-residential-cove.mp4?v=1" data-full="/media/work/johnson-residential-cove.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-cove.webp?v=1" data-src="/media/reel/johnson-residential-cove.mp4?v=2" data-full="/media/work/johnson-residential-cove.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Cove build, from blocks to the pour</span><span class="reel-meta">Residential building · Montage</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/motueka-catchment-collective.webp?v=1" data-src="/media/reel/motueka-catchment-collective.mp4?v=1" data-full="/media/work/motueka-catchment-collective.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/motueka-catchment-collective.webp?v=1" data-src="/media/reel/motueka-catchment-collective.mp4?v=2" data-full="/media/work/motueka-catchment-collective.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Motueka Catchment Collective</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Why the river work needs funding</span><span class="reel-meta">River restoration · Promo</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Motueka Catchment Collective video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-157-november.webp?v=1" data-src="/media/reel/johnson-residential-157-november.mp4?v=1" data-full="/media/work/johnson-residential-157-november.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-157-november.webp?v=1" data-src="/media/reel/johnson-residential-157-november.mp4?v=2" data-full="/media/work/johnson-residential-157-november.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">157 Quarantine Road, November update</span><span class="reel-meta">Residential building · Build update</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/landscape-transformers-1.webp?v=1" data-src="/media/reel/landscape-transformers-1.mp4?v=1" data-full="/media/work/landscape-transformers-1.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/landscape-transformers-1.webp?v=1" data-src="/media/reel/landscape-transformers-1.mp4?v=2" data-full="/media/work/landscape-transformers-1.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Landscape Transformers</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Gravel paths and timber edging</span><span class="reel-meta">Landscaping · Project video</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Landscape Transformers video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/atk-detailing-3.webp?v=1" data-src="/media/reel/atk-detailing-3.mp4?v=1" data-full="/media/work/atk-detailing-3.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/atk-detailing-3.webp?v=1" data-src="/media/reel/atk-detailing-3.mp4?v=2" data-full="/media/work/atk-detailing-3.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">ATK Detailing</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Which package suits your vehicle?</span><span class="reel-meta">Car detailing · Talking to camera</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the ATK Detailing video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-157-2.webp?v=1" data-src="/media/reel/johnson-residential-157-2.mp4?v=1" data-full="/media/work/johnson-residential-157-2.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-157-2.webp?v=1" data-src="/media/reel/johnson-residential-157-2.mp4?v=2" data-full="/media/work/johnson-residential-157-2.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">157 Quarantine Road, the next stage</span><span class="reel-meta">Residential building · Build update</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/landscape-transformers-3.webp?v=1" data-src="/media/reel/landscape-transformers-3.mp4?v=1" data-full="/media/work/landscape-transformers-3.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/landscape-transformers-3.webp?v=1" data-src="/media/reel/landscape-transformers-3.mp4?v=2" data-full="/media/work/landscape-transformers-3.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Landscape Transformers</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Finishing a new lawn and garden</span><span class="reel-meta">Landscaping · Talking to camera</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Landscape Transformers video"></button>
       </li>
       <li class="reel">
-        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-3.webp?v=1" data-src="/media/reel/johnson-residential-3.mp4?v=1" data-full="/media/work/johnson-residential-3.mp4?v=3"></video>
+        <video muted loop playsinline preload="none" data-poster="/media/reel/johnson-residential-3.webp?v=1" data-src="/media/reel/johnson-residential-3.mp4?v=2" data-full="/media/work/johnson-residential-3.mp4?v=3"></video>
         <div class="reel-top"><span class="reel-name">Johnson Residential</span><svg class="reel-tick" viewBox="0 0 24 24" aria-label="Verified" role="img"><path fill="#0095F6" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 2.7l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.8 12.2 2.8 2.8 5.6-5.8"/></svg></div>
         <div class="reel-bottom"><span class="reel-title">Getting ready to build on Quarantine Road</span><span class="reel-meta">Residential building · Build update</span></div>
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
@@ -3203,7 +3204,7 @@
 
     var hero = document.querySelector('.hero');
     if (hero && !reduceMotion) hero.classList.add('hero-pre');
-    function heroIn() { if (hero) hero.classList.remove('hero-pre'); }
+    function heroIn() { if (hero) { hero.setAttribute('data-in-at', String(performance.now())); hero.classList.remove('hero-pre'); } }
     /* the hero clip is decorative: hold it on its poster for reduced motion */
     var heroVid = hero && hero.querySelector('.hero-media video');
     if (heroVid && reduceMotion) { heroVid.removeAttribute('autoplay'); heroVid.pause(); }
@@ -3993,7 +3994,25 @@
   });
   var reels = [].slice.call(row.querySelectorAll('.reel'));
   var loud = null;
-  var ready = document.readyState === 'complete';
+  var ready = false;
+  /* Previews start only once the hero has finished rising. A playing video
+     is its own layer, and while the cards were still moving up it could
+     drift apart from the name and title painted over it. */
+  function whenIntroDone(cb) {
+    var h = document.querySelector('.hero');
+    var RISE = 2100; /* last card's delay plus its rise */
+    if (!h) return cb();
+    if (h.classList.contains('hero-pre')) {
+      var mo = new MutationObserver(function () {
+        if (!h.classList.contains('hero-pre')) { mo.disconnect(); setTimeout(cb, RISE); }
+      });
+      mo.observe(h, { attributes: true, attributeFilter: ['class'] });
+      return;
+    }
+    var at = +h.getAttribute('data-in-at') || 0;
+    var left = at ? RISE - (performance.now() - at) : 0;
+    if (left > 0) setTimeout(cb, left); else cb();
+  }
 
   function poster(v) { var p = v.getAttribute('data-poster'); if (p) { v.poster = p; v.removeAttribute('data-poster'); } }
   function load(v) {
@@ -4013,7 +4032,7 @@
     var t = v.currentTime && v.currentTime < 7.6 ? v.currentTime : 0;
     f = document.createElement('video');
     f.className = 'reel-full';
-    f.setAttribute('playsinline', ''); f.loop = true; f.preload = 'auto';
+    f.setAttribute('playsinline', ''); f.loop = true; f.preload = 'auto'; f.muted = true;
     /* on a slow connection the preview keeps playing while the full cut
        loads, so once it's ready jump it to wherever the preview has got to */
     var catchUps = 0;
@@ -4025,6 +4044,12 @@
         catchUps++; t = v.currentTime + 0.4; try { f.currentTime = t; } catch (e) {}
         return;
       }
+      /* hand the sound over: the preview has been playing it since the tap */
+      if (reel.classList.contains('is-loud')) {
+        f.muted = false;
+        if (f.paused) { f.muted = true; return; } /* browser refused: keep the preview's sound */
+      }
+      v.muted = true;
       reel.classList.add('is-full'); v.pause();
     }
     f.addEventListener('loadedmetadata', function () {
@@ -4048,8 +4073,11 @@
     load(v); if (!v.getAttribute('src')) return; var p = v.play(); if (p) p.catch(function () {});
   }
   function setLoud(reel, on) {
-    var v = reel.querySelector('.reel-full') || reel.querySelector('video'), b = reel.querySelector('.reel-btn');
+    var v = active(reel), b = reel.querySelector('.reel-btn');
     var name = reel.querySelector('.reel-name').textContent;
+    /* sound comes from whichever video is showing: the preview (which has
+       its own audio) straight away, the full cut once it has taken over */
+    [].forEach.call(reel.querySelectorAll('video'), function (x) { x.muted = true; });
     v.muted = !on;
     reel.classList.toggle('is-loud', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -4125,6 +4153,7 @@
       }
       var f = fullOf(reel);
       setLoud(reel, true);
+      play(active(reel));
       play(f);
     });
   });
@@ -4171,7 +4200,8 @@
       if (rowNear && !still) nearSet.forEach(function (r) { load(r.querySelector('video')); });
       sync();
     }
-    if (!ready) window.addEventListener('load', start, { once: true });
+    function go() { whenIntroDone(start); }
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) [].forEach.call(row.querySelectorAll('video'), function (x) { x.pause(); });
       else sync();
@@ -4180,7 +4210,7 @@
     ready = true;
   }
 
-  /* the drift, about 28px a second, plus a flick's glide after a drag */
+  /* the drift, about 36px a second, plus a flick's glide after a drag */
   var hover = false, resumeAt = 0, onScreen = true, last = 0;
   wrapEl.addEventListener('mouseenter', function () { hover = true; });
   wrapEl.addEventListener('mouseleave', function () { hover = false; });
@@ -4192,7 +4222,7 @@
       if (Math.abs(vel) > 0.01) {
         x += vel * dt; vel *= Math.pow(0.94, dt / 16); apply();
       } else if (!still && !hover && !loud && t > resumeAt) {
-        x -= dt * 0.028; apply();
+        x -= dt * 0.036; apply();
       }
     }
     requestAnimationFrame(tick);
