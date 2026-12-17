@@ -288,38 +288,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How much does it cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Start is $1,200 a month, Grow (videos plus Meta ads) is $1,800 and Scale is $2,800. Ad spend goes straight to Meta on top of that, at least $300 a month. There's no GST, because we're not GST registered."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Am I locked in?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The first 3 months are a set block, because ads need a bit of time to find what works. After that it's month to month, with 14 days' notice to stop."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a guarantee?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. If your videos aren't delivered when we said they would be, you don't pay for that month. We can't guarantee a number of jobs, because nobody honestly can, but we can guarantee the work turns up."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What's the free content plan?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Before our call we'll put together a month of content for your business: the videos to make, the hooks and what to film. It's yours to keep, even if we don't end up working together."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Do I have to be on camera?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1363,6 +1331,8 @@
   .hero-reels { margin-top: 0; padding-bottom: var(--s-5); }
   .hero { --reel-w: clamp(230px, 21vw, 320px); }
   .hero .reel { flex-basis: var(--reel-w); }
+  /* keep the cards clear of the hero's rounded bottom corners */
+  .hero .reels-wrap.hero-reels { padding-bottom: calc(var(--hero-radius) + var(--s-3)); }
   @media (max-width: 640px) {
     .hero { --reel-w: 74vw; }
   }
@@ -2258,54 +2228,15 @@
     border-radius: var(--radius-sm);
     background: var(--slot-1);
     overflow: hidden; isolation: isolate; contain: layout paint;
+    /* clip-path as well as overflow: Safari can drop the rounded clip on a
+       playing video inside a moving layer */
+    clip-path: inset(0 round var(--radius-sm));
   }
   .reels.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   .reels.is-dragging .reel-btn { cursor: grabbing; }
   .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0; }
-  .reel::before, .reel::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+  .reel::before { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
   .reel::before { top: 0; height: 26%; background: linear-gradient(rgba(0, 0, 0, 0.55), transparent); }
-  /* the hover glitch. A short burst (about 0.45s) when the mouse lands on
-     a card: the picture jumps a few pixels, a red and a cyan band tear
-     across it over a flicker of scanlines, and the name splits into RGB.
-     Only transform, opacity and clip-path move, on one card, for under
-     half a second, so it costs next to nothing next to the videos. */
-  .reel::after {
-    top: 0; bottom: 0; opacity: 0;
-    background:
-      linear-gradient(rgba(255, 40, 90, 0.55), rgba(255, 40, 90, 0.55)) 0 30% / 100% 7% no-repeat,
-      linear-gradient(rgba(0, 230, 255, 0.5), rgba(0, 230, 255, 0.5)) 0 64% / 100% 4% no-repeat,
-      repeating-linear-gradient(rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px);
-    mix-blend-mode: screen;
-  }
-  .reel.is-glitch::after { animation: reel-tear 450ms steps(1, end) both; }
-  .reel.is-glitch video { animation: reel-jolt 450ms steps(1, end) both; }
-  .reel.is-glitch .reel-name { animation: reel-split 450ms steps(1, end) both; }
-  @keyframes reel-tear {
-    0%   { opacity: 1; transform: translate3d(-8px, 0, 0); clip-path: inset(22% 0 60% 0); }
-    15%  { opacity: 1; transform: translate3d(10px, 0, 0); clip-path: inset(55% 0 28% 0); }
-    30%  { opacity: 0.8; transform: translate3d(-4px, 0, 0); clip-path: inset(8% 0 78% 0); }
-    45%  { opacity: 1; transform: translate3d(6px, 0, 0); clip-path: inset(60% 0 12% 0); }
-    60%  { opacity: 0.6; transform: translate3d(-10px, 0, 0); clip-path: inset(30% 0 45% 0); }
-    75%  { opacity: 0.35; transform: translate3d(3px, 0, 0); clip-path: inset(0 0 0 0); }
-    90%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
-  }
-  @keyframes reel-jolt {
-    0%   { transform: translate3d(-6px, 0, 0) scale(1.03); }
-    15%  { transform: translate3d(7px, -2px, 0) scale(1.03); }
-    30%  { transform: translate3d(-3px, 1px, 0) scale(1.02); }
-    45%  { transform: translate3d(4px, 0, 0) scale(1.02); }
-    60%  { transform: translate3d(-2px, 0, 0) scale(1.01); }
-    75%, 100% { transform: none; }
-  }
-  @keyframes reel-split {
-    0%   { text-shadow: -3px 0 rgba(255, 40, 90, 0.9), 3px 0 rgba(0, 230, 255, 0.9); transform: translateX(2px); }
-    30%  { text-shadow: 2px 0 rgba(255, 40, 90, 0.9), -2px 0 rgba(0, 230, 255, 0.9); transform: translateX(-2px); }
-    60%  { text-shadow: -1px 0 rgba(255, 40, 90, 0.8), 1px 0 rgba(0, 230, 255, 0.8); transform: none; }
-    90%, 100% { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .reel.is-glitch::after, .reel.is-glitch video, .reel.is-glitch .reel-name { animation: none; }
-  }
   .reel-top {
     position: absolute; z-index: 2; top: 14px; left: 14px; right: 14px;
     display: flex; align-items: center; gap: 8px;
@@ -2323,7 +2254,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   .reel-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .reel.is-loud { box-shadow: 0 0 0 3px var(--accent); }
+  .reel.is-loud { box-shadow: inset 0 0 0 3px var(--accent); }
+  .reel.is-loud .reel-btn { box-shadow: inset 0 0 0 3px var(--accent); }
   @media (max-width: 640px) {
     .reel { flex-basis: 74vw; }
     .reels { gap: var(--s-2); }
@@ -2955,66 +2887,34 @@
     <div class="faq" data-faq>
       <div class="faq-item" data-anim>
         <button class="faq-row" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
-          <span class="faq-q">How much does it cost?</span>
+          <span class="faq-q">Do I have to be on camera?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
         </button>
-        <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" inert><div><p class="faq-a">Start is $1,200 a month, Grow (videos plus Meta ads) is $1,800 and Scale is $2,800. Ad spend goes straight to Meta on top of that, at least $300 a month. There's no GST, because we're not GST registered.</p></div></div>
+        <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1" inert><div><p class="faq-a">No. We can film the work by itself, use a voiceover, or have your customers do the talking.</p></div></div>
       </div>
 
       <div class="faq-item" data-anim>
         <button class="faq-row" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
-          <span class="faq-q">Am I locked in?</span>
+          <span class="faq-q">Will this get me more jobs?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
         </button>
-        <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" inert><div><p class="faq-a">The first 3 months are a set block, because ads need a bit of time to find what works. After that it's month to month, with 14 days' notice to stop.</p></div></div>
+        <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2" inert><div><p class="faq-a">We can't promise that, because nobody honestly can. What we can promise is that you'll see exactly what it's doing. Every enquiry is tracked, so after 3 months you'll know whether it's worth keeping.</p></div></div>
       </div>
 
       <div class="faq-item" data-anim>
         <button class="faq-row" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
-          <span class="faq-q">Is there a guarantee?</span>
+          <span class="faq-q">Where do you film?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
         </button>
-        <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3" inert><div><p class="faq-a">Yes. If your videos aren't delivered when we said they would be, you don't pay for that month. We can't guarantee a number of jobs, because nobody honestly can, but we can guarantee the work turns up.</p></div></div>
+        <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3" inert><div><p class="faq-a">Around Nelson and Tasman, including Richmond, Stoke, Motueka and Māpua. If you're further out, ask us and we'll work it out.</p></div></div>
       </div>
 
       <div class="faq-item" data-anim>
         <button class="faq-row" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
-          <span class="faq-q">What's the free content plan?</span>
-          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-        </button>
-        <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" inert><div><p class="faq-a">Before our call we'll put together a month of content for your business: the videos to make, the hooks and what to film. It's yours to keep, even if we don't end up working together.</p></div></div>
-      </div>
-
-      <div class="faq-item" data-anim>
-        <button class="faq-row" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
-          <span class="faq-q">Do I have to be on camera?</span>
-          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-        </button>
-        <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" inert><div><p class="faq-a">No. We can film the work by itself, use a voiceover, or have your customers do the talking.</p></div></div>
-      </div>
-
-      <div class="faq-item" data-anim>
-        <button class="faq-row" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
-          <span class="faq-q">Will this get me more jobs?</span>
-          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-        </button>
-        <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6" inert><div><p class="faq-a">We can't promise that, because nobody honestly can. What we can promise is that you'll see exactly what it's doing. Every enquiry is tracked, so after 3 months you'll know whether it's worth keeping.</p></div></div>
-      </div>
-
-      <div class="faq-item" data-anim>
-        <button class="faq-row" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
-          <span class="faq-q">Where do you film?</span>
-          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-        </button>
-        <div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7" inert><div><p class="faq-a">Around Nelson and Tasman, including Richmond, Stoke, Motueka and Māpua. If you're further out, ask us and we'll work it out.</p></div></div>
-      </div>
-
-      <div class="faq-item" data-anim>
-        <button class="faq-row" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">
           <span class="faq-q">What kind of businesses do you work with?</span>
           <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
         </button>
-        <div class="faq-panel" id="faq-a8" role="region" aria-labelledby="faq-q8" inert><div><p class="faq-a">Mostly local service businesses, like builders, landscapers and car detailers, where one new customer is worth a good amount of money. If that's you, the videos have a real job to do.</p></div></div>
+        <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4" inert><div><p class="faq-a">Mostly local service businesses, like builders, landscapers and car detailers, where one new customer is worth a good amount of money. If that's you, the videos have a real job to do.</p></div></div>
       </div>
 
       <!-- the rule that closes the list. It carries data-anim like the rows
@@ -3967,7 +3867,7 @@
    frees the decoder. Nothing loads until the page itself has loaded, so
    the videos never hold up the first paint. Posters past the first few
    are set just before their card comes in.
-   Hover plays a short glitch on the card. Clicking or tapping a card
+   Clicking or tapping a card
    swaps in the full video with sound (media/work/) from the start;
    clicking it again mutes it. Only one card has sound at a time. With
    reduced motion nothing drifts or plays until tapped. */
@@ -4007,12 +3907,6 @@
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.setAttribute('aria-label', 'Turn ' + (on ? 'off' : 'on') + ' sound for the ' + name + ' video');
     if (on) loud = reel; else if (loud === reel) loud = null;
-  }
-  function glitch(reel) {
-    if (still) return;
-    reel.classList.remove('is-glitch');
-    void reel.offsetWidth; /* restart the animation; one card, one read */
-    reel.classList.add('is-glitch');
   }
 
   /* position */
@@ -4070,8 +3964,6 @@
   var visible = [];
   reels.forEach(function (reel) {
     var v = reel.querySelector('video');
-    reel.addEventListener('mouseenter', function () { if (!drag) glitch(reel); });
-    reel.addEventListener('animationend', function (e) { if (e.animationName === 'reel-tear') reel.classList.remove('is-glitch'); });
     reel.querySelector('.reel-btn').addEventListener('click', function () {
       if (dragged) return;
       if (reel.classList.contains('is-loud')) {
@@ -4083,7 +3975,6 @@
         var prev = loud; setLoud(prev, false);
         if (still || visible.indexOf(prev) < 0) prev.querySelector('video').pause();
       }
-      glitch(reel);
       full(v);
       setLoud(reel, true);
       v.currentTime = 0;
