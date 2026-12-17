@@ -11,7 +11,7 @@ deployed on Vercel.
   setting in the Vercel project at the same time.
   - `index.html` — the whole site: markup, styles and script in one file.
   - **One page (Dec 2026).** The home page is the whole site, in this order:
-    hero, overview (`#overview`, plain text), featured work (`#work`: a
+    hero, overview (`#overview`, plain text), featured work (`#work`, now the bottom row of the hero: a
     full-width row of 13 vertical client videos (light 8s previews in
     `media/reel/` loop on the cards; tapping swaps in the full cut from
     `media/work/` with sound), styled
