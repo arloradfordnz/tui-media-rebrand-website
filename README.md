@@ -12,10 +12,11 @@ deployed on Vercel.
   - `index.html` — the whole site: markup, styles and script in one file.
   - **One page (Dec 2026).** The home page is the whole site, in this order:
     hero, overview (`#overview`, plain text), featured work (`#work`, now the bottom row of the hero: a
-    full-width row of 13 vertical client videos (light 8s previews in
-    `media/reel/` loop on the cards; tapping swaps in the full cut from
-    `media/work/` with sound), styled
-    like social posts, autoplaying muted, drifting slowly, draggable, tap for sound), what you get (`#services`: heading left, the
+    full-width row of 13 vertical client videos, styled like social posts
+    (name and verified tick on top). Cards on screen autoplay light muted
+    8s previews from `media/reel/`; hovering plays a short CSS glitch;
+    clicking swaps in the full cut from `media/work/` with sound. The row
+    drifts slowly and is draggable), what you get (`#services`: heading left, the
     five steps right), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
     $2,800; click a card to move the blue outline to it), how it works
     (`#process`), about (`#about`), FAQ, then the closing call to action

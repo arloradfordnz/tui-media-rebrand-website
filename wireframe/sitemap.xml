@@ -1,10 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.tuimedia.nz/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image><image:loc>https://www.tuimedia.nz/media/hero-trades-poster.jpg</image:loc></image:image>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.tuimedia.nz/og.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.tuimedia.nz/img/arlo-radford.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/johnson-residential-4-cover.webp</video:thumbnail_loc>
+      <video:title>Johnson Residential social media video 1</video:title>
+      <video:description>A short-form social media video for Johnson Residential (residential building), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/johnson-residential-4.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-10-05T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/atk-detailing-cover.webp</video:thumbnail_loc>
+      <video:title>ATK Detailing social media video 1</video:title>
+      <video:description>A short-form social media video for ATK Detailing (car detailing), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/atk-detailing.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-09-17T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/landscape-transformers-4-cover.webp</video:thumbnail_loc>
+      <video:title>Landscape Transformers social media video 1</video:title>
+      <video:description>A short-form social media video for Landscape Transformers (landscaping), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/landscape-transformers-4.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-11-05T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/johnson-residential-sierra-cover.webp</video:thumbnail_loc>
+      <video:title>Johnson Residential social media video 2</video:title>
+      <video:description>A short-form social media video for Johnson Residential (residential building), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/johnson-residential-sierra.mp4</video:content_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-16T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/sky-automotive-4-cover.webp</video:thumbnail_loc>
+      <video:title>Sky Automotive social media video 1</video:title>
+      <video:description>A short-form social media video for Sky Automotive (paint protection and window tinting), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/sky-automotive-4.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-16T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/johnson-residential-cove-cover.webp</video:thumbnail_loc>
+      <video:title>Johnson Residential social media video 3</video:title>
+      <video:description>A short-form social media video for Johnson Residential (residential building), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/johnson-residential-cove.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-16T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/motueka-catchment-collective-cover.webp</video:thumbnail_loc>
+      <video:title>Motueka Catchment Collective social media video 1</video:title>
+      <video:description>A short-form social media video for Motueka Catchment Collective (river restoration), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/motueka-catchment-collective.mp4</video:content_loc>
+      <video:duration>54</video:duration>
+      <video:publication_date>2026-12-16T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/johnson-residential-157-november-cover.webp</video:thumbnail_loc>
+      <video:title>Johnson Residential social media video 4</video:title>
+      <video:description>A short-form social media video for Johnson Residential (residential building), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/johnson-residential-157-november.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-16T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/landscape-transformers-1-cover.webp</video:thumbnail_loc>
+      <video:title>Landscape Transformers social media video 2</video:title>
+      <video:description>A short-form social media video for Landscape Transformers (landscaping), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/landscape-transformers-1.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-11-04T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/atk-detailing-3-cover.webp</video:thumbnail_loc>
+      <video:title>ATK Detailing social media video 2</video:title>
+      <video:description>A short-form social media video for ATK Detailing (car detailing), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/atk-detailing-3.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-10-05T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/johnson-residential-157-2-cover.webp</video:thumbnail_loc>
+      <video:title>Johnson Residential social media video 5</video:title>
+      <video:description>A short-form social media video for Johnson Residential (residential building), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/johnson-residential-157-2.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-16T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/landscape-transformers-3-cover.webp</video:thumbnail_loc>
+      <video:title>Landscape Transformers social media video 3</video:title>
+      <video:description>A short-form social media video for Landscape Transformers (landscaping), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/landscape-transformers-3.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-11-04T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.tuimedia.nz/media/work/johnson-residential-3-cover.webp</video:thumbnail_loc>
+      <video:title>Johnson Residential social media video 6</video:title>
+      <video:description>A short-form social media video for Johnson Residential (residential building), planned, filmed and edited by Tui Media in Nelson.</video:description>
+      <video:content_loc>https://www.tuimedia.nz/media/work/johnson-residential-3.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-09-17T09:00:00+13:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>
