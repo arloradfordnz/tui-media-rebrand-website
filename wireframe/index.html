@@ -2141,6 +2141,16 @@
 
   .done { text-align: center; background: var(--surface); border-radius: var(--radius); padding: var(--s-6) var(--s-4); }
   .done .lede { margin: var(--s-3) auto 0; }
+  /* success screen: a tick in a circle beside the heading */
+  .done-head { display: inline-flex; align-items: center; justify-content: center; gap: 14px; }
+  .done-tick { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); }
+  .done-tick svg { width: 22px; height: 22px; }
+  .done-tick path { stroke-dasharray: 20; stroke-dashoffset: 20; }
+  .done:not([hidden]) .done-tick { animation: done-pop 520ms var(--ease-out, ease-out) both; }
+  .done:not([hidden]) .done-tick path { animation: done-draw 420ms 220ms ease-out forwards; }
+  @keyframes done-pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes done-draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .done-tick, .done-tick path { animation: none !important; stroke-dashoffset: 0; } }
 
   /* ---------- availability pill ---------- */
 
@@ -3157,8 +3167,8 @@
   </form>
 
   <div class="done" data-done hidden tabindex="-1" aria-live="polite">
-    <h2>Got it.</h2>
-    <p class="lede">Keep your phone handy. We'll call you back within an hour during business hours (or first thing the next morning) to book your call and ask a few questions for your content plan.</p>
+    <h2 class="done-head"><span class="done-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg></span>Received</h2>
+    <p class="lede">We'll give you a call within the hour.</p>
     <button class="btn outline" type="button" data-ask-close>
       <span class="btn-label"><span>Back to the site</span><span aria-hidden="true">Back to the site</span></span>
     </button>
@@ -3799,25 +3809,11 @@
     if (i > 0) goTo(list[i - 1]);
   });
 
-  /* A tap or click on a choice moves on by itself. Arrow keys also change a
-     radio (and fire a click), so only a pointer that just went down counts;
-     keyboard users choose with the arrows and go on with Enter. */
-  var pressedOpt = null, pressedAt = 0, advanceTimer = null;
-  bookForm.addEventListener('pointerdown', function (e) {
-    pressedOpt = e.target.closest ? e.target.closest('.ask-opt') : null;
-    pressedAt = Date.now();
-  });
+  /* Choosing an option only selects it. The person moves on with Next
+     (Arlo, 17 Dec: no auto-advance), so a mis-tap can be changed first. */
   bookForm.addEventListener('click', function (e) {
     var r = e.target;
-    if (!r || r.type !== 'radio') return;
-    var tapped = pressedOpt && pressedOpt.contains(r) && Date.now() - pressedAt < 1500;
-    pressedOpt = null;
-    if (!tapped) return;
-    clearError(r);
-    clearTimeout(advanceTimer);
-    advanceTimer = setTimeout(function () {
-      if (r.checked && cur.contains(r)) next();
-    }, 220);
+    if (r && r.type === 'radio') clearError(r);
   });
 
   function send(list) {
