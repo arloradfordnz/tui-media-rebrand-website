@@ -819,8 +819,8 @@
   .logo-marquee {
     --logo-gap: clamp(2.25rem, 3.6vw, 3.5rem);
     overflow: hidden;
-    width: 34vw;
-    max-width: 640px;
+    width: 100%;   /* no label beside it any more (Dec 2026), so it takes the content width */
+    max-width: calc(var(--content) - 2 * var(--frame));
     /* fades into the page at both ends rather than stopping dead against
        the edge of the strip */
     -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
@@ -843,7 +843,7 @@
     from { transform: translate3d(0, 0, 0); }
     to   { transform: translate3d(-50%, 0, 0); }
   }
-  @media (max-width: 900px) { .logo-marquee { width: 55vw; } }
+  @media (max-width: 900px) { .logo-marquee { width: 86vw; } }
   /* phones: the label goes above the strip, centred, and loses its rule */
   @media (max-width: 620px) {
     .logo-row { flex-direction: column; gap: var(--s-3); }
@@ -1651,7 +1651,7 @@
   .overview-body { max-width: 62ch; margin: var(--s-4) auto 0; text-align: center; }
   .overview-body p { color: var(--muted); line-height: 1.7; font-size: var(--t-body); }
   .overview-body p + p { margin-top: var(--s-3); }
-  .overview-body p:last-child { color: var(--ink); font-weight: 500; }
+  .overview-cta { justify-content: center; margin-top: var(--s-4); }
 
   /* ---------- featured work: vertical client videos ----------
      A full-width row of 9:16 cards on a track that's moved with a GPU
@@ -2102,10 +2102,6 @@
         <button class="reel-btn" type="button" aria-pressed="false" aria-label="Turn on sound for the Johnson Residential video"></button>
       </li>
     </ul>
-    <div class="reels-nav" aria-hidden="true">
-      <button class="reels-arrow" type="button" data-dir="-1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-      <button class="reels-arrow" type="button" data-dir="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-    </div>
   </div>
 </section>
 
@@ -2113,7 +2109,6 @@
 <!-- ============ LOGOS ============ -->
 <section class="logos">
   <div class="logo-row">
-  <p class="logo-title">Who I've <br>filmed for</p>
   <div class="logo-marquee">
     <div class="logo-track" data-marquee-logos>
       <div class="logo-run">
@@ -2142,12 +2137,16 @@
 <section id="overview">
   <div class="shell">
     <div class="section-head center" data-anim>
-      <h2>Video that keeps you in front of locals</h2>
+      <h2>Video content that keeps your phone ringing</h2>
     </div>
     <div class="overview-body" data-anim>
-      <p>Most business owners know they should be posting video. Very few have the time to plan it, film it, edit it and post it every month. That's the part I take off your plate.</p>
-      <p>Each month I plan the videos around what's happening in your business, come out and film, cut them into short videos for Instagram, Facebook and TikTok, and post them for you. On Grow and Scale I also run them as Meta ads to people nearby, so they're seen by more than just your followers.</p>
-      <p>It starts with a free month of content planned for your business, yours to keep whether we work together or not.</p>
+      <p>It's never been easier to get your business in front of locals, but as a business owner, finding the time to actually do it is the hard part. That's where we come in.</p>
+      <p>Each month we create a content plan designed around your business and audience, film on site, then edit it into short-form videos before posting them for you. You get content that brings in the calls and enquiries, without it taking up your time.</p>
+    </div>
+    <div class="btn-row overview-cta" data-anim>
+      <a class="btn" href="#book" data-route="book">
+        <span class="btn-label"><span>Book a free call</span><span aria-hidden="true">Book a free call</span></span>
+      </a>
     </div>
   </div>
 </section>
