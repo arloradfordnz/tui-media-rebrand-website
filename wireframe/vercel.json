@@ -81,7 +81,7 @@
     },
     {
       "source": "/events",
-      "destination": "https://www.arloradford.nz/",
+      "destination": "https://arloradford.nz/",
       "permanent": true
     },
     {
@@ -106,6 +106,16 @@
     },
     {
       "source": "/work/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|video-ads|monthly-content|testimonial-films|work)/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path+/",
       "destination": "/",
       "permanent": true
     }
