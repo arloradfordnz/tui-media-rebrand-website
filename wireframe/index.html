@@ -392,10 +392,14 @@
 
   .page-loader--exit  { animation: loader-curtain-up 900ms var(--curtain-ease) forwards; }
   .page-loader--enter { animation: loader-curtain-down 700ms var(--curtain-ease) both; }
-  /* parked below the fold between navigations, dome included; visibility
-     keeps it off the a11y tree and out of paint rather than just transparent */
+  /* parked where the lift leaves it, above the top edge, dome included;
+     visibility keeps it off the a11y tree and out of paint. It used to jump
+     to below the fold here, and that one-frame move of a full-screen layer
+     made Safari redraw the page and blank the hero video for a frame. The
+     enter animation sets its own start (fill: both), so where it is parked
+     doesn't matter for the next drop. */
   .page-loader--idle {
-    transform: translateY(calc(100% + var(--curtain-arc)));
+    transform: translateY(calc(-100% - var(--curtain-arc)));
     visibility: hidden;
   }
   .page-loader__icon {
@@ -747,7 +751,10 @@
   .hero .shell > :nth-child(3) { --hero-i: 2; }
   .hero .shell > :nth-child(4) { --hero-i: 3; }
   .hero.hero-pre .shell > * { opacity: 0; transform: translateY(22px); transition: none; }
-  .hero-media { transition: opacity 1000ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: 120ms; }
+  /* will-change keeps the clip on its own layer after the fade-in ends.
+     Without it Safari drops the layer the moment the transition finishes
+     and the video blanks for a frame while it is moved back into the page. */
+  .hero-media { transition: opacity 1000ms var(--ease-out), transform 1000ms var(--ease-out); transition-delay: 120ms; will-change: opacity, transform; }
   .hero.hero-pre .hero-media { opacity: 0; transform: scale(0.97); transition: none; }
 
   /* ---------- logo strip ---------- */
