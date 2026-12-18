@@ -953,10 +953,13 @@
 
   .page-loader--exit  { animation: loader-curtain-up 900ms var(--curtain-ease) forwards; }
   .page-loader--enter { animation: loader-curtain-down 700ms var(--curtain-ease) both; }
-  /* parked below the fold between navigations, dome included; visibility
-     keeps it off the a11y tree and out of paint rather than just transparent */
+  /* parked where the lift leaves it, above the top edge, dome included;
+     visibility keeps it off the a11y tree and out of paint. Jumping it to
+     below the fold here moved a full-screen layer in one frame, which can
+     make Safari redraw the page. The enter animation sets its own start
+     (fill: both), so where it is parked doesn't matter for the next drop. */
   .page-loader--idle {
-    transform: translateY(calc(100% + var(--curtain-arc)));
+    transform: translateY(calc(-100% - var(--curtain-arc)));
     visibility: hidden;
   }
   .page-loader__icon {
@@ -2300,6 +2303,14 @@
   .reels.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   .reels.is-dragging .reel-btn { cursor: grabbing; }
   .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0; }
+  /* The poster is also painted on the card itself (set from JS). Safari
+     blanks a video's poster the moment it is given a file, until the first
+     frame plays, so the previews starting made every card blink. Once a
+     preview has a file it stays hidden over that copy of the poster until
+     frames are actually moving. */
+  .reel { background-size: cover; background-position: center; }
+  .reel > video:not(.reel-full)[src] { opacity: 0; transition: opacity 200ms ease; }
+  .reel.is-live > video:not(.reel-full)[src] { opacity: 1; }
   .reel .reel-full { opacity: 0; }
   .reel.is-full .reel-full { opacity: 1; }
   .reel::before { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
@@ -3995,6 +4006,12 @@
   var reels = [].slice.call(row.querySelectorAll('.reel'));
   var loud = null;
   var ready = false;
+  reels.forEach(function (reel) {
+    var v = reel.querySelector('video');
+    cardPoster(v);
+    v.addEventListener('playing', function () { reel.classList.add('is-live'); });
+    v.addEventListener('emptied', function () { reel.classList.remove('is-live'); });
+  });
   /* Previews start only once the hero has finished rising. A playing video
      is its own layer, and while the cards were still moving up it could
      drift apart from the name and title painted over it. */
@@ -4014,7 +4031,11 @@
     if (left > 0) setTimeout(cb, left); else cb();
   }
 
-  function poster(v) { var p = v.getAttribute('data-poster'); if (p) { v.poster = p; v.removeAttribute('data-poster'); } }
+  function cardPoster(v) {
+    var p = v.getAttribute('poster'), r = v.parentNode;
+    if (p && r && !r.style.backgroundImage) r.style.backgroundImage = 'url("' + p + '")';
+  }
+  function poster(v) { var p = v.getAttribute('data-poster'); if (p) { v.poster = p; v.removeAttribute('data-poster'); } cardPoster(v); }
   function load(v) {
     poster(v);
     if (!ready || v.getAttribute('src')) return;

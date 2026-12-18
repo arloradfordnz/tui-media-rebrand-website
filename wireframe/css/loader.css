@@ -100,10 +100,11 @@ html:not(.js) .page-loader { display: none; }
 
 .page-loader--exit  { animation: loader-curtain-up 900ms var(--curtain-ease) forwards; }
 .page-loader--enter { animation: loader-curtain-down 700ms var(--curtain-ease) both; }
-/* parked below the fold between navigations, dome included; visibility
+/* parked above the top edge, where the lift leaves it (a jump to below
+   the fold could make Safari redraw the page), between navigations, dome included; visibility
    keeps it off the a11y tree and out of paint rather than just transparent */
 .page-loader--idle {
-  transform: translateY(calc(100% + var(--curtain-arc)));
+  transform: translateY(calc(-100% - var(--curtain-arc)));
   visibility: hidden;
 }
 .page-loader__icon {
