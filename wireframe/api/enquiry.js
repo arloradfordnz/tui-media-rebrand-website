@@ -93,6 +93,11 @@ function enquiryEmail(data) {
   const phoneRaw = String(data.phone || '').trim();
   const telHref = phoneRaw.replace(/[^\d+]/g, '');
 
+  // The reply opens with a subject, so the lead can see straight away that
+  // it is Tui Media answering their enquiry.
+  const replySubject = `Your Tui Media enquiry${data.business ? ` for ${String(data.business).trim()}` : ''}`;
+  const replyHref = `mailto:${v('email')}?subject=${encodeURIComponent(replySubject)}`;
+
   const summary = [v('interest'), data.when ? `starting ${escapeHtml(String(data.when).trim().toLowerCase())}` : '']
     .filter(Boolean).join(', ');
 
@@ -100,7 +105,7 @@ function enquiryEmail(data) {
     .filter((f) => String(data[f] || '').trim())
     .map((f, i) => {
       let value = escapeHtml(String(data[f]).trim()).replace(/\n/g, '<br>');
-      if (f === 'email') value = `<a href="mailto:${v('email')}" style="color:${C.text};text-decoration:none;">${value}</a>`;
+      if (f === 'email') value = `<a href="${replyHref}" style="color:${C.text};text-decoration:none;">${value}</a>`;
       if (f === 'phone') value = `<a href="tel:${telHref}" style="color:${C.text};text-decoration:none;">${value}</a>`;
       const top = i === 0 ? '' : `border-top:1px solid ${C.line};`;
       return `<tr><td style="${top}padding:14px 0;">`
@@ -113,7 +118,7 @@ function enquiryEmail(data) {
     ? `<a href="${href}" style="display:inline-block;background:${C.accent};color:${C.onAccent};padding:13px 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-0.01em;margin:0 10px 10px 0;">${label}</a>`
     : `<a href="${href}" style="display:inline-block;border:1px solid ${C.line};color:${C.text};padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-0.01em;margin:0 10px 10px 0;">${label}</a>`;
   const buttons = (telHref ? pill(`tel:${telHref}`, `Call ${first}`, true) : '')
-    + (data.email ? pill(`mailto:${v('email')}`, 'Reply by email', !telHref) : '');
+    + (data.email ? pill(replyHref, 'Reply by email', !telHref) : '');
 
   return `<!DOCTYPE html>
 <html lang="en" style="background:${C.bg};margin:0;padding:0;">
