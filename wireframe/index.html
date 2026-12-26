@@ -249,7 +249,7 @@
       },
       "sameAs": [
         "https://www.instagram.com/arloradford",
-        "https://arloradford.nz/"
+        "https://www.linkedin.com/in/arloradford"
       ]
     },
     {
@@ -324,6 +324,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "If you're seeing good results, we keep working together month to month. If not, you can cancel with 14 days' notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start is $1,200 a month, Grow is $1,800 and Scale is $2,800. Every package includes the filming, editing, photos and posting, and Grow and Scale add Meta ads. No GST."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What areas do you cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nelson, Stoke, Richmond, Motueka, Māpua and the rest of Tasman. We come to you for every shoot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of businesses do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly local service businesses, like builders, landscapers and car detailers. If you're in the trades, have a look at our page on social media for tradies."
           }
         }
       ]
@@ -2211,6 +2235,12 @@
   }
 
 
+  /* the way in to the First Shoot offer, under the prices (js/offer.js shows it) */
+  .offer-line { margin: var(--s-2) 0 0; text-align: center; font-size: 0.9375rem; line-height: 1.6; color: var(--ink); }
+  .offer-line a { color: var(--accent); text-underline-offset: 4px; padding-block: 10px; }
+  .offer-line[hidden], .ask-opt[hidden], .foot-col a[hidden] { display: none; }
+  .faq-a a { color: var(--accent); text-underline-offset: 3px; }
+
   /* ---------- pricing: the package cards, from css/service.css ----------
      Copied rather than shared, like the rest of this stylesheet. */
 
@@ -2827,7 +2857,7 @@
   <div class="shell">
     <div class="section-head center" data-anim>
       <h2>Pricing</h2>
-      <p class="lede">Every package includes the videos and photos, a plan and shot list before each shoot, and posting to your socials. Grow and Scale add Meta ads. Ad spend is paid straight to Meta, at least $300 a month.</p>
+      <p class="lede">Every package includes the videos and photos, a plan and shot list before each shoot, and posting to your socials. Grow and Scale add Meta ads.</p>
     </div>
     <div class="three-up" role="radiogroup" aria-label="Packages" data-packs>
       <div class="way-card pack" role="radio" aria-checked="false" tabindex="0" aria-label="Start" data-anim>
@@ -2916,11 +2946,12 @@
       </div>
     </div>
     <p class="small-print" data-anim>No GST. The first 3 months are a set block, then it's month to month with 14 days' notice. If your videos aren't delivered when we said they would be, you don't pay for that month.</p>
+    <p class="offer-line" data-offer-live hidden>Not ready for three months? <a href="/first-shoot">Try one shoot first for $600</a></p>
   </div>
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section id="process">
+<section id="process" data-offer-popup-after>
   <div class="shell">
     <div class="section-head center" data-anim>
       <h2>How it works</h2>
@@ -3037,6 +3068,30 @@
         <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" inert><div><p class="faq-a">If you're seeing good results, we keep working together month to month. If not, you can cancel with 14 days' notice.</p></div></div>
       </div>
 
+      <div class="faq-item" data-anim>
+        <button class="faq-row" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+          <span class="faq-q">How much does it cost?</span>
+          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6" inert><div><p class="faq-a">Start is $1,200 a month, Grow is $1,800 and Scale is $2,800. Every package includes the filming, editing, photos and posting, and Grow and Scale add Meta ads. No GST.</p></div></div>
+      </div>
+
+      <div class="faq-item" data-anim>
+        <button class="faq-row" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+          <span class="faq-q">What areas do you cover?</span>
+          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7" inert><div><p class="faq-a">Nelson, Stoke, Richmond, Motueka, Māpua and the rest of Tasman. We come to you for every shoot.</p></div></div>
+      </div>
+
+      <div class="faq-item" data-anim>
+        <button class="faq-row" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">
+          <span class="faq-q">What kind of businesses do you work with?</span>
+          <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-panel" id="faq-a8" role="region" aria-labelledby="faq-q8" inert><div><p class="faq-a">Mostly local service businesses, like builders, landscapers and car detailers. If you're in the trades, have a look at <a href="/tradies">our page on social media for tradies</a>.</p></div></div>
+      </div>
+
       <!-- the rule that closes the list. It carries data-anim like the rows
            above it so it arrives last in the same cascade; without it the
            line was simply always there, and read as animating in first. -->
@@ -3071,6 +3126,8 @@
         <a href="#process">How it works</a>
         <a href="#about">About</a>
         <a href="#faq">Questions</a>
+        <a href="/tradies">Social media for tradies</a>
+        <a href="/first-shoot" data-offer-live hidden>The First Shoot</a>
       </nav>
       <div class="foot-col">
         <p class="foot-h">Get in touch</p>
@@ -3117,6 +3174,7 @@
         <label class="ask-opt"><input type="radio" name="interest" value="Start package" required><span>Start<small>$1,200 a month</small></span></label>
         <label class="ask-opt"><input type="radio" name="interest" value="Grow package"><span>Grow<small>$1,800 a month</small></span></label>
         <label class="ask-opt"><input type="radio" name="interest" value="Scale package"><span>Scale<small>$2,800 a month</small></span></label>
+        <label class="ask-opt" data-offer-live hidden><input type="radio" name="interest" value="First Shoot"><span>First Shoot<small>$600, one-off</small></span></label>
         <label class="ask-opt"><input type="radio" name="interest" value="Not sure yet"><span>Not sure yet</span></label>
       </div>
     </fieldset>
@@ -3187,6 +3245,8 @@
   </div>
 </dialog>
 
+<!-- before the page script, which asks it whether the offer is running -->
+<script src="/js/offer.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -3909,6 +3969,10 @@
   /* Old links to the packages page sent ?package=grow (and so on), which
      answers the package question. */
   (function () {
+    /* the First Shoot page sends people here with ?package=first-shoot */
+    if (/[?&]package=first-shoot\b/.test(location.search) && window.TUI_OFFER && window.TUI_OFFER.state !== 'closed') {
+      if (setChoice('interest', 'First Shoot')) { skipInterest = true; return; }
+    }
     var pk = /[?&]package=(start|grow|scale)\b/.exec(location.search);
     if (pk && setChoice('interest', pk[1].charAt(0).toUpperCase() + pk[1].slice(1) + ' package')) skipInterest = true;
   })();
@@ -4254,7 +4318,7 @@
 <script defer src="/js/lenis.min.js"></script>
 <script defer src="/js/smooth-scroll.js"></script>
 <script defer src="/js/page-transition.js"></script>
-<script defer src="/js/nav.js?v=6"></script>
+<script defer src="/js/nav.js?v=7"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 <script>

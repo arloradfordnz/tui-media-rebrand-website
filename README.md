@@ -42,7 +42,7 @@ deployed on Vercel.
   - `css/loader.css` and `js/page-transition.js` — the page curtain on
     `404.html` (the home page has its own inline). Clicking through to another
     page on the site drops the curtain, then navigates; the next page lifts it.
-  - `css/service.css` — now only used by `404.html`: the site's tokens, nav,
+  - `css/service.css` — used by `404.html`, `first-shoot/` and `tradies/`: the site's tokens, nav,
     buttons and closing panel, copied from `index.html`.
   - `img/` — logos, marks and the founder portrait, all WebP.
   - `media/` — case-study clips and their poster frames.
@@ -54,11 +54,44 @@ deployed on Vercel.
   The web-ready cuts in `wireframe/media/` are made from these.
 - `PALETTES.md` — the blue palette that ships, and the purple one that doesn't.
 
-## Running it
+## Saving and publishing
+
+Three commands, run from this folder:
 
 ```bash
-python3 -m http.server 8777 --directory wireframe
+./web preview
 ```
+
+```bash
+./web save "what changed"
+```
+
+```bash
+./web publish "what changed"
+```
+
+- **preview** opens the site on this Mac. Refresh to see a change. Forms can't
+  send from here.
+- **save** backs everything up to GitHub (the `draft` branch). Nothing goes live.
+- **publish** checks every page, shows what will change and asks first. Then it
+  saves to GitHub (`main`), which Vercel puts live by itself, and waits until it
+  can see the new version on tuimedia.nz.
+
+`./web check` only runs the checks (broken links, titles, search data, any
+mention of the other site). `./web status` says what isn't saved or live yet. To
+go back to an older version, use Instant Rollback on the project's page on
+vercel.com.
+
+This folder is a git worktree of `../tui-media-rebrand-website`, so don't delete
+that one: this one stops working without it. Always edit here.
+
+## The offer and landing pages
+
+- `wireframe/js/offer.js` runs the First Shoot. The dates, the number of spots
+  and how many are taken are at the top. The popup, the home page link and the
+  offer page all follow it, and close themselves when it's full or over.
+- `wireframe/first-shoot/` is the offer page, `wireframe/tradies/` is the page
+  for tradies. Both use `css/service.css`.
 
 Absolute paths (`/img/…`, `/fonts/…`) mean it has to be served, not opened as a
 `file://` URL.
@@ -248,7 +281,8 @@ One easing token, `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. No libraries.
 
 ## SEO
 
-- The sitemap lists only the home page, since it is the only page.
+- The sitemap lists the home page, `/first-shoot` and `/tradies`. A new page has to
+  be added to it (`./web check` says if one is missing).
 - Canonical, `og:url`, the sitemap and every `@id` in the JSON-LD point at
   `https://www.tuimedia.nz/`, which is what the apex redirects to. If the primary
   domain in Vercel is ever switched to the apex, all four have to move with it.

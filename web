@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""One command for working on this website.
+
+  ./web preview             open the site on this Mac
+  ./web check               look for broken links, missing titles and bad SEO data
+  ./web save "what changed"      back it up to GitHub, without going live
+  ./web publish "what changed"   check it, back it up and put it live
+  ./web status              what is saved, and what is live
+
+Publish asks before anything goes live. Add --yes to skip the question.
+"""
+import datetime, html, http.server, json, os, re, shutil, subprocess, sys, threading, time
+import urllib.request, webbrowser, xml.dom.minidom
+from functools import partial
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# ---------- this site (everything below is the same in both sites' copies) ----------
+LIVE = 'https://www.tuimedia.nz'
+SITE = HERE / 'wireframe'           # what Vercel serves
+VERCEL = SITE / 'vercel.json'
+BUILD = None                        # no build step, the files are the site
+WATCH = []
+PORT = 8793
+PUSH_GOES_LIVE = True               # Vercel publishes whatever lands on main
+NEVER_MENTION = re.compile(r'arloradford\.nz', re.I)
+# ------------------------------------------------------------------------------------
+
+BIGGEST_FILE = 95 * 1024 * 1024     # GitHub refuses files over 100MB
+SECRETS = re.compile(r'(^|/)(\.env[^/]*|[^/]*\.(pem|key|p12)|credentials\.json)$')
+
+
+def stop(message):
+    sys.exit('\n' + message)
+
+
+def git(*args, ok=False):
+    r = subprocess.run(['git', *args], cwd=HERE, capture_output=True, text=True)
+    if r.returncode and not ok:
+        stop(f'Git could not do that:\n{r.stderr.strip() or r.stdout.strip()}')
+    return r.stdout.strip() if not r.returncode else ''
+
+
+def build():
+    if not BUILD:
+        return
+    r = subprocess.run(BUILD, cwd=HERE, capture_output=True, text=True)
+    if r.returncode:
+        stop('The site did not build:\n' + (r.stderr or r.stdout).strip())
+
+
+# ---------- check ----------
+
+def on_disk(path):
+    path = path.split('?')[0].split('#')[0]
+    if path.startswith('/_vercel') or path.startswith('/api/'):
+        return True
+    f = Path(str(SITE) + path)
+    return f.is_file() or (f / 'index.html').is_file()
+
+
+def pages():
+    return sorted(SITE.rglob('index.html'))
+
+
+def url_path(page):
+    folder = page.parent.relative_to(SITE).as_posix()
+    return '/' if folder == '.' else '/' + folder
+
+
+def first(pattern, text):
+    m = re.search(pattern, text, re.S)
+    return html.unescape(m[1]).strip() if m else ''
+
+
+def problems():
+    found, seen = [], {}
+    sitemap = (SITE / 'sitemap.xml').read_text()
+    try:
+        xml.dom.minidom.parseString(sitemap)
+    except Exception as e:
+        found.append(f'sitemap.xml is broken: {e}')
+    listed = re.findall(r'<loc>(.*?)</loc>', sitemap)
+    for u in listed + re.findall(r'<(?:image:loc|video:content_loc|video:thumbnail_loc)>(.*?)<', sitemap):
+        if not on_disk(u.replace(LIVE, '') or '/'):
+            found.append(f'sitemap.xml lists something that is not there: {u}')
+    for page in pages():
+        where, h = url_path(page), page.read_text()
+        def bad(what):
+            found.append(f'{where}: {what}')
+        body = re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>', '', h[h.index('<body'):], flags=re.S)
+        title = first(r'<title>(.*?)</title>', h)
+        desc = first(r'name="description" content="(.*?)"', h)
+        canonical = first(r'rel="canonical" href="(.*?)"', h)
+        if not 20 <= len(title) <= 65:
+            bad(f'the title is {len(title)} characters, aim for 30 to 60')
+        if not 100 <= len(desc) <= 165:
+            bad(f'the description is {len(desc)} characters, aim for 110 to 160')
+        for text in (title, desc):
+            if text in seen:
+                bad(f'same title or description as {seen[text]}')
+            seen[text] = where
+        if canonical.rstrip('/') != (LIVE + where).rstrip('/'):
+            bad(f'the canonical address is wrong: {canonical}')
+        if canonical not in listed:
+            bad('missing from sitemap.xml')
+        if len(re.findall(r'<h1\b', body)) != 1:
+            bad('needs exactly one main heading (h1)')
+        if re.search(r'<h([1-6])\b[^>]*>(?:(?!</h\1>).)*<(em|i)\b', body, re.S):
+            bad('has italics in a heading')
+        for img in re.findall(r'<img[^>]*>', body):
+            if ' alt=' not in img:
+                bad(f'an image has no description (alt): {img[:70]}')
+        for link in sorted(set(re.findall(r'(?:href|src|poster|data-src|data-film|data-poster)="(/(?!/)[^"]*)"', h))):
+            if not on_disk(link):
+                bad(f'broken link: {link}')
+        share = first(r'og:image" content="(.*?)"', h)
+        if not on_disk(share.replace(LIVE, '')):
+            bad(f'the share image is missing: {share}')
+        visible = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', body)))
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+            try:
+                graph = json.loads(block).get('@graph', [])
+            except ValueError as e:
+                bad(f'the search data (JSON-LD) is broken: {e}')
+                continue
+            for node in graph:
+                if node.get('@type') == 'FAQPage':
+                    for q in node['mainEntity']:
+                        if q['name'] not in visible or q['acceptedAnswer']['text'] not in visible:
+                            bad(f'the search data has a question the page does not show: {q["name"]}')
+    for f in [*SITE.rglob('*.html'), *SITE.rglob('*.txt')]:
+        if NEVER_MENTION.search(f.read_text()):
+            found.append(f'{f.relative_to(SITE)}: mentions the other website, and they are kept separate')
+    json.loads(VERCEL.read_text())
+    if shutil.which('node'):
+        for f in [*SITE.rglob('*.js')]:
+            r = subprocess.run(['node', '--check', str(f)], capture_output=True, text=True)
+            if r.returncode and 'Cannot use import' not in r.stderr:
+                found.append(f'{f.relative_to(SITE)} has a mistake in it:\n{r.stderr.strip()[:400]}')
+    return found
+
+
+def check():
+    build()
+    found = problems()
+    if found:
+        stop(f'{len(found)} to fix:\n' + '\n'.join('  - ' + p for p in found))
+    print(f'All good. {len(pages())} pages checked.')
+
+
+# ---------- save and publish ----------
+
+def commit(message):
+    git('add', '-A')
+    staged = [f for f in git('diff', '--cached', '--name-only', '--diff-filter=d').splitlines()]
+    trouble = [f for f in staged if SECRETS.search(f)]
+    trouble += [f'{f} (over 95MB)' for f in staged
+                if (HERE / f).is_file() and (HERE / f).stat().st_size > BIGGEST_FILE]
+    if trouble:
+        git('reset', '-q')
+        stop('Not saved. These should not go on GitHub:\n' + '\n'.join('  - ' + f for f in trouble))
+    if git('status', '--porcelain'):
+        git('commit', '-m', message)
+        return True
+    return False
+
+
+def up_to_date():
+    """Nobody has published something newer from another computer."""
+    git('fetch', '-q', 'origin')
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'], cwd=HERE).returncode:
+        stop('GitHub has newer changes than this folder. Bring them in first with:\n  git merge origin/main')
+
+
+def save(message):
+    build()
+    new = commit(message)
+    git('push', '-q', 'origin', 'HEAD:refs/heads/draft')
+    print('Saved to GitHub. Nothing on the live site changed.' if new else 'Nothing new to save. GitHub has it all.')
+
+
+def publish(message, yes):
+    up_to_date()
+    check()
+    git('add', '-A', '-N')
+    changed = git('diff', '--stat=100', 'origin/main').splitlines()
+    git('reset', '-q')
+    if changed:
+        print('\nGoing live:\n' + '\n'.join(changed[:25]))
+        if len(changed) > 26:
+            print(f' ... and {len(changed) - 26} more')
+        if changed[25:]:
+            print(changed[-1])
+    elif not wrong_pages():
+        print('The live site already matches this folder.')
+        return
+    if not yes and input(f'\nPut this live on {LIVE}? (y/n) ').strip().lower() not in ('y', 'yes'):
+        stop('Stopped. Nothing went live.')
+    commit(message)
+    git('push', '-q', 'origin', 'HEAD:refs/heads/main')
+    if not PUSH_GOES_LIVE:
+        r = subprocess.run(['npx', '--yes', 'vercel@latest', 'deploy', '--prod', '--yes'], cwd=HERE)
+        if r.returncode:
+            stop('It is saved on GitHub, but Vercel did not put it live. See the message above.')
+    print('\nSaved. Waiting for the live site to update', end='', flush=True)
+    for _ in range(60):
+        if not wrong_pages():
+            print(f'\nLive: {LIVE}')
+            return
+        print('.', end='', flush=True)
+        time.sleep(5)
+    stop('Still not showing after five minutes. Look at the latest deployment on vercel.com.\nPages that differ: '
+         + ', '.join(wrong_pages()))
+
+
+def wrong_pages():
+    """The pages whose live copy is not the one in this folder."""
+    wrong = []
+    for page in pages():
+        req = urllib.request.Request(LIVE + url_path(page), headers={'User-Agent': 'site-check', 'Cache-Control': 'no-cache'})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                same = r.read() == page.read_bytes()
+        except OSError:
+            same = False
+        if not same:
+            wrong.append(url_path(page))
+    return wrong
+
+
+def status():
+    git('fetch', '-q', 'origin')
+    unsaved = len(git('status', '--porcelain').splitlines())
+    print(f'Not saved yet:  {unsaved} files' if unsaved else 'Everything here is saved.')
+    ahead = git('rev-list', '--count', 'origin/main..HEAD')
+    if ahead != '0':
+        print(f'Saved, not live: {ahead} changes')
+    behind = git('rev-list', '--count', 'HEAD..origin/main')
+    if behind != '0':
+        print(f'GitHub is ahead of this folder by {behind} changes')
+    wrong = wrong_pages()
+    print('Live pages that differ from this folder: ' + ', '.join(wrong) if wrong else 'The live site matches this folder.')
+
+
+# ---------- preview ----------
+
+class Preview(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def newest():
+    return max((f.stat().st_mtime for w in WATCH for f in w.rglob('*') if f.is_file()), default=0)
+
+
+def preview(port):
+    build()
+    try:
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', port), partial(Preview, directory=str(SITE)))
+    except OSError:
+        stop(f'Something is already running at http://localhost:{port}. Open that, or try: ./web preview {port + 1}')
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    print(f'Open at http://localhost:{port}. Save a file, then refresh the page. Ctrl+C to stop.')
+    print('Forms cannot send from here.')
+    webbrowser.open(f'http://localhost:{port}')
+    last = newest()
+    try:
+        while True:
+            time.sleep(1)
+            if WATCH and newest() != last:
+                last = newest()
+                r = subprocess.run(BUILD, cwd=HERE, capture_output=True, text=True)
+                print('Updated.' if not r.returncode else 'That change did not build:\n' + r.stderr.strip())
+    except KeyboardInterrupt:
+        print()
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != '--yes']
+    command = args[0] if args else ''
+    message = ' '.join(args[1:]) or f'Update the site, {datetime.date.today():%-d %B %Y}'
+    if command == 'preview':
+        preview(int(args[1]) if len(args) > 1 else PORT)
+    elif command == 'check':
+        check()
+    elif command == 'save':
+        save(message)
+    elif command == 'publish':
+        publish(message, '--yes' in sys.argv)
+    elif command == 'status':
+        status()
+    else:
+        print(__doc__.strip())
+
+
+if __name__ == '__main__':
+    main()

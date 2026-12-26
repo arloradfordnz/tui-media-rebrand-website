@@ -81,7 +81,7 @@
     },
     {
       "source": "/events",
-      "destination": "https://arloradford.nz/",
+      "destination": "/",
       "permanent": true
     },
     {

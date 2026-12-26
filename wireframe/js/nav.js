@@ -4,7 +4,7 @@
    that they used to be hidden outright, which was fine when the site was
    one long page, but with separate pages for monthly content, video ads,
    case studies and about it left phones (where most visitors are) with no
-   way between them except the footer. So below 960px a round menu button
+   way between them except the footer. So below 960px a hamburger button
    sits beside "Book a free call", and opens the same links as a panel
    under the pill. The booking button stays the most visible thing in the
    bar.
@@ -24,24 +24,32 @@
   if (!links) return;
 
   var css = ''
-    + '.nav-menu{display:none}'
+    + '.nav-menu,.nav-scrim{display:none}'
     + '@media (max-width:960px){'
     +   '.nav-menu{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0 0 0 auto;padding:0;'
-    +     'border:2px solid var(--hairline,rgba(239,242,248,.22));border-radius:50%;background:transparent;color:var(--ink);'
-    +     'cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color 160ms ease,background-color 160ms ease}'
+    +     'border:0;border-radius:12px;background:transparent;color:var(--ink);'
+    +     'cursor:pointer;-webkit-tap-highlight-color:transparent;}'
     +   '.nav.is-open .nav-links a.btn{justify-content:center;min-height:48px;height:48px;margin:6px 0 0;padding:0 1.3rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:1rem;font-weight:600}'
     +   '.nav.is-open .nav-links a.btn:hover{background:transparent;color:var(--ink)}'
-    +   '.nav-menu i{position:relative;display:block;width:16px;height:10px}'
+    /* the dimmed page behind the panel. Its own element, so it starts fading
+       in on the tap: as part of the panel's shadow it was clipped by the
+       reveal below and only popped in once that had finished */
+    +   '.nav-scrim{display:block;position:absolute;inset:0;z-index:59;border-radius:inherit;pointer-events:none;opacity:0;'
+    +     'background:rgba(3,7,15,.55);box-shadow:0 0 0 100vmax rgba(3,7,15,.55);transition:opacity 160ms ease-out}'
+    +   '.nav.is-open .nav-scrim{opacity:1}'
+    +   '.nav-menu i{position:relative;display:block;width:22px;height:16px;'
+    +     'background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat;transition:background-size 160ms ease}'
     +   '.nav-menu i::before,.nav-menu i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;'
     +     'transition:transform 220ms var(--ease-out,ease),top 220ms var(--ease-out,ease)}'
-    +   '.nav-menu i::before{top:0}.nav-menu i::after{top:8px}'
-    +   '.nav.is-open .nav-menu{position:relative;z-index:61;border-color:var(--accent);color:var(--accent)}'
-    +   '.nav.is-open .nav-menu i::before{top:4px;transform:rotate(45deg)}'
-    +   '.nav.is-open .nav-menu i::after{top:4px;transform:rotate(-45deg)}'
+    +   '.nav-menu i::before{top:0}.nav-menu i::after{top:14px}'
+    +   '.nav.is-open .nav-menu{position:relative;z-index:61}'
+    +   '.nav.is-open .nav-menu i{background-size:0 2px}'
+    +   '.nav.is-open .nav-menu i::before{top:7px;transform:rotate(45deg)}'
+    +   '.nav.is-open .nav-menu i::after{top:7px;transform:rotate(-45deg)}'
     +   '.nav.is-open .nav-links{display:flex;flex-direction:column;gap:2px;position:absolute;z-index:60;'
     +     'top:calc(100% + 8px);left:0;right:0;transform:none;margin:0;padding:8px;'
     +     'border-radius:24px;background:var(--surface);border:1px solid var(--hairline,rgba(239,242,248,.14));'
-    +     'box-shadow:0 0 0 100vmax rgba(3,7,15,.55),0 24px 48px -12px rgba(0,0,0,.7);'
+    +     'box-shadow:0 24px 48px -12px rgba(0,0,0,.7);'
     +     'font-size:1.0625rem;font-weight:500;animation:navMenuIn 220ms var(--ease-out,ease)}'
     +   '.nav.is-open .nav-links a{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:16px;color:var(--ink)}'
     +   '.nav.is-open .nav-links a[aria-current="page"]{background:var(--paper);color:var(--accent)}'
@@ -53,8 +61,8 @@
     + '}'
     /* revealed downwards rather than faded, so the page never shows through
        the panel while it opens */
-    + '@keyframes navMenuIn{from{clip-path:inset(0 0 100% 0 round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}'
-    + '@media (prefers-reduced-motion:reduce){.nav.is-open .nav-links{animation:none}}'
+    + '@keyframes navMenuIn{from{clip-path:inset(0 -60px 100% -60px)}to{clip-path:inset(0 -60px -90px -60px)}}'
+    + '@media (prefers-reduced-motion:reduce){.nav.is-open .nav-links{animation:none}.nav-scrim{transition:none}}'
     + '.nav-menu:focus-visible{outline:2px solid var(--accent);outline-offset:3px}';
   var style = document.createElement('style');
   style.textContent = css;
@@ -62,6 +70,11 @@
 
   if (!links.id) links.id = 'site-menu';
   if (!links.hasAttribute('aria-label')) links.setAttribute('aria-label', 'Pages');
+
+  var scrim = document.createElement('div');
+  scrim.className = 'nav-scrim';
+  scrim.setAttribute('aria-hidden', 'true');
+  nav.appendChild(scrim);
 
   var btn = document.createElement('button');
   btn.type = 'button';
