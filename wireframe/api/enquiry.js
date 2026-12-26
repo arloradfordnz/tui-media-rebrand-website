@@ -48,7 +48,7 @@ function forCrm(data) {
   return out;
 }
 
-// Same checks as the popup in index.html: an email needs a dot and an ending
+// Same checks as the form in js/enquiry.js: an email needs a dot and an ending
 // after the @, and a phone has to be a New Zealand number or a full
 // international one starting with +. Keep the two in step.
 function emailOk(v) {

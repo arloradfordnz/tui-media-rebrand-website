@@ -5,7 +5,7 @@
              "3 of 5 spots left". At 5 the offer closes itself.
    - opens:  the popup and the links on the home page appear from here.
    - closes: after this the popup and links go, and /first-shoot changes
-             to "This one's closed" with the free content plan instead.
+             to "closed for now" with the free content plan instead.
    To run it again, set new dates, put taken back to 0 and change the id
    (so people who closed the last popup see the new one). The dates are also
    written out in first-shoot/index.html for anyone without script, and in
@@ -110,8 +110,8 @@
     box.setAttribute('aria-label', 'New year offer');
     box.innerHTML = ''
       + '<p class="offer-pop-tag"></p>'
-      + '<h2>Try one shoot before you commit</h2>'
-      + '<p class="offer-pop-text">Two videos and five photos for $600. If you like it and sign up, the $600 comes off your first month.</p>'
+      + '<h2>Get your first two videos for $600</h2>'
+      + '<p class="offer-pop-text">Not ready for monthly content yet? Start with one shoot. If you keep going, the $600 comes off your first month.</p>'
       + '<a class="btn" href="/first-shoot"><span class="btn-label"><span>See the offer</span><span aria-hidden="true">See the offer</span></span></a>'
       + '<button class="offer-pop-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>';
     box.querySelector('.offer-pop-tag').textContent = spotsText() + ' · ' + closesText(true);

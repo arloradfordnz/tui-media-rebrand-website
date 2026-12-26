@@ -11,13 +11,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/css/service.css">
-<style>
-  .lost { padding-top: clamp(7rem,14vw,10rem); text-align: center; }
-  .lost .lede { margin-left: auto; margin-right: auto; }
-  .lost h1 { font-size: clamp(2.25rem,5vw,4.25rem); margin-bottom: var(--s-3); }
-  .lost .btn-row { justify-content: center; margin-top: var(--s-4); flex-wrap: wrap; }
-</style>
+<link rel="stylesheet" href="/css/service.css?v=2">
+<link rel="stylesheet" href="/css/enquiry.css?v=1">
+<script src="/js/offer.js?v=2"></script>
 </head>
 <body>
 
@@ -27,54 +23,67 @@
     <nav class="nav-links">
       <a href="/#services"><span class="nav-label"><span>What you get</span><span aria-hidden="true">What you get</span></span></a>
       <a href="/#pricing"><span class="nav-label"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
+      <a href="/#process"><span class="nav-label"><span>How it works</span><span aria-hidden="true">How it works</span></span></a>
       <a href="/#about"><span class="nav-label"><span>About</span><span aria-hidden="true">About</span></span></a>
     </nav>
-    <a class="btn" href="/#book">
-      <span class="btn-label"><span>Book a free call</span><span aria-hidden="true">Book a free call</span></span>
+    <a class="btn" href="#book" data-route="book" data-nav-cta>
+      <span class="btn-label"><span data-cta-text>Book a free call</span><span aria-hidden="true" data-cta-text>Book a free call</span></span>
     </a>
   </div>
 </div>
 
 <main>
-<section class="lost">
-  <div class="wrap">
-    <h1>That page isn't here.</h1>
-    <p class="lede">It may have moved. These are the pages people usually want.</p>
-    <div class="btn-row">
-      <a class="btn" href="/"><span class="btn-label"><span>Home</span><span aria-hidden="true">Home</span></span></a>
-      <a class="btn" href="/#pricing"><span class="btn-label"><span>See pricing</span><span aria-hidden="true">See pricing</span></span></a>
-    </div>
-  </div>
-</section>
+<div class="page-hero">
+  <header class="page-head">
+    <h1>Sorry, we can't find that page.</h1>
+    <p class="lede">It might have moved. Try one of these instead.</p>
+    <div class="btn-row"><a class="btn" href="/"><span class="btn-label"><span>Home</span><span aria-hidden="true">Home</span></span></a><a class="btn outline" href="/#pricing"><span class="btn-label"><span>See pricing</span><span aria-hidden="true">See pricing</span></span></a></div>
+  </header>
+</div>
+<section aria-hidden="true"></section>
 </main>
 
 <div class="closing center" id="contact">
-  <h2>Let's talk about your business.</h2>
-  <p class="lede">It's free. If we're not the right fit, I'll tell you on the call, before you've spent a cent.</p>
-
-  <div class="btn-row">
-    <a class="btn" href="/#book">
-      <span class="btn-label"><span>Get my free plan</span><span aria-hidden="true">Get my free plan</span></span>
-    </a>
-  </div>
-  <p class="cta-note"><span class="cta-part"><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a class="rating-link" href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">5.0 from 14 Google reviews</a></span><span class="cta-part">Call back within an hour</span></p>
-
-  <div class="closing-foot">
-    <a class="foot-logo" href="/" aria-label="Tui Media, home"><img src="/img/tui-wordmark.webp" alt="" width="639" height="130" loading="lazy" decoding="async"></a>
-    <div class="foot-right">
-      <div class="foot-links">
+    <h2>Get a month of content planned, free.</h2>
+    <p class="lede">We'll plan what to film and when to post it. It's yours to keep, whether we work together or not.</p>
+    <div class="btn-row"><a class="btn" href="#book" data-route="book"><span class="btn-label"><span>Get my free content plan</span><span aria-hidden="true">Get my free content plan</span></span></a></div>
+    <p class="cta-note"><span class="cta-part">Call back within an hour</span></p>
+  <footer class="site-foot">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="/" aria-label="Tui Media, home"><img src="/img/tui-wordmark.webp" alt="Tui Media" width="639" height="130" loading="lazy" decoding="async"></a>
+        <p>Monthly video content for Nelson and Tasman businesses. Planned, filmed, edited and posted for you.</p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <p class="foot-h">Have a look</p>
+        <a href="/#work">Featured work</a>
         <a href="/#services">What you get</a>
         <a href="/#pricing">Pricing</a>
+        <a href="/#process">How it works</a>
         <a href="/#about">About</a>
+        <a href="/#faq">Questions</a>
+        <a href="/tradies">Social media for tradies</a>
+        <a href="/first-shoot" data-offer-live hidden>The First Shoot</a>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">Get in touch</p>
+        <a href="#book" data-route="book">Get your free content plan</a>
+        <a href="mailto:hello@tuimedia.nz">hello@tuimedia.nz</a>
+        <span>Nelson, New Zealand</span>
       </div>
-      <p class="foot-meta"><span>Nelson, New Zealand</span><span class="foot-copy">&copy; <span data-year>2026</span> Tui Media</span></p>
     </div>
-  </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Tui Media</span>
+      <span class="foot-rating"><span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a class="rating-link" href="https://share.google/I0Nl8jbacTLDWQb2e" target="_blank" rel="noopener noreferrer">5.0 from 14 Google reviews</a></span>
+    </div>
+  </footer>
 </div>
 
+<script>document.querySelector('[data-year]').textContent = new Date().getFullYear();</script>
 <script defer src="/js/lenis.min.js"></script>
 <script defer src="/js/smooth-scroll.js"></script>
 <script defer src="/js/nav.js?v=7"></script>
+<script defer src="/js/enquiry.js?v=1"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

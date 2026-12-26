@@ -9,13 +9,15 @@ deployed on Vercel.
   `wireframe/index.html` is served at `/`, `wireframe/api/` at `/api/`, and so on.
   The folder name is historical; renaming it means changing the Root Directory
   setting in the Vercel project at the same time.
-  - `index.html` — the whole site: markup, styles and script in one file.
+  - `index.html` — the home page: markup, styles and script in one file. The
+    enquiry form is the exception, it's shared by every page (see below).
   - **One page (Dec 2026).** The home page is the whole site, in this order:
     hero, overview (`#overview`, plain text), featured work (`#work`, now the bottom row of the hero: a
     full-width row of 13 vertical client videos, styled like social posts
-    (name and verified tick on top). Cards on screen autoplay light muted
-    8s previews from `media/reel/`;
-    clicking swaps in the full cut from `media/work/` with sound. The row
+    (name and verified tick on top). Nothing plays by itself: a card is a still
+    until the mouse is over it, then it plays a light muted preview from
+    `media/reel/`; clicking swaps in the full cut from `media/work/` with
+    sound. On a phone a tap plays it with sound. The row
     drifts slowly and is draggable), what you get (`#services`: heading left, the
     five steps right), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
     $2,800; click a card to move the blue outline to it), how it works
@@ -42,6 +44,9 @@ deployed on Vercel.
   - `css/loader.css` and `js/page-transition.js` — the page curtain on
     `404.html` (the home page has its own inline). Clicking through to another
     page on the site drops the curtain, then navigates; the next page lifts it.
+  - `js/enquiry.js` and `css/enquiry.css` — the enquiry form, loaded by every page.
+  - `js/clips.js` — the video cards on `first-shoot/` and `tradies/`: hover to
+    play, click for sound, same as the home page row.
   - `css/service.css` — used by `404.html`, `first-shoot/` and `tradies/`: the site's tokens, nav,
     buttons and closing panel, copied from `index.html`.
   - `img/` — logos, marks and the founder portrait, all WebP.
@@ -98,8 +103,9 @@ Absolute paths (`/img/…`, `/fonts/…`) mean it has to be served, not opened a
 
 ## The enquiry popup
 
-There is no form page. `index.html` is one page, and every booking button
-(`data-route="book"`), and any link to `#book`, opens a `<dialog>` over it.
+There is no form page. `js/enquiry.js` adds the form to every page, and every
+booking button (`data-route="book"`), and any link to `#book`, opens it as a
+`<dialog>` over the page you're on.
 `showModal()` centres it, dims the page, keeps Tab inside and closes on Escape;
 a click on the dimmed page or the close button shuts it too. Opening it adds
 `#book` to the history (`pushState`), so a phone's Back button closes the popup
@@ -119,7 +125,7 @@ It validates each screen, checks them all again, posts JSON to `/api/enquiry`,
 and that function emails the details through Resend. The email has to have a dot
 and an ending after the @, and the phone has to be a New Zealand number (021 123
 4567, 03 548 1234, +64 21 123 4567) or a full international one starting with +.
-Those checks (`emailOk`, `phoneOk`) live in both `index.html` and
+Those checks (`emailOk`, `phoneOk`) live in both `js/enquiry.js` and
 `api/enquiry.js`, so a change goes in both. Spam is caught by an off-screen
 honeypot field and a minimum time on the page; both are answered with a quiet
 200 and nothing is sent.
