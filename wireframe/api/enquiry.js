@@ -71,12 +71,77 @@ function looksLikeSpam(data) {
   return Number.isFinite(t) && t < MIN_FILL_MS;
 }
 
+// Abuse limits. Only the form's own fields are kept, each as a plain string
+// cut to a sane length, so a script can't push huge bodies, nested objects or
+// extra keys through to the email or the CRM. The caps are well past anything
+// a person types; an answer over them gets a 400 and the form's email
+// fallback.
+const MAX_LEN = { name: 200, business: 200, email: 254, phone: 40, interest: 100, when: 100, sell: 1000, notes: 5000 };
+const DEFAULT_MAX = 1000;
+// Fields that go in the subject line or headers: no line breaks or control
+// characters there.
+const SINGLE_LINE = ['name', 'business', 'email', 'phone', 'interest', 'when'];
+
+function cleanInput(raw) {
+  const out = {};
+  for (const f of FIELD_ORDER) {
+    const v = raw[f];
+    if (v === undefined || v === null) continue;
+    if (typeof v !== 'string' && typeof v !== 'number') return { error: `Invalid field: ${f}` };
+    let s = String(v);
+    s = SINGLE_LINE.includes(f)
+      ? s.replace(/[\u0000-\u001f\u007f]+/g, ' ')
+      : s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
+    if (s.length > (MAX_LEN[f] || DEFAULT_MAX)) return { error: `Too long: ${f}` };
+    out[f] = s;
+  }
+  return { data: out };
+}
+
+// A browser on another site can't post enquiries through this one. Requests
+// with no Origin (curl, older clients) are let through; the other checks
+// still apply to them.
+function originOk(req) {
+  const origin = req.headers && req.headers.origin;
+  if (!origin) return true;
+  try {
+    const host = new URL(origin).hostname;
+    return host === 'tuimedia.nz' || host.endsWith('.tuimedia.nz')
+      || (host.startsWith('tui-media-rebrand-website') && host.endsWith('.vercel.app'))
+      || host === 'localhost' || host === '127.0.0.1';
+  } catch (err) {
+    return false;
+  }
+}
+
+// A light per-address limit, so one source can't flood the inbox or use up
+// the Resend sending quota. It lives in the function's memory, so it resets
+// when Vercel starts a fresh instance; it slows a flood rather than stopping
+// a determined one.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX = 5;
+const hits = new Map();
+function rateLimited(req) {
+  const h = req.headers || {};
+  const ip = String(h['x-real-ip'] || String(h['x-forwarded-for'] || '').split(',')[0] || '').trim();
+  if (!ip) return false;
+  const now = Date.now();
+  if (hits.size > 5000) {
+    for (const [k, list] of hits) if (list[list.length - 1] < now - RATE_WINDOW_MS) hits.delete(k);
+  }
+  const list = (hits.get(ip) || []).filter((t) => t > now - RATE_WINDOW_MS);
+  list.push(now);
+  hits.set(ip, list);
+  return list.length > RATE_MAX;
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // The notification email, styled to match the Tui Media CRM's own emails:
@@ -204,14 +269,25 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const data = req.body || {};
+  if (!originOk(req)) {
+    return res.status(403).json({ ok: false, error: 'Forbidden' });
+  }
 
-  if (looksLikeSpam(data)) {
+  const body = req.body;
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return res.status(400).json({ ok: false, error: 'Invalid request' });
+  }
+
+  if (looksLikeSpam(body)) {
     console.warn('Enquiry dropped as spam');
     return res.status(200).json({ ok: true });
   }
-  delete data.website;
-  delete data._t;
+
+  const cleaned = cleanInput(body);
+  if (cleaned.error) {
+    return res.status(400).json({ ok: false, error: cleaned.error });
+  }
+  const data = cleaned.data;
 
   for (const field of REQUIRED) {
     if (!String(data[field] || '').trim()) {
@@ -223,6 +299,11 @@ module.exports = async function handler(req, res) {
   }
   if (String(data.phone || '').trim() && !phoneOk(data.phone)) {
     return res.status(400).json({ ok: false, error: 'Invalid phone' });
+  }
+
+  if (rateLimited(req)) {
+    console.warn('Enquiry rate limited');
+    return res.status(429).json({ ok: false, error: 'Too many requests' });
   }
 
   if (!process.env.RESEND_API_KEY) {
