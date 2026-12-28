@@ -98,5 +98,10 @@
       "destination": "https://www.arloradford.nz/",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "backup/2026-12-28-safari-blink-old-home": false
+    }
+  }
 }
