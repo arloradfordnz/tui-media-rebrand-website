@@ -276,6 +276,9 @@
      size or the video inside it changes when it turns on. */
   .card.is-sound { box-shadow: 0 0 0 2px var(--accent); }
 
+  .grid-wide { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); padding-top: 0; }
+  .grid-wide .card { aspect-ratio: 5 / 4; }
+
   .card video {
     position: absolute;
     inset: 0;
@@ -451,6 +454,9 @@
        no request at all until the first play, so opening the page costs the
        posters and nothing else. -->
   <div class="grid" id="grid"></div>
+  <!-- Clips that are not 9:16 get their own row so they keep their own shape
+       instead of being cropped into a portrait card. -->
+  <div class="grid grid-wide" id="grid-wide"></div>
 
   <footer>
     <a href="/">Back to site</a>
@@ -469,6 +475,8 @@
      across businesses, most clips first, keeps the newest clip in the lead
      slot and still lands with no two neighbours the same. */
   var WORK = [
+    { slug: 'landscape-transformers-1', name: 'Landscape Transformers', trade: 'Artificial grass' },
+    { slug: 'intrinsic-events-1',    name: 'Intrinsic Events',       trade: 'Hunting & fishing expo' },
     { slug: 'johnson-residential-4', name: 'Johnson Residential',    trade: 'Residential building' },
     { slug: 'sky-automotive-3',      name: 'Sky Automotive',         trade: 'New location' },
     { slug: 'washrite',              name: 'Washrite',               trade: 'Exterior cleaning' },
@@ -480,7 +488,10 @@
     { slug: 'johnson-residential-1', name: 'Johnson Residential',    trade: 'Residential building' },
     { slug: 'sky-automotive-2',      name: 'Sky Automotive',         trade: 'Automotive servicing' },
     { slug: 'johnson-residential-2', name: 'Johnson Residential',    trade: 'Residential building' },
-    { slug: 'atk-detailing',         name: 'ATK Detailing',          trade: 'Car detailing' }
+    { slug: 'atk-detailing',         name: 'ATK Detailing',          trade: 'Car detailing' },
+    { slug: 'landscape-transformers-2', name: 'Landscape Transformers', trade: 'Artificial grass', wide: true },
+    { slug: 'johnson-residential-5', name: 'Johnson Residential',    trade: 'Quarantine update', wide: true },
+    { slug: 'nelson-heli-rescue',    name: 'Nelson Heli Rescue',     trade: 'Cinematic', wide: true }
   ];
 
   var PLAY_ICON = '<svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
@@ -490,8 +501,7 @@
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  var grid = document.getElementById('grid');
-  var html = WORK.map(function (w) {
+  function render(w) {
     return '<button class="card" type="button" data-slug="' + esc(w.slug) + '"'
          + ' style="background-image:url(/media/work/' + esc(w.slug) + '-poster.webp)"'
          + ' aria-label="Play ' + esc(w.name) + ', ' + esc(w.trade) + ', with sound">'
@@ -505,10 +515,11 @@
          + '<span class="state">' + PLAY_ICON + '</span>'
          + '<span class="silent">Muted preview</span>'
          + '</button>';
-  }).join('');
-  grid.innerHTML = html;
+  }
+  document.getElementById('grid').innerHTML = WORK.filter(function (w) { return !w.wide; }).map(render).join('');
+  document.getElementById('grid-wide').innerHTML = WORK.filter(function (w) { return w.wide; }).map(render).join('');
 
-  var cards = [].slice.call(grid.querySelectorAll('.card'));
+  var cards = [].slice.call(document.querySelectorAll('.grid .card'));
   /* The one card playing out loud. Only ever one — a grid of twelve clips all
      talking over each other is the failure mode this page exists to avoid. */
   var sound = null;

@@ -75,21 +75,25 @@ That rests on a few decisions worth not undoing:
 
 Video masters are re-encoded twice, because the two surfaces want different
 things. The home-page marquee is silent wallpaper — small, muted, many at once
-— at 608x1080, CRF 28, 25fps, no audio, `+faststart`:
+— at 720x1280, CRF 24 capped at 2.5 Mbps, 25fps, no audio, `+faststart`. Always
+encode from the master in the drive's `04 Export` folder, never from an already
+compressed copy, and always pass `-ss`/`-t` so a clip trimmed from a longer
+master stays trimmed:
 
 ```bash
 ffmpeg -i in.mp4 -an -c:v libx264 -preset slow -crf 28 -profile:v high -level 4.0 \
-  -pix_fmt yuv420p -vf "scale=608:1080:flags=lanczos" -r 25 -g 50 \
-  -movflags +faststart out.mp4
+  -pix_fmt yuv420p -vf "scale=720:-2:flags=lanczos" -r 25 -g 50 \
+  -maxrate 2500k -bufsize 5000k -movflags +faststart out.mp4
 ```
 
 `/work` is the opposite: one clip at a time, watched deliberately, with sound.
-Those go to `media/work/` at 720x1280, CRF 24, 30fps, AAC 128k:
+Those go to `media/work/` at 1080x1920 (1080x864 for the 5:4 cuts), CRF 23, 30fps,
+AAC 160k:
 
 ```bash
-ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 24 -profile:v high -level 4.1 \
-  -pix_fmt yuv420p -vf "scale=720:1280:flags=lanczos" -r 30 -g 60 \
-  -c:a aac -b:a 128k -ac 2 -ar 48000 \
+ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 23 -profile:v high -level 4.2 \
+  -pix_fmt yuv420p -vf "scale=1080:-2:flags=lanczos" -r 30 -g 60 \
+  -c:a aac -b:a 160k -ac 2 -ar 48000 \
   -movflags +faststart media/work/out.mp4
 ```
 
@@ -109,7 +113,9 @@ ffmpeg -ss 1 -t 4 -i media/in.mp4 -an -c:v libx264 -preset slow -crf 30 \
 
 Each trail cut also has a first-frame poster, `media/trail/in.webp`, at q70.
 
-Posters are a frame at 1s, half size, WebP q72. This ffmpeg has no webp
+Posters are a frame at 1s, full clip resolution, WebP q90 (never half size: the
+cards are up to 300px wide, so 2x screens need the full 720px). The portrait
+is 1800px wide at q90 from `assets/about-arlo.jpg`. This ffmpeg has no webp
 encoder and `sips` only reads the format, so the frame comes out as PNG and
 Pillow converts it.
 
