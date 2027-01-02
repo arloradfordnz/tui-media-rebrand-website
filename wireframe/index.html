@@ -1495,6 +1495,9 @@
     gap: var(--logo-gap);
     padding-right: var(--logo-gap);
   }
+  /* stopped while the strip is off screen (set from the script), so it isn't
+     drawing frames the whole time someone reads further down */
+  .logo-track.is-off { animation-play-state: paused; }
   @keyframes logo-loop {
     from { transform: translate3d(0, 0, 0); }
     to   { transform: translate3d(-50%, 0, 0); }
@@ -3413,6 +3416,11 @@
     var logoCopy = logoRun.cloneNode(true);
     logoCopy.setAttribute('aria-hidden', 'true');
     logoTrack.appendChild(logoCopy);
+  }
+  if (logoTrack && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      logoTrack.classList.toggle('is-off', !es[0].isIntersecting);
+    }).observe(logoTrack);
   }
 })();
 </script>

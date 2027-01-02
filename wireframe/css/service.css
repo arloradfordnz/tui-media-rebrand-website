@@ -898,5 +898,5 @@ html.lenis, html.lenis body { height: auto; }
   /* three side by side are too small to see on a phone, so they swipe */
   .shots { display: flex; gap: var(--s-2); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--frame) * -1); padding-inline: var(--frame); scroll-padding-inline: var(--frame); scrollbar-width: none; }
   .shots::-webkit-scrollbar { display: none; }
-  .shots .reel { flex: 0 0 74vw; scroll-snap-align: center; }
+  .shots .reel { flex: 0 0 min(74vw, 300px); scroll-snap-align: center; }
 }
