@@ -193,7 +193,13 @@ html:has(.ask[open]) { overflow: hidden; }
 .ask .done .btn { margin-top: var(--s-4); }
 
 @media (max-width: 620px) {
-  .ask { padding: var(--s-3); }
+  .ask { padding: var(--s-3); width: calc(100% - 2 * var(--s-2)); }
+}
+/* Phones and tablets: a darker plain dim instead of blurring the whole page
+   behind the form. The blur had to be redrawn over the page every frame
+   while the popup opened, which made it stutter in on mid-range phones. */
+@media (hover: none), (pointer: coarse) {
+  .ask::backdrop { background: rgba(6, 13, 26, 0.88); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ask[open], .ask[open]::backdrop { animation-duration: 1ms; }

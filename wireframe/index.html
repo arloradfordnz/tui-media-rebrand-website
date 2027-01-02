@@ -1082,6 +1082,28 @@
   /* the offer card and the closing heading travel a touch more */
   .offer[data-anim] { transform: translate3d(0, 64px, 0); }
   .offer[data-anim].in { transform: none; }
+  /* Phones and tablets (Jan 2027): the same reveals, quicker and with less
+     travel. A thumb flicks past a section in a fraction of a second, and at
+     the desktop timings the copy was still fading in when it landed, which
+     read as the page lagging. The About photo drops its clip-path frame
+     here: clip-path is redrawn on the main thread every frame, so it is a
+     plain fade and rise like everything else. */
+  @media (hover: none), (pointer: coarse), (max-width: 900px) {
+    [data-anim] {
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 450ms ease, transform 650ms var(--follow-ease);
+    }
+    .pack[data-anim], .offer[data-anim] { transform: translate3d(0, 24px, 0); }
+    .h-mask > span { transition-duration: 650ms; transition-delay: calc(var(--anim-delay, 0ms) + 30ms); }
+    [data-anim]:has(> h2 > .h-mask) > :not(h2) {
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 450ms ease, transform 650ms var(--follow-ease);
+      transition-delay: calc(var(--anim-delay, 0ms) + 120ms);
+    }
+    .intro-team .block[data-anim] { opacity: 0; transform: translate3d(0, 20px, 0); clip-path: none; }
+    .intro-team .block[data-anim].in { opacity: 1; transform: none; clip-path: none; }
+    .intro-team .block[data-anim] img { transform: none; transition: none; }
+  }
 
   /* ---------- buttons ----------
      Plain pills with the label and nothing else. A solid button is filled
@@ -1402,7 +1424,7 @@
   /* keep the cards clear of the hero's rounded bottom corners */
   .hero .reels-wrap.hero-reels { padding-bottom: calc(var(--hero-radius) + var(--s-3)); }
   @media (max-width: 640px) {
-    .hero { --reel-w: 74vw; }
+    .hero { --reel-w: min(74vw, 300px); }
   }
   /* the video cards follow the copy up, one after another left to right */
   .hero .reel {
@@ -1413,7 +1435,11 @@
   .hero .reel:nth-child(3) { --ri: 2; } .hero .reel:nth-child(4) { --ri: 3; }
   .hero .reel:nth-child(5) { --ri: 4; } .hero .reel:nth-child(6) { --ri: 5; }
   .hero.hero-pre .reel { opacity: 0; transform: translate3d(0, 34vh, 0); transition: none; }
-  .hero .reel { will-change: transform, opacity; backface-visibility: hidden; }
+  /* No will-change on the cards themselves (Jan 2027). It gave each of the
+     26 cards its own GPU layer for the life of the page, which on a phone is
+     tens of megabytes of video-card memory and the main cause of the row
+     stuttering. The browser promotes a card by itself while its load-in
+     transition runs, and the row moves as one layer. */
 
   /* ---------- logo strip ---------- */
 
@@ -2153,8 +2179,30 @@
   .reel.is-loud { box-shadow: inset 0 0 0 3px var(--accent); }
   .reel.is-loud .reel-btn { box-shadow: inset 0 0 0 3px var(--accent); }
   @media (max-width: 640px) {
-    .reel { flex-basis: 74vw; }
+    .reel { flex-basis: min(74vw, 300px); }
     .reels { gap: var(--s-2); }
+  }
+  /* Touch screens (Jan 2027): the row is a native swipe, like the clip rows
+     on /tradies and /first-shoot. Moving it with script every frame fought
+     the phone's own scrolling and stuttered on mid-range Androids; the
+     browser's own sideways scroll runs off the main thread and snaps a card
+     to the middle. No drift and no copied cards here (js below skips both),
+     so there are half the cards to draw. */
+  @media (hover: none), (pointer: coarse) {
+    .reels-wrap {
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-inline: var(--frame);
+    }
+    .reels-wrap::-webkit-scrollbar { display: none; }
+    .reels {
+      transform: none; will-change: auto; touch-action: auto; cursor: auto;
+      padding-inline: var(--frame);
+    }
+    .reel { scroll-snap-align: center; }
   }
 
   /* featured work: a line on what was made, under the name */
@@ -2165,6 +2213,12 @@
      box-shadow transition here replaced it, so the cards popped in */
   .way-card.pack { cursor: pointer; transition: box-shadow 260ms var(--ease-out), opacity 700ms ease, transform 1100ms var(--follow-ease); transition-delay: 0ms, var(--anim-delay, 0ms), var(--anim-delay, 0ms); }
   .way-card.pack:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* quicker on phones and tablets, with the rest of the reveals (see motion) */
+  @media (hover: none), (pointer: coarse), (max-width: 900px) {
+    .way-card.pack { transition: box-shadow 260ms var(--ease-out), opacity 450ms ease, transform 650ms var(--follow-ease); }
+  }
+  /* no grey flash over the whole card when it's tapped */
+  .way-card.pack, .faq-row { -webkit-tap-highlight-color: transparent; }
 
   /* ---------- footer ----------
      Inside the closing panel, under the call to action: the logo and a line
@@ -2328,7 +2382,12 @@
        not a button */
     .btn-row { width: 100%; justify-content: center; }
     /* ...except in the offer cards, where the button sits under left-aligned text */
-    .way-card .btn-row { justify-content: flex-start; }
+    .way-card .btn-row, .offer .btn-row { justify-content: flex-start; }
+    /* desktop spacing left long empty stretches between sections on a
+       phone; a little tighter so the next thing is in view sooner */
+    section { padding-block: 3rem; }
+    .section-head { margin-bottom: var(--s-4); }
+    .ticks { gap: 12px; }
     .logo-item { height: 46px; }
     .logo-item img { height: calc(var(--lh, 40px) * 0.72); }
     .faq-a { padding-right: 0; }
@@ -2960,15 +3019,10 @@
 
     /* the nav goes flat while it is over the hero (CSS applies it on
        desktop only), and back to the glass pill once the hero has gone */
-    var navWrap = document.querySelector('.nav-wrap');
-    if (hero && navWrap) {
-      var navOver = function () {
-        navWrap.classList.toggle('over-hero', hero.getBoundingClientRect().bottom > navWrap.offsetHeight);
-      };
-      requestAnimationFrame(navOver);
-      window.addEventListener('scroll', navOver, { passive: true });
-      window.addEventListener('resize', navOver);
-    }
+    /* (the nav used to be told on every scroll event whether it was over the
+       hero, measuring the hero each time. Nothing has used that since the
+       flat over-hero nav went, so the listener is gone: one less layout
+       read per scroll on a phone.) */
 
     var MIN_MS = 420;
     var MAX_MS = 2500;
@@ -3123,6 +3177,11 @@
 
   var animEls = [].slice.call(document.querySelectorAll('[data-anim]'));
 
+  /* phones and tablets get the quicker reveal (the CSS under "motion"): a
+     shorter stagger, and each block starts a little sooner as it comes up */
+  var quickReveal = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches;
+  var revealMargin = quickReveal ? '0px 0px -4% 0px' : '0px 0px -10% 0px';
+
   function staggerBatch(els) {
     var counts = [];
     els.forEach(function (el) {
@@ -3131,7 +3190,7 @@
         if (counts[i].parent === el.parentElement) { g = counts[i]; break; }
       }
       if (!g) { g = { parent: el.parentElement, n: 0 }; counts.push(g); }
-      el.style.setProperty('--anim-delay', (g.n++ * 90) + 'ms');
+      el.style.setProperty('--anim-delay', (g.n++ * (quickReveal ? 50 : 90)) + 'ms');
     });
   }
 
@@ -3201,7 +3260,7 @@
           revealIO.unobserve(e.target);
         }
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    }, { rootMargin: revealMargin, threshold: 0.05 });
     animEls.forEach(function (el) { if (!isFaqItem(el)) revealIO.observe(el); });
 
     var faqWrapEl = document.querySelector('.faq[data-faq]');
@@ -3215,7 +3274,7 @@
             faqIO.disconnect();
           }
         });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+      }, { rootMargin: revealMargin, threshold: 0.05 });
       faqIO.observe(faqWrapEl);
     }
   } else {
@@ -3407,8 +3466,11 @@
   var row = document.querySelector('.reels');
   if (!row || !wrapEl) return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* touch screens swipe the row natively (see the CSS), so there is no
+     drift, no drag to handle and no loop to copy cards for */
+  var swipe = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
   var originals = [].slice.call(row.querySelectorAll('.reel'));
-  originals.forEach(function (li) {
+  if (!swipe) originals.forEach(function (li) {
     var c = li.cloneNode(true);
     c.setAttribute('aria-hidden', 'true');
     c.querySelector('.reel-btn').tabIndex = -1;
@@ -3521,13 +3583,16 @@
     var t = 'translate3d(' + (Math.round(x * dpr) / dpr) + 'px,0,0)';
     if (t !== shown) { row.style.transform = t; shown = t; }
   }
-  measure();
-  window.addEventListener('resize', function () { measure(); apply(); });
+  if (!swipe) {
+    measure();
+    window.addEventListener('resize', function () { measure(); apply(); });
+  }
 
   /* drag: mouse and touch; a sideways move of more than a few pixels is a
      drag, not a tap, and a mostly vertical one is left to the page */
   var drag = null, dragged = false, vel = 0, lastMove = 0;
   row.addEventListener('pointerdown', function (e) {
+    if (swipe) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, decided: e.pointerType === 'mouse' };
     dragged = false; vel = 0; lastMove = performance.now();
@@ -3609,6 +3674,7 @@
     new IntersectionObserver(function (es) {
       onScreen = es[0].isIntersecting;
       if (!onScreen) reels.forEach(rest);
+      else wake();
     }).observe(wrapEl);
   } else {
     reels.forEach(function (r) { poster(r.querySelector('video')); });
@@ -3621,9 +3687,14 @@
   wrapEl.addEventListener('mouseleave', function () { hover = false; });
   row.addEventListener('focusin', function () { hover = true; });
   row.addEventListener('focusout', function () { hover = false; });
+  /* The loop only runs while the row is on screen and the tab is showing:
+     it used to ask for a frame sixty times a second for the whole visit,
+     even scrolled far down the page. */
+  var ticking = false;
   function tick(t) {
     var dt = last ? Math.min(t - last, 50) : 0; last = t;
-    if (onScreen && !document.hidden && !drag) {
+    if (!onScreen || document.hidden) { ticking = false; last = 0; return; }
+    if (!drag) {
       if (Math.abs(vel) > 0.01) {
         x += vel * dt; vel *= Math.pow(0.94, dt / 16); apply();
       } else if (!still && !hover && !loud && t > resumeAt) {
@@ -3632,7 +3703,9 @@
     }
     requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  function wake() { if (!swipe && !ticking && onScreen && !document.hidden) { ticking = true; requestAnimationFrame(tick); } }
+  document.addEventListener('visibilitychange', wake);
+  wake();
 })();
 </script>
 <script defer src="/js/lenis.min.js"></script>

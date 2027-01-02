@@ -698,6 +698,14 @@ html.lenis, html.lenis body { height: auto; }
   transition-delay: var(--anim-delay, 0ms);
 }
 .js [data-anim].in { opacity: 1; transform: none; }
+/* phones and tablets: quicker, with less travel, so copy has landed by the
+   time a flick stops (same as the home page) */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .js [data-anim] {
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 450ms ease, transform 650ms var(--follow-ease);
+  }
+}
 
 /* ---------- phone book bar ---------- */
 .sticky-book { display: none; }
@@ -725,6 +733,13 @@ html.lenis, html.lenis body { height: auto; }
     -webkit-backdrop-filter: blur(30px) saturate(190%);
     backdrop-filter: blur(30px) saturate(190%);
     box-shadow: 0 10px 34px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--rule);
+  }
+  /* Touch screens (Jan 2027): a solid bar, no blur. A blurred fixed bar is
+     redrawn over the page on every frame of scrolling, and on mid-range
+     phones that was the stutter on these pages. At 0.88 opacity the blur
+     was barely visible anyway. */
+  @media (hover: none), (pointer: coarse) {
+    .sticky-book::before { background: rgba(15, 25, 48, 0.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   .sticky-book.is-on { transform: none; }
   /* and while it's down, it's out of the page altogether (the script
