@@ -2191,7 +2191,7 @@
      browser's own sideways scroll runs off the main thread and snaps a card
      to the middle. No drift and no copied cards here (js below skips both),
      so there are half the cards to draw. */
-  @media (hover: none), (pointer: coarse) {
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
     .reels-wrap {
       overflow-x: auto; overflow-y: hidden;
       scroll-snap-type: x mandatory;
@@ -3476,7 +3476,7 @@
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* touch screens swipe the row natively (see the CSS), so there is no
      drift, no drag to handle and no loop to copy cards for */
-  var swipe = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+  var swipe = !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 640px)').matches);
   var originals = [].slice.call(row.querySelectorAll('.reel'));
   if (!swipe) originals.forEach(function (li) {
     var c = li.cloneNode(true);
