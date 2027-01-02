@@ -18,7 +18,7 @@ deployed on Vercel.
     until the mouse is over it, then it plays a light muted preview from
     `media/reel/`; clicking swaps in the full cut from `media/work/` with
     sound. On a phone a tap plays it with sound. The row
-    drifts slowly and is draggable), what you get (`#services`: heading left, the
+    drifts slowly and is draggable; on touch screens it is a native swipe with snap instead, with no drift and no copied cards), what you get (`#services`: heading left, the
     five steps right), pricing (`#pricing`: Start $1,200, Grow $1,800, Scale
     $2,800; click a card to move the blue outline to it), how it works
     (`#process`), about (`#about`), FAQ, then the closing call to action
@@ -263,6 +263,11 @@ One easing token, `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. No libraries.
   fixed pool of 14 tiles, each popping in, drifting the way the pointer was
   heading and shrinking out over 1.1s. Mouse only, off for reduced motion,
   posters only with Save-Data.
+- **Phones and tablets** (`(hover: none), (pointer: coarse)`, and the reveals
+  also under 900px) get quicker reveals with less travel, no clip-path on the
+  About photo, no blur behind the enquiry popup or the phone book bar, and the
+  featured work row as a native swipe. Don't put `will-change` on the reel
+  cards: it gave all 26 their own GPU layer and made the row stutter on phones.
 - **Hover motion is gated** behind `(hover: hover) and (pointer: fine)` so taps
   don't fire it on touch.
 - **The cursor** is an accent dot (navy over solid accent buttons), done with the
